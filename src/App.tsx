@@ -1,0 +1,84 @@
+import { useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import type { User } from '@supabase/supabase-js';
+import { Sidebar } from '@/components/Sidebar';
+import { ConfigErrorScreen } from '@/components/ConfigErrorScreen';
+import { AuthPage } from '@/pages/AuthPage';
+import { DashboardPage } from '@/pages/DashboardPage';
+import { VenuesPage } from '@/pages/VenuesPage';
+import { NewVenuePage } from '@/pages/NewVenuePage';
+import { TemplatesPage } from '@/pages/TemplatesPage';
+import { NfcPage } from '@/pages/NfcPage';
+import { LandingPage } from '@/pages/LandingPage';
+import { EditorPage } from '@/pages/EditorPage';
+import { PreviewPage } from '@/pages/PreviewPage';
+import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  return null;
+}
+
+export default function App() {
+  const [session, setSession] = useState<User | null | undefined>(undefined);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setSession(data.session?.user ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, newSession) => {
+      setSession(newSession?.user ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  if (!isSupabaseConfigured) {
+    return <ConfigErrorScreen />;
+  }
+
+  if (session === undefined) {
+    return (
+      <div className="min-h-screen grid place-items-center bg-ink-50">
+        <div className="size-10 rounded-full border-4 border-ink-200 border-t-primary-600 animate-spin" />
+      </div>
+    );
+  }
+
+  if (!session) {
+    return <AuthPage />;
+  }
+
+  const displayName =
+    (session.user_metadata?.full_name as string | undefined) ?? session.email?.split('@')[0] ?? 'Владелец';
+  const user = { name: displayName, email: session.email ?? '' };
+  const signOut = () => supabase.auth.signOut();
+
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <Shell user={user} onSignOut={signOut} />
+    </BrowserRouter>
+  );
+}
+
+function Shell({ user, onSignOut }: { user: { name: string; email: string }; onSignOut: () => void }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen">
+      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} user={user} />
+      <div className="lg:pl-72">
+        <Routes>
+          <Route path="/" element={<DashboardPage user={user} onSignOut={onSignOut} onMenu={() => setMenuOpen(true)} />} />
+          <Route path="/venues" element={<VenuesPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
+          <Route path="/venues/new" element={<NewVenuePage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
+          <Route path="/venues/:id/edit" element={<EditorPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
+          <Route path="/venues/:id/preview" element={<PreviewPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
+          <Route path="/templates" element={<TemplatesPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
+          <Route path="/nfc" element={<NfcPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
+          <Route path="/landing" element={<LandingPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
+    </div>
+  );
+}

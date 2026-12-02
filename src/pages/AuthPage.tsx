@@ -1,0 +1,199 @@
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Nfc, Mail, Lock, User, ArrowRight, Sparkles, QrCode, MousePointerClick, LoaderCircle, AlertCircle } from 'lucide-react';
+import { Field, TextInput } from '@/components/ui/Field';
+import { supabase } from '@/lib/supabase';
+
+interface AuthPageProps {
+  onAuthed?: () => void;
+}
+
+const PERKS = [
+  { icon: QrCode, title: 'Одна ссылка навсегда', text: 'Меняйте содержимое страницы — NFC-карту переписывать не нужно.' },
+  { icon: MousePointerClick, title: 'Редактор без навыков', text: 'Блоки собираются мышкой: меню, Wi-Fi, карты, мессенджеры, чаевые.' },
+  { icon: Sparkles, title: 'Премиальные шаблоны', text: 'Готовый дизайн под кафе, барбершопы и салоны красоты.' },
+];
+
+function authErrorText(message: string): string {
+  if (/invalid login credentials/i.test(message)) return 'Неверный e-mail или пароль.';
+  if (/email not confirmed/i.test(message)) return 'E-mail не подтверждён. Проверьте почту — там письмо для подтверждения.';
+  if (/rate limit/i.test(message)) return 'Слишком много попыток. Подождите минуту и попробуйте снова.';
+  if (/user already registered/i.test(message)) return 'Пользователь с таким e-mail уже зарегистрирован. Попробуйте войти.';
+  if (/password/i.test(message) && /weak|short/i.test(message)) return 'Пароль слишком короткий — нужно минимум 6 символов.';
+  return message || 'Ошибка авторизации. Попробуйте ещё раз.';
+}
+
+export function AuthPage({ onAuthed }: AuthPageProps) {
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) {
+        onAuthed?.();
+        navigate('/', { replace: true });
+      }
+    });
+  }, [onAuthed, navigate]);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.includes('@') || password.length < 6) {
+      setError(mode === 'login' ? 'Проверьте e-mail и пароль' : 'Укажите e-mail и пароль от 6 символов');
+      return;
+    }
+    setBusy(true);
+    setError('');
+
+    const { error: authError } =
+      mode === 'login'
+        ? await supabase.auth.signInWithPassword({ email, password })
+        : await supabase.auth.signUp({ email, password, options: { data: { full_name: name } } });
+
+    setBusy(false);
+
+    if (authError) {
+      setError(authErrorText(authError.message));
+      return;
+    }
+    if (mode === 'login') {
+      onAuthed?.();
+      navigate('/', { replace: true });
+    } else {
+      setError('Аккаунт создан. Если вход не произошёл сразу — подтвердите e-mail письмом из почты и войдите.');
+    }
+  };
+
+  return (
+    <div className="min-h-screen grid lg:grid-cols-2">
+      <div className="relative hidden lg:flex flex-col justify-between bg-ink-950 text-white p-12 overflow-hidden">
+        <div className="absolute -top-32 -left-32 size-96 rounded-full bg-primary-600/30 blur-3xl" />
+        <div className="absolute bottom-0 right-0 size-80 rounded-full bg-amber-500/20 blur-3xl" />
+
+        <div className="relative flex items-center gap-3">
+          <div className="grid size-11 place-items-center rounded-2xl bg-primary-500">
+            <Nfc size={22} />
+          </div>
+          <span className="text-xl font-extrabold tracking-tight">NFC Platform</span>
+        </div>
+
+        <div className="relative space-y-8">
+          <h1 className="text-4xl font-extrabold leading-tight tracking-tight">
+            Постоянная ссылка
+            <br />
+            <span className="text-primary-400">на вашей NFC-карте</span>
+          </h1>
+          <div className="space-y-6 max-w-md">
+            {PERKS.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="flex gap-4">
+                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10">
+                  <Icon size={18} className="text-primary-300" />
+                </div>
+                <div>
+                  <p className="font-semibold">{title}</p>
+                  <p className="text-sm text-white/60 mt-0.5 leading-relaxed">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="relative text-sm text-white/40">Для кафе, ресторанов, салонов красоты и барбершопов</p>
+      </div>
+
+      <div className="flex items-center justify-center p-6 sm:p-12 bg-ink-50">
+        <div className="w-full max-w-sm">
+          <div className="lg:hidden flex items-center gap-3 mb-8">
+            <div className="grid size-10 place-items-center rounded-2xl bg-primary-600 text-white">
+              <Nfc size={20} />
+            </div>
+            <span className="text-lg font-extrabold tracking-tight">NFC Platform</span>
+          </div>
+
+          <h2 className="text-2xl font-extrabold tracking-tight">
+            {mode === 'login' ? 'Вход в кабинет' : 'Создание аккаунта'}
+          </h2>
+          <p className="text-sm text-ink-500 mt-1.5">
+            {mode === 'login' ? 'Управляйте страницами заведений из любого места' : 'Первые 14 дней — бесплатно, карта не требуется'}
+          </p>
+
+          <form onSubmit={submit} className="mt-7 space-y-4">
+            {mode === 'register' && (
+              <Field label="Ваше имя">
+                <TextInput
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Анна Смирнова"
+                  autoComplete="name"
+                />
+              </Field>
+            )}
+            <Field label="E-mail">
+              <div className="relative">
+                <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-300" />
+                <TextInput
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.ru"
+                  className="pl-10"
+                  autoComplete="email"
+                />
+              </div>
+            </Field>
+            <Field label="Пароль">
+              <div className="relative">
+                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-300" />
+                <TextInput
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Минимум 6 символов"
+                  className="pl-10"
+                  autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                />
+              </div>
+            </Field>
+
+            {error && (
+              <p className="flex items-start gap-2 rounded-xl bg-rose-50 border border-rose-100 px-3.5 py-2.5 text-sm text-rose-600">
+                <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={busy}
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white
+              transition-all hover:bg-ink-800 active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-ink-900/10
+              disabled:opacity-60 disabled:active:scale-100"
+            >
+              {busy && <LoaderCircle size={16} className="animate-spin" />}
+              {mode === 'login' ? 'Войти' : 'Создать аккаунт'}
+              {!busy && <ArrowRight size={16} />}
+            </button>
+          </form>
+
+          <p className="mt-6 text-center text-sm text-ink-500">
+            {mode === 'login' ? 'Ещё нет аккаунта?' : 'Уже есть аккаунт?'}{' '}
+            <button
+              onClick={() => {
+                setMode(mode === 'login' ? 'register' : 'login');
+                setError('');
+              }}
+              className="font-semibold text-primary-600 hover:text-primary-700"
+            >
+              {mode === 'login' ? 'Зарегистрируйтесь' : 'Войдите'}
+            </button>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
