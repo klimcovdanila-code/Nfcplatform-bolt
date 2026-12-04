@@ -27,7 +27,7 @@ export function PublicVenuePage() {
       setVenue(null);
 
       const { data, error: queryError } = await supabase
-        .from('public_venues')
+        .from('public_venue_pages')
         .select('*')
         .eq('slug', slug)
         .maybeSingle();
