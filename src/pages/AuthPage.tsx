@@ -77,10 +77,9 @@ export function PasswordRecoveryPage() {
 
 export function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<'login' | 'register'>('register');
-  const [email, setEmail] = useState('');
+  const [mode] = useState<'login'>('login');
+  const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
-  const [name, setName] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [resetBusy, setResetBusy] = useState(false);
@@ -88,8 +87,8 @@ export function AuthPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.includes('@') || password.length < 6) {
-      setError(mode === 'login' ? 'Проверьте e-mail и пароль' : 'Укажите e-mail и пароль от 6 символов');
+    if (!login.trim() || password.length < 6) {
+      setError('Укажите логин и пароль (не менее 6 символов).');
       return;
     }
 
@@ -98,21 +97,18 @@ export function AuthPage() {
     setNotice('');
 
     try {
-      const { error: authError } =
-        mode === 'login'
-          ? await supabase.auth.signInWithPassword({ email, password })
-          : await supabase.auth.signUp({ email, password, options: { data: { full_name: name } } });
+      const normalizedLogin = login.trim().toLowerCase();
+      const email = normalizedLogin.includes('@')
+        ? normalizedLogin
+        : `${normalizedLogin}@accounts.nfc-platform.invalid`;
+      const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
 
       if (authError) {
         setError(authErrorText(authError.message));
         return;
       }
 
-      if (mode === 'login') {
-        navigate('/', { replace: true });
-      } else {
-        setError('Аккаунт создан. Если вход не произошёл сразу — подтвердите e-mail письмом из почты и войдите.');
-      }
+      navigate('/', { replace: true });
     } catch (authError) {
       const message = authError instanceof Error ? authError.message : 'Не удалось связаться с сервером авторизации.';
       setError(authErrorText(message));
@@ -122,15 +118,15 @@ export function AuthPage() {
   };
 
   const resetPassword = async () => {
-    if (!email.includes('@')) {
-      setError('Сначала укажите e-mail, на который зарегистрирован аккаунт.');
+    if (!login.includes('@')) {
+      setError('Сброс по почте доступен главному аккаунту. Введите его e-mail.');
       return;
     }
     setResetBusy(true);
     setError('');
     setNotice('');
     try {
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email);
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(login.trim().toLowerCase());
       if (resetError) {
         setError(authErrorText(resetError.message));
       } else {
@@ -191,33 +187,23 @@ export function AuthPage() {
           </div>
 
           <h2 className="text-2xl font-extrabold tracking-tight">
-            {mode === 'login' ? 'Вход в кабинет' : 'Создание аккаунта'}
+            {'Вход в кабинет'}
           </h2>
           <p className="text-sm text-ink-500 mt-1.5">
-            {mode === 'login' ? 'Управляйте страницами заведений из любого места' : 'Первые 14 дней — бесплатно, карта не требуется'}
+            {'Управляйте страницами заведений из любого места'}
           </p>
 
           <form onSubmit={submit} className="mt-7 space-y-4">
-            {mode === 'register' && (
-              <Field label="Ваше имя">
-                <TextInput
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Анна Смирнова"
-                  autoComplete="name"
-                />
-              </Field>
-            )}
-            <Field label="E-mail">
+            <Field label="Логин или e-mail">
               <div className="relative">
                 <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-300" />
                 <TextInput
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.ru"
+                  type="text"
+                  value={login}
+                  onChange={(e) => setLogin(e.target.value)}
+                  placeholder="Ваш логин или e-mail"
                   className="pl-10"
-                  autoComplete="email"
+                  autoComplete="username"
                 />
               </div>
             </Field>
@@ -228,7 +214,7 @@ export function AuthPage() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Минимум 6 символов"
+                  placeholder="Ваш пароль"
                   className="pl-10"
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 />
@@ -250,7 +236,7 @@ export function AuthPage() {
               disabled:opacity-60 disabled:active:scale-100"
             >
               {busy && <LoaderCircle size={16} className="animate-spin" />}
-              {mode === 'login' ? 'Войти' : 'Создать аккаунт'}
+              Войти
               {!busy && <ArrowRight size={16} />}
             </button>
             {mode === 'login' && (
@@ -267,18 +253,7 @@ export function AuthPage() {
           </form>
 
           <p className="mt-6 text-center text-sm text-ink-500">
-            {mode === 'login' ? 'Ещё нет аккаунта?' : 'Уже есть аккаунт?'}{' '}
-            <button
-              type="button"
-              onClick={() => {
-                setMode(mode === 'login' ? 'register' : 'login');
-                setError('');
-                setNotice('');
-              }}
-              className="font-semibold text-primary-600 hover:text-primary-700"
-            >
-              {mode === 'login' ? 'Зарегистрируйтесь' : 'Войдите'}
-            </button>
+            Доступ выдаёт главный администратор платформы.
           </p>
         </div>
       </div>
