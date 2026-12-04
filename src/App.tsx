@@ -37,20 +37,19 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <Routes>
-        <Route path="/p/:slug" element={<PublicVenuePage />} />
-        <Route path="*" element={<AppContent />} />
-      </Routes>
+      <AppContent />
     </BrowserRouter>
   );
 }
 
 function AppContent() {
+  const { pathname } = useLocation();
+  const isPublicPage = pathname.startsWith('/p/');
   const [session, setSession] = useState<User | null | undefined>(undefined);
   const [passwordRecovery, setPasswordRecovery] = useState(false);
 
   useEffect(() => {
-    if (!isSupabaseConfigured) return;
+    if (isPublicPage || !isSupabaseConfigured) return;
 
     let mounted = true;
     const startupTimeout = window.setTimeout(() => {
@@ -91,7 +90,11 @@ function AppContent() {
       window.clearTimeout(startupTimeout);
       sub.subscription.unsubscribe();
     };
-  }, []);
+  }, [isPublicPage]);
+
+  if (isPublicPage) {
+    return <PublicVenuePage />;
+  }
 
   if (!isSupabaseConfigured) {
     return <ConfigErrorScreen />;
