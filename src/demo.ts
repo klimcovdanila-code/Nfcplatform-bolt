@@ -250,7 +250,7 @@ export function emptyVenue(templateId = 'aurora'): Venue {
       accentColor: tpl.accentColor,
       style: tpl.style,
     },
-    blocks: { maps: true, wifi: true, menu: true, booking: false, tips: false, promos: false, messengers: true, contacts: true, links: false },
+    blocks: { maps: true, wifi: true, menu: true, booking: false, tips: false, promos: false, messengers: true, contacts: true, links: true },
     maps: { yandex: '', google: '', twogis: '' },
     wifi: { networkName: '', password: '' },
     menu: { title: 'Меню', items: [] },
