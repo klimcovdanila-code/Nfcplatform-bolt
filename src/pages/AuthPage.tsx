@@ -19,6 +19,62 @@ function authErrorText(message: string): string {
   return message || 'Ошибка авторизации. Попробуйте ещё раз.';
 }
 
+export function PasswordRecoveryPage() {
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const savePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    if (password.length < 8) {
+      setError('Пароль должен содержать не менее 8 символов.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError('Пароли не совпадают.');
+      return;
+    }
+    setBusy(true);
+    try {
+      const { error: updateError } = await supabase.auth.updateUser({ password });
+      if (updateError) {
+        setError(authErrorText(updateError.message));
+      } else {
+        setSuccess(true);
+        window.location.replace('/');
+      }
+    } catch (updateError) {
+      const message = updateError instanceof Error ? updateError.message : 'Не удалось сохранить новый пароль.';
+      setError(authErrorText(message));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen grid place-items-center bg-ink-50 p-6">
+      <form onSubmit={savePassword} className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-sm space-y-4">
+        <h1 className="text-2xl font-extrabold">Новый пароль</h1>
+        <p className="text-sm text-ink-500">Введите новый пароль для входа в NFC Platform.</p>
+        <Field label="Новый пароль">
+          <TextInput type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Не менее 8 символов" autoComplete="new-password" />
+        </Field>
+        <Field label="Повторите пароль">
+          <TextInput type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Повторите новый пароль" autoComplete="new-password" />
+        </Field>
+        {error && <p className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-sm text-rose-600" role="alert">{error}</p>}
+        {success && <p className="text-sm text-emerald-700">Пароль сохранён.</p>}
+        <button type="submit" disabled={busy} className="w-full rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white disabled:opacity-60">
+          {busy ? 'Сохраняем…' : 'Сохранить новый пароль'}
+        </button>
+      </form>
+    </div>
+  );
+}
+
 export function AuthPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<'login' | 'register'>('register');
