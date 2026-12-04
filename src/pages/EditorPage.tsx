@@ -66,7 +66,7 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
           slug: legacy.slug,
           template: legacy.template,
           branding: legacy.branding,
-          blocks: legacy.blocks,
+          blocks: { ...legacy.blocks, links: true },
           maps: legacy.maps,
           wifi: legacy.wifi,
           menu: legacy.menu,
