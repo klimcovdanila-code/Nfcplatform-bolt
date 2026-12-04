@@ -11,8 +11,8 @@ const PERKS = [
 ];
 
 function authErrorText(message: string): string {
-  if (/invalid login credentials/i.test(message)) return 'Неверный e-mail или пароль.';
-  if (/email not confirmed/i.test(message)) return 'E-mail не подтверждён. Проверьте почту — там письмо для подтверждения.';
+  if (/invalid login credentials/i.test(message)) return 'Неверный логин или пароль.';
+  if (/email not confirmed/i.test(message)) return 'Аккаунт ещё не активирован. Обратитесь к администратору.';
   if (/rate limit/i.test(message)) return 'Слишком много попыток. Подождите минуту и попробуйте снова.';
   if (/user already registered/i.test(message)) return 'Пользователь с таким e-mail уже зарегистрирован. Попробуйте войти.';
   if (/password/i.test(message) && /weak|short/i.test(message)) return 'Пароль слишком короткий — нужно минимум 6 символов.';
