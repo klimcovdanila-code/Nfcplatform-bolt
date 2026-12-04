@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   ChevronLeft, Eye, Plus, Trash2, GripVertical, Wifi, Star, Gift, UtensilsCrossed,
   MapPin, MessageCircle, Phone, CalendarCheck, Link2, Palette, Nfc, Layout, Copy, Check,
@@ -10,6 +10,8 @@ import { Field, TextInput, TextArea } from '@/components/ui/Field';
 import { Modal } from '@/components/ui/Modal';
 import { PublicPage } from '@/components/PublicPage';
 import { demoVenues } from '@/demo';
+import { loadVenueById, venueToPayload } from '@/lib/venues';
+import { supabase } from '@/lib/supabase';
 import type { Venue, BlockType, MenuItem, PromoItem, LinkItem } from '@/types';
 
 interface EditorPageProps {
@@ -33,14 +35,26 @@ const COLOR_PRESETS = ['#10b981', '#f5c518', '#ea580c', '#db2777', '#2563eb', '#
 
 export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
   const { id } = useParams();
-  const location = useLocation();
   const navigate = useNavigate();
 
-  const [venue, setVenue] = useState<Venue>(() => {
-    const draft = (location.state as { draft?: Venue } | null)?.draft;
-    if (draft) return draft;
-    return demoVenues.find((v) => v.id === id) ?? demoVenues[0];
-  });
+  const [venue, setVenue] = useState<Venue>(() => demoVenues.find((v) => v.id === id) ?? demoVenues[0]);
+  const [rawVenue, setRawVenue] = useState<Record<string, any> | null>(null);
+  const [loadError, setLoadError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    if (!id) return;
+    void loadVenueById(id).then(({ venue: loaded, raw, error }) => {
+      if (!active) return;
+      if (error || !loaded || !raw) { setLoadError(error || 'Не удалось загрузить заведение.'); return; }
+      setVenue(loaded);
+      setRawVenue(raw);
+      setLoadError('');
+    });
+    return () => { active = false; };
+  }, [id]);
 
   const [tab, setTab] = useState<'blocks' | 'design' | 'nfc'>('blocks');
   const [openBlock, setOpenBlock] = useState<BlockType | null>(null);
@@ -50,9 +64,19 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
 
   const toggleBlock = (t: BlockType) => update({ blocks: { ...venue.blocks, [t]: !venue.blocks[t] } });
 
-  const save = () => {
-    setSaved(true);
-    setTimeout(() => setSaved(false), 1800);
+  const save = async () => {
+    if (!id || !rawVenue) { setSaveError('Данные заведения ещё не загружены. Обновите страницу.'); return; }
+    setSaving(true); setSaveError('');
+    try {
+      const payload = venueToPayload(venue, rawVenue);
+      const { error } = await supabase.from('venues').update(payload).eq('id', id);
+      if (error) throw error;
+      setRawVenue({ ...rawVenue, ...payload });
+      setSaved(true);
+      window.setTimeout(() => setSaved(false), 1800);
+    } catch (e) {
+      setSaveError(e instanceof Error ? e.message : 'Не удалось сохранить изменения.');
+    } finally { setSaving(false); }
   };
 
   const publicUrl = `https://nfc-page.ru/${venue.slug || 'адрес-заведения'}`;
@@ -81,16 +105,19 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
             </button>
             <button
               onClick={save}
+              disabled={saving || !rawVenue}
               className="flex items-center gap-2 rounded-xl bg-ink-900 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
             >
               <Check size={15} />
-              <span className="hidden sm:inline">Сохранить</span>
+              <span className="hidden sm:inline">{saving ? 'Сохраняем…' : 'Сохранить'}</span>
             </button>
           </div>
         }
       />
       <PageShell>
         <div className="animate-fadeIn">
+          {loadError && <p role="alert" className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{loadError}</p>}
+          {saveError && <p role="alert" className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{saveError}</p>}
           <button
             onClick={() => navigate('/venues')}
             className="mb-5 flex items-center gap-1.5 text-sm font-medium text-ink-400 transition-colors hover:text-ink-700"
