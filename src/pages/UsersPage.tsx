@@ -30,7 +30,14 @@ export function UsersPage({ onSignOut, onMenu }: Props) {
       const { data, error: invokeError } = await supabase.functions.invoke('admin-invite-user', {
         body: { email, fullName, role },
       });
-      if (invokeError) throw invokeError;
+      if (invokeError) {
+        const context = (invokeError as { context?: unknown }).context;
+        if (context instanceof Response) {
+          const payload = await context.clone().json().catch(() => null);
+          throw new Error(payload?.error || payload?.message || invokeError.message);
+        }
+        throw invokeError;
+      }
       if (data?.error) throw new Error(data.error);
       setMessage(data?.message ?? 'Приглашение отправлено.');
       setEmail(''); setFullName('');
