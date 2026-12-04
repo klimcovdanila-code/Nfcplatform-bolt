@@ -222,7 +222,7 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
     }
   };
 
-  const publicUrl = getPublicVenueUrl(venue.slug || 'adres-zavедения');
+  const publicUrl = getPublicVenueUrl(venue.slug || 'adres-zavedeniya');
 
   const activeBlocks = (Object.keys(BLOCK_META) as BlockType[]).filter((t) => venue.blocks[t]);
 
