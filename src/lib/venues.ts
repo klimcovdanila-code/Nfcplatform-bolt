@@ -107,6 +107,19 @@ export function venueToPayload(venue: Venue, raw: VenueRow): VenueRow {
       default: payload[key] = raw[key];
     }
   }
+
+  // Always persist the editable JSON fields explicitly. Some older venue rows
+  // were loaded with a partial shape, so iterating only raw keys could silently
+  // omit links from the UPDATE payload.
+  payload.links = {
+    items: Array.isArray(venue.links?.items)
+      ? venue.links.items
+          .filter((item) => item && typeof item.title === 'string' && typeof item.url === 'string')
+          .map((item) => ({ id: String(item.id), title: item.title.trim(), url: item.url.trim() }))
+      : [],
+  };
+  payload.blocks = venue.blocks;
+
   return payload;
 }
 
