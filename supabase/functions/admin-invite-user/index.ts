@@ -26,7 +26,7 @@ Deno.serve(async (req: Request) => {
     const fullName = String(body.fullName ?? "").trim();
     const role = body.role === "partner" ? "partner" : body.role === "owner" ? "owner" : "";
     if (!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(login)) return json({ error: "Логин: 3–24 символа, только латинские буквы, цифры, точка, дефис и подчёркивание." }, 400);
-    if (password.length < 8) return json({ error: "Пароль должен содержать не менее 8 символов." }, 400);
+    if (password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) return json({ error: "Пароль должен содержать минимум 8 символов, включая хотя бы одну латинскую букву и одну цифру. Например: Coffee2026." }, 400);
     if (!role) return json({ error: "Выберите роль пользователя." }, 400);
     const internalEmail = login + "@" + ACCOUNT_DOMAIN;
     const { data: created, error: createError } = await admin.auth.admin.createUser({
