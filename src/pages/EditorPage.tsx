@@ -333,7 +333,7 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
 
               <div className="rounded-3xl border border-ink-100 bg-white shadow-card overflow-hidden lg:sticky lg:top-24">
                 <div className="flex items-center justify-between bg-ink-950 px-4 py-2.5">
-                  <span className="font-mono text-[11px] text-white/60">nfc-platform-ruddy.vercel.app/p/{venue.slug}</span>
+                  <span className="font-mono text-[11px] text-white/60">{publicUrl.replace(/^https?:\/\//, '')}</span>
                   <Eye size={13} className="text-white/40" />
                 </div>
                 <div className="pointer-events-none max-h-[560px] overflow-hidden">
