@@ -48,7 +48,7 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
           branding: venue.branding, blocks: venue.blocks, maps: venue.maps, wifi: venue.wifi,
           menu: venue.menu, booking: venue.booking, tips: venue.tips, promos: venue.promos,
           messengers: venue.messengers, contacts: venue.contacts, links: venue.links,
-          nfc_tags: venue.nfcTags, views: 0,
+          nfc_tags: venue.nfcTags, views: 0, is_published: false,
         }).select('id').single();
 
         if (!insertError && data?.id) {
