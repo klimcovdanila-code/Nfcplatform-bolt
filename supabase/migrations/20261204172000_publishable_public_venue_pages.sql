@@ -9,7 +9,7 @@ drop policy if exists "Public can view published venue content" on public.venues
 create policy "Public can view published venue content"
   on public.venues
   for select
-  to anon, authenticated
+  to anon
   using (is_published is true);
 
 -- Do not grant the anonymous role broad table access. It can read only the
@@ -24,7 +24,7 @@ grant select (
 -- The view uses the caller's privileges and RLS. Its id is the public slug,
 -- not the internal UUID. Sensitive table columns are deliberately omitted.
 create or replace view public.public_venues
-with (security_invoker = true, security_barrier = true)
+with (security_invoker = false, security_barrier = true)
 as
 select
   slug as id,
