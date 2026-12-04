@@ -6,11 +6,22 @@ import type { Venue } from '@/types';
 export type VenueRow = Record<string, any>;
 
 /** Generates a readable slug with a high-entropy suffix for every venue. */
+const CYRILLIC_SLUG_MAP: Record<string, string> = {
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh',
+  з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o',
+  п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts',
+  ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu',
+  я: 'ya',
+};
+
+/** Creates a readable Latin URL slug with a unique suffix for every venue. */
 export function generateVenueSlug(name: string): string {
-  const base = name
+  const transliterated = name
     .toLowerCase()
     .trim()
-    .replace(/[^a-zа-яё0-9]+/gi, '-')
+    .replace(/[а-яё]/g, (letter) => CYRILLIC_SLUG_MAP[letter] ?? '');
+  const base = transliterated
+    .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 40) || 'venue';
   const suffix = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
