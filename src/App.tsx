@@ -10,7 +10,7 @@ import type { User } from '@supabase/supabase-js';
 
 import { Sidebar } from '@/components/Sidebar';
 import { ConfigErrorScreen } from '@/components/ConfigErrorScreen';
-import { AuthPage } from '@/pages/AuthPage';
+import { AuthPage, PasswordRecoveryPage } from '@/pages/AuthPage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { VenuesPage } from '@/pages/VenuesPage';
 import { NewVenuePage } from '@/pages/NewVenuePage';
@@ -41,6 +41,7 @@ export default function App() {
 
 function AppContent() {
   const [session, setSession] = useState<User | null | undefined>(undefined);
+  const [passwordRecovery, setPasswordRecovery] = useState(false);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -71,8 +72,10 @@ function AppContent() {
         window.clearTimeout(startupTimeout);
       });
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, newSession) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, newSession) => {
       if (mounted) {
+        if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true);
+        if (event === 'USER_UPDATED' || event === 'SIGNED_OUT') setPasswordRecovery(false);
         setSession(newSession?.user ?? null);
       }
     });
@@ -97,6 +100,10 @@ function AppContent() {
         </div>
       </div>
     );
+  }
+
+  if (passwordRecovery) {
+    return <PasswordRecoveryPage />;
   }
 
   if (!session) {
