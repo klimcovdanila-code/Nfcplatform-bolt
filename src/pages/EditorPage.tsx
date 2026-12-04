@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   ChevronLeft, Eye, Plus, Trash2, GripVertical, Wifi, Star, Gift, UtensilsCrossed,
@@ -10,7 +10,7 @@ import { Field, TextInput, TextArea } from '@/components/ui/Field';
 import { Modal } from '@/components/ui/Modal';
 import { PublicPage } from '@/components/PublicPage';
 import { demoVenues } from '@/demo';
-import { loadVenueById, venueToPayload } from '@/lib/venues';
+import { generateVenueSlug, loadVenueById, venueToPayload } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
 import type { Venue, BlockType, MenuItem, PromoItem, LinkItem } from '@/types';
 
@@ -50,8 +50,9 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
 
     const openVenue = async () => {
-      // Older demo links used IDs such as "v1". Convert that local demo
-      // record into a real database row before attempting UUID lookups.
+      // Legacy demo IDs (for example v1) are imported idempotently for ANY
+      // demo venue. A stable source key prevents duplicates even when React
+      // mounts the editor twice or two requests arrive at the same time.
       if (!isUuid) {
         const legacy = demoVenues.find((item) => item.id === id);
         if (!legacy) {
@@ -59,53 +60,101 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
           return;
         }
 
-        // If this legacy demo venue was already imported (or a real venue
-        // now owns its old slug), reuse the existing database row. Never
-        // attempt a second insert with the same unique slug.
-        const { data: existing, error: lookupError } = await supabase
+        const { data: imported, error: importLookupError } = await supabase
+          .from('venues')
+          .select('id')
+          .eq('legacy_source_id', legacy.id)
+          .maybeSingle();
+
+        if (!active) return;
+        if (importLookupError) {
+          setLoadError(importLookupError.message);
+          return;
+        }
+        if (imported?.id) {
+          navigate(`/venues/${imported.id}/edit`, { replace: true });
+          return;
+        }
+
+        // Reuse a previously imported legacy venue that predates the
+        // idempotency key rather than inserting another copy.
+        const { data: oldRow, error: oldLookupError } = await supabase
           .from('venues')
           .select('id')
           .eq('slug', legacy.slug)
           .maybeSingle();
 
         if (!active) return;
-        if (lookupError) {
-          setLoadError(lookupError.message);
+        if (oldLookupError) {
+          setLoadError(oldLookupError.message);
           return;
         }
-        if (existing?.id) {
-          navigate(`/venues/${existing.id}/edit`, { replace: true });
+        if (oldRow?.id) {
+          const { error: markerError } = await supabase
+            .from('venues')
+            .update({ legacy_source_id: legacy.id, blocks: { ...legacy.blocks, links: true } })
+            .eq('id', oldRow.id);
+          if (markerError) {
+            setLoadError(markerError.message);
+            return;
+          }
+          navigate(`/venues/${oldRow.id}/edit`, { replace: true });
           return;
         }
 
-        const uniqueSlug = `${legacy.slug || 'venue'}-${Math.random().toString(36).slice(2, 7)}`;
-        const { data: inserted, error: insertError } = await supabase.from('venues').insert({
-          name: legacy.name,
-          category: legacy.type,
-          type: legacy.type,
-          slug: uniqueSlug,
-          template: legacy.template,
-          branding: legacy.branding,
-          blocks: { ...legacy.blocks, links: true },
-          maps: legacy.maps,
-          wifi: legacy.wifi,
-          menu: legacy.menu,
-          booking: legacy.booking,
-          tips: legacy.tips,
-          promos: legacy.promos,
-          messengers: legacy.messengers,
-          contacts: legacy.contacts,
-          links: legacy.links,
-          nfc_tags: legacy.nfcTags,
-          views: legacy.views,
-        }).select('id').single();
+        // ON CONFLICT on the stable legacy key makes this safe under
+        // StrictMode/double taps; slug collisions are retried separately.
+        let importedId: string | null = null;
+        for (let attempt = 0; attempt < 5; attempt += 1) {
+          const { error: upsertError } = await supabase.from('venues').upsert({
+            legacy_source_id: legacy.id,
+            name: legacy.name,
+            category: legacy.type,
+            type: legacy.type,
+            slug: generateVenueSlug(legacy.name),
+            template: legacy.template,
+            branding: legacy.branding,
+            blocks: { ...legacy.blocks, links: true },
+            maps: legacy.maps,
+            wifi: legacy.wifi,
+            menu: legacy.menu,
+            booking: legacy.booking,
+            tips: legacy.tips,
+            promos: legacy.promos,
+            messengers: legacy.messengers,
+            contacts: legacy.contacts,
+            links: legacy.links,
+            nfc_tags: legacy.nfcTags,
+            views: legacy.views,
+          }, { onConflict: 'legacy_source_id', ignoreDuplicates: true });
+
+          if (upsertError) {
+            if (upsertError.code === '23505' && attempt < 4) continue;
+            setLoadError(upsertError.message);
+            return;
+          }
+
+          const { data: result, error: resultError } = await supabase
+            .from('venues')
+            .select('id')
+            .eq('legacy_source_id', legacy.id)
+            .single();
+
+          if (resultError || !result?.id) {
+            if (resultError?.code === '23505' && attempt < 4) continue;
+            setLoadError(resultError?.message || 'Не удалось получить созданное заведение.');
+            return;
+          }
+          importedId = result.id;
+          break;
+        }
 
         if (!active) return;
-        if (insertError || !inserted?.id) {
-          setLoadError(insertError?.message || 'Не удалось перенести старое заведение в базу.');
+        if (!importedId) {
+          setLoadError('Не удалось создать уникальную запись заведения. Повторите попытку.');
           return;
         }
-        navigate(`/venues/${inserted.id}/edit`, { replace: true });
+        navigate(`/venues/${importedId}/edit`, { replace: true });
         return;
       }
 
