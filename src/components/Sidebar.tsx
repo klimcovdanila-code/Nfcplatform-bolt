@@ -1,4 +1,4 @@
-import { Building2, LayoutDashboard, Nfc, Plus, Search, Megaphone, Palette, CloudOff } from 'lucide-react';
+import { Building2, LayoutDashboard, Nfc, Plus, Search, Megaphone, Palette, CloudOff, Users } from 'lucide-react';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -7,6 +7,7 @@ const NAV = [
   { to: '/', label: 'Панель управления', icon: LayoutDashboard },
   { to: '/venues', label: 'Заведения', icon: Building2 },
   { to: '/venues/new', label: 'Создать заведение', icon: Plus },
+  { to: '/users', label: 'Аккаунты', icon: Users },
   { to: '/templates', label: 'Шаблоны', icon: Palette },
   { to: '/nfc', label: 'NFC-метки', icon: Nfc },
   { to: '/landing', label: 'Промо-сайт', icon: Megaphone },
