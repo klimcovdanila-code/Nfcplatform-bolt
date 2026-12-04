@@ -12,6 +12,7 @@ import { PublicPage } from '@/components/PublicPage';
 import { demoVenues } from '@/demo';
 import { generateVenueSlug, loadVenueById, venueToPayload } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
+import { getPublicVenueUrl } from '@/lib/publicUrl';
 import type { Venue, BlockType, MenuItem, PromoItem, LinkItem } from '@/types';
 
 interface EditorPageProps {
@@ -221,7 +222,7 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
     }
   };
 
-  const publicUrl = `https://nfc-page.ru/${venue.slug || 'адрес-заведения'}`;
+  const publicUrl = getPublicVenueUrl(venue.slug || 'adres-zavедения');
 
   const activeBlocks = (Object.keys(BLOCK_META) as BlockType[]).filter((t) => venue.blocks[t]);
 
@@ -332,7 +333,7 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
 
               <div className="rounded-3xl border border-ink-100 bg-white shadow-card overflow-hidden lg:sticky lg:top-24">
                 <div className="flex items-center justify-between bg-ink-950 px-4 py-2.5">
-                  <span className="font-mono text-[11px] text-white/60">nfc-page.ru/{venue.slug}</span>
+                  <span className="font-mono text-[11px] text-white/60">nfc-platform-ruddy.vercel.app/p/{venue.slug}</span>
                   <Eye size={13} className="text-white/40" />
                 </div>
                 <div className="pointer-events-none max-h-[560px] overflow-hidden">
