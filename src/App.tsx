@@ -19,6 +19,7 @@ import { NfcPage } from '@/pages/NfcPage';
 import { LandingPage } from '@/pages/LandingPage';
 import { EditorPage } from '@/pages/EditorPage';
 import { PreviewPage } from '@/pages/PreviewPage';
+import { UsersPage } from '@/pages/UsersPage';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 function ScrollToTop() {
@@ -158,6 +159,10 @@ function Shell({
                 onMenu={() => setMenuOpen(true)}
               />
             }
+          />
+          <Route
+            path="/users"
+            element={<UsersPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />}
           />
           <Route
             path="/venues"
