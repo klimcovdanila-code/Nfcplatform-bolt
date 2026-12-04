@@ -93,7 +93,12 @@ function AppContent() {
   }, [isPublicPage]);
 
   if (isPublicPage) {
-    return <PublicVenuePage />;
+    return (
+      <Routes>
+        <Route path="/p/:slug" element={<PublicVenuePage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    );
   }
 
   if (!isSupabaseConfigured) {
