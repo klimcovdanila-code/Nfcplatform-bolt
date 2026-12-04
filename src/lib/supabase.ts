@@ -1,21 +1,27 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+// A publishable key is intentionally safe to ship in browser code. It has the
+// same low-privilege access as the anon role; database access is still
+// controlled by the project's grants and Row Level Security policies.
+const DEFAULT_SUPABASE_URL = 'https://eqplaboklydtfusjdrta.supabase.co';
+const DEFAULT_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zPhHNIDL8YkcNrXAOBEC2w_oFdc8I0u';
 
-export const isSupabaseConfigured = Boolean(url && anonKey);
+const url =
+  (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() ||
+  DEFAULT_SUPABASE_URL;
 
-if (!isSupabaseConfigured) {
-  console.error(
-    'NFC Platform: отсутствуют переменные окружения VITE_SUPABASE_URL и/или VITE_SUPABASE_ANON_KEY. ' +
-      'Заполните файл .env (см. .env.example) и перезапустите приложение.'
-  );
-}
+// Support the current Supabase variable name and the previous anon-key name.
+const publishableKey =
+  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ||
+  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
+  DEFAULT_SUPABASE_PUBLISHABLE_KEY;
 
-export const supabase: SupabaseClient = createClient(url ?? 'https://placeholder.invalid', anonKey ?? 'missing', {
+export const isSupabaseConfigured = Boolean(url && publishableKey);
+
+export const supabase: SupabaseClient = createClient(url, publishableKey, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: false,
+    detectSessionInUrl: true,
   },
 });
