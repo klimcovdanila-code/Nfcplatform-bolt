@@ -42,6 +42,7 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
   const [loadError, setLoadError] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
+  const saveInFlight = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -184,18 +185,39 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
   const toggleBlock = (t: BlockType) => update({ blocks: { ...venue.blocks, [t]: !venue.blocks[t] } });
 
   const save = async () => {
-    if (!id || !rawVenue) { setSaveError('Данные заведения ещё не загружены. Обновите страницу.'); return; }
-    setSaving(true); setSaveError('');
+    if (saveInFlight.current) return;
+    if (!id || !rawVenue) {
+      setSaveError('Данные заведения ещё не загружены. Обновите страницу.');
+      return;
+    }
+
+    saveInFlight.current = true;
+    setSaving(true);
+    setSaveError('');
     try {
       const payload = venueToPayload(venue, rawVenue);
-      const { error } = await supabase.from('venues').update(payload).eq('id', id);
+      const { data, error } = await supabase
+        .from('venues')
+        .update(payload)
+        .eq('id', id)
+        .select('id')
+        .single();
+
       if (error) throw error;
-      setRawVenue({ ...rawVenue, ...payload });
+      if (!data?.id) throw new Error('База не подтвердила сохранение. Проверьте права доступа и повторите попытку.');
+
+      setRawVenue((current) => current ? { ...current, ...payload } : current);
       setSaved(true);
-      window.setTimeout(() => setSaved(false), 1800);
+      window.setTimeout(() => setSaved(false), 2500);
     } catch (e) {
-      setSaveError(e instanceof Error ? e.message : 'Не удалось сохранить изменения.');
-    } finally { setSaving(false); }
+      const message = e instanceof Error ? e.message : 'Не удалось сохранить изменения.';
+      setSaveError(message.includes('duplicate key') || message.includes('venues_slug_unique')
+        ? 'Такой адрес заведения уже занят. Измените адрес или создайте новое заведение с уникальной ссылкой.'
+        : message);
+    } finally {
+      saveInFlight.current = false;
+      setSaving(false);
+    }
   };
 
   const publicUrl = `https://nfc-page.ru/${venue.slug || 'адрес-заведения'}`;
@@ -223,9 +245,11 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
               <span className="hidden sm:inline">Предпросмотр</span>
             </button>
             <button
+              type="button"
               onClick={save}
               disabled={saving || !rawVenue}
-              className="flex items-center gap-2 rounded-xl bg-ink-900 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
+              aria-label={saving ? "Сохранение изменений" : "Сохранить изменения"}
+              className="flex items-center gap-2 rounded-xl bg-ink-900 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink-800 disabled:cursor-wait disabled:opacity-60"
             >
               <Check size={15} />
               <span className="hidden sm:inline">{saving ? 'Сохраняем…' : 'Сохранить'}</span>
