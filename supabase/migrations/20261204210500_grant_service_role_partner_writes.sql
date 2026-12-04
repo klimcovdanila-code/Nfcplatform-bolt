@@ -1,0 +1,1 @@
+grant insert, delete on table public.partners to service_role;
