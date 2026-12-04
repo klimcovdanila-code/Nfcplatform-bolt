@@ -1,12 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Nfc, Mail, Lock, User, ArrowRight, Sparkles, QrCode, MousePointerClick, LoaderCircle, AlertCircle } from 'lucide-react';
+import { Nfc, Mail, Lock, ArrowRight, Sparkles, QrCode, MousePointerClick, LoaderCircle, AlertCircle } from 'lucide-react';
 import { Field, TextInput } from '@/components/ui/Field';
 import { supabase } from '@/lib/supabase';
-
-interface AuthPageProps {
-  onAuthed?: () => void;
-}
 
 const PERKS = [
   { icon: QrCode, title: 'Одна ссылка навсегда', text: 'Меняйте содержимое страницы — NFC-карту переписывать не нужно.' },
@@ -23,7 +19,7 @@ function authErrorText(message: string): string {
   return message || 'Ошибка авторизации. Попробуйте ещё раз.';
 }
 
-export function AuthPage({ onAuthed }: AuthPageProps) {
+export function AuthPage() {
   const navigate = useNavigate();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
@@ -32,40 +28,37 @@ export function AuthPage({ onAuthed }: AuthPageProps) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) {
-        onAuthed?.();
-        navigate('/', { replace: true });
-      }
-    });
-  }, [onAuthed, navigate]);
-
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.includes('@') || password.length < 6) {
       setError(mode === 'login' ? 'Проверьте e-mail и пароль' : 'Укажите e-mail и пароль от 6 символов');
       return;
     }
+
     setBusy(true);
     setError('');
 
-    const { error: authError } =
-      mode === 'login'
-        ? await supabase.auth.signInWithPassword({ email, password })
-        : await supabase.auth.signUp({ email, password, options: { data: { full_name: name } } });
+    try {
+      const { error: authError } =
+        mode === 'login'
+          ? await supabase.auth.signInWithPassword({ email, password })
+          : await supabase.auth.signUp({ email, password, options: { data: { full_name: name } } });
 
-    setBusy(false);
+      if (authError) {
+        setError(authErrorText(authError.message));
+        return;
+      }
 
-    if (authError) {
-      setError(authErrorText(authError.message));
-      return;
-    }
-    if (mode === 'login') {
-      onAuthed?.();
-      navigate('/', { replace: true });
-    } else {
-      setError('Аккаунт создан. Если вход не произошёл сразу — подтвердите e-mail письмом из почты и войдите.');
+      if (mode === 'login') {
+        navigate('/', { replace: true });
+      } else {
+        setError('Аккаунт создан. Если вход не произошёл сразу — подтвердите e-mail письмом из почты и войдите.');
+      }
+    } catch (authError) {
+      const message = authError instanceof Error ? authError.message : 'Не удалось связаться с сервером авторизации.';
+      setError(authErrorText(message));
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -161,7 +154,7 @@ export function AuthPage({ onAuthed }: AuthPageProps) {
             </Field>
 
             {error && (
-              <p className="flex items-start gap-2 rounded-xl bg-rose-50 border border-rose-100 px-3.5 py-2.5 text-sm text-rose-600">
+              <p className="flex items-start gap-2 rounded-xl bg-rose-50 border border-rose-100 px-3.5 py-2.5 text-sm text-rose-600" role="alert">
                 <AlertCircle size={16} className="shrink-0 mt-0.5" />
                 {error}
               </p>
@@ -183,6 +176,7 @@ export function AuthPage({ onAuthed }: AuthPageProps) {
           <p className="mt-6 text-center text-sm text-ink-500">
             {mode === 'login' ? 'Ещё нет аккаунта?' : 'Уже есть аккаунт?'}{' '}
             <button
+              type="button"
               onClick={() => {
                 setMode(mode === 'login' ? 'register' : 'login');
                 setError('');
