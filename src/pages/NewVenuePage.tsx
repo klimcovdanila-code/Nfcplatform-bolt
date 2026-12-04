@@ -5,31 +5,16 @@ import { PageShell } from '@/components/Sidebar';
 import { TopHeader } from '@/components/TopHeader';
 import { Field, TextInput, TextArea } from '@/components/ui/Field';
 import { TEMPLATES, emptyVenue } from '@/demo';
-import type { Venue } from '@/types';
+import { supabase } from '@/lib/supabase';
 
-interface NewVenuePageProps {
-  onSignOut: () => void;
-  onMenu: () => void;
-}
-
+interface NewVenuePageProps { onSignOut: () => void; onMenu: () => void; }
 const TYPES = [
-  { label: 'Кафе', icon: Coffee },
-  { label: 'Ресторан', icon: UtensilsCrossed },
-  { label: 'Барбершоп', icon: Scissors },
-  { label: 'Салон красоты', icon: Sparkles },
-  { label: 'Бар', icon: Beer },
-  { label: 'Фитнес', icon: Dumbbell },
-  { label: 'Магазин', icon: Store },
-  { label: 'Другое', icon: MoreHorizontal },
+  { label: 'Кафе', icon: Coffee }, { label: 'Ресторан', icon: UtensilsCrossed },
+  { label: 'Барбершоп', icon: Scissors }, { label: 'Салон красоты', icon: Sparkles },
+  { label: 'Бар', icon: Beer }, { label: 'Фитнес', icon: Dumbbell },
+  { label: 'Магазин', icon: Store }, { label: 'Другое', icon: MoreHorizontal },
 ];
-
-const RECOMMENDED: Record<string, string> = {
-  'Кафе': 'aurora',
-  'Ресторан': 'terrace',
-  'Барбершоп': 'noir',
-  'Салон красоты': 'blossom',
-  'Бар': 'marine',
-};
+const RECOMMENDED: Record<string, string> = { 'Кафе': 'aurora', 'Ресторан': 'terrace', 'Барбершоп': 'noir', 'Салон красоты': 'blossom', 'Бар': 'marine' };
 
 export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
   const navigate = useNavigate();
@@ -39,19 +24,34 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
   const [address, setAddress] = useState('');
   const [about, setAbout] = useState('');
   const [templateId, setTemplateId] = useState('aurora');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const pickType = (t: string) => { setType(t); if (RECOMMENDED[t]) setTemplateId(RECOMMENDED[t]); };
 
-  const pickType = (t: string) => {
-    setType(t);
-    if (RECOMMENDED[t]) setTemplateId(RECOMMENDED[t]);
-  };
-
-  const create = () => {
-    const venue: Venue = { ...emptyVenue(templateId) };
-    venue.name = name || 'Новое заведение';
-    venue.type = type;
-    venue.branding = { ...venue.branding, name: venue.name, tagline: about || venue.branding.tagline };
-    venue.slug = `venue-${Math.random().toString(36).slice(2, 7)}`;
-    navigate(`/venues/${venue.id}/edit`, { state: { draft: venue } });
+  const create = async () => {
+    if (!name.trim()) { setError('Введите название заведения.'); setStep(1); return; }
+    setBusy(true); setError('');
+    try {
+      const venue = emptyVenue(templateId);
+      const slugBase = name.toLowerCase().trim().replace(/[^a-zа-яё0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 36) || 'venue';
+      const slug = `${slugBase}-${Math.random().toString(36).slice(2, 7)}`;
+      venue.name = name.trim();
+      venue.type = type;
+      venue.slug = slug;
+      venue.branding = { ...venue.branding, name: name.trim(), tagline: about.trim() || venue.branding.tagline };
+      venue.contacts = { ...venue.contacts, address: address.trim() };
+      const { data, error: insertError } = await supabase.from('venues').insert({
+        name: venue.name, category: type, type: venue.type, slug: venue.slug, template: venue.template,
+        branding: venue.branding, blocks: venue.blocks, maps: venue.maps, wifi: venue.wifi,
+        menu: venue.menu, booking: venue.booking, tips: venue.tips, promos: venue.promos,
+        messengers: venue.messengers, contacts: venue.contacts, links: venue.links,
+        nfc_tags: venue.nfcTags, views: 0,
+      }).select('id').single();
+      if (insertError) throw insertError;
+      navigate(`/venues/${data.id}/edit`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Не удалось создать заведение. Проверьте подключение и права доступа.');
+    } finally { setBusy(false); }
   };
 
   return (
@@ -60,127 +60,41 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
       <PageShell>
         <div className="animate-fadeIn mx-auto max-w-2xl">
           <div className="flex items-center gap-2 mb-8">
-            {[
-              { n: 1, label: 'Основное' },
-              { n: 2, label: 'Шаблон' },
-            ].map(({ n, label }, i) => (
+            {[{ n: 1, label: 'Основное' }, { n: 2, label: 'Шаблон' }].map(({ n, label }, i) => (
               <div key={n} className="flex items-center gap-2 flex-1 last:flex-none">
-                <button
-                  onClick={() => setStep(n)}
-                  className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition-colors
-                    ${''}
-                    "
-                  style={{ backgroundColor: 'transparent' }}
-                >
-                  <span
-                    className={`grid size-7 place-items-center rounded-full text-xs font-bold transition-colors ${
-                      step >= n ? 'bg-ink-900 text-white' : 'bg-ink-100 text-ink-400'
-                    }`}
-                  >
-                    {step > n ? <Check size={14} /> : n}
-                  </span>
+                <button onClick={() => setStep(n)} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold">
+                  <span className={`grid size-7 place-items-center rounded-full text-xs font-bold ${step >= n ? 'bg-ink-900 text-white' : 'bg-ink-100 text-ink-400'}`}>{step > n ? <Check size={14} /> : n}</span>
                   <span className={step >= n ? 'text-ink-900' : 'text-ink-400'}>{label}</span>
                 </button>
                 {i === 0 && <div className="h-px flex-1 bg-ink-200" />}
               </div>
             ))}
           </div>
-
           {step === 1 ? (
-            <div className="space-y-5 rounded-3xl border border-ink-100 bg-white p-6 sm:p-8 shadow-card animate-slideUp">
-              <Field label="Название заведения" hint="Так его увидят гости после сканирования карты">
-                <TextInput value={name} onChange={(e) => setName(e.target.value)} placeholder="Кофейня «Аврора»" />
-              </Field>
-
-              <div>
-                <p className="text-sm font-semibold text-ink-800">Тип заведения</p>
-                <div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {TYPES.map(({ label, icon: Icon }) => (
-                    <button
-                      key={label}
-                      onClick={() => pickType(label)}
-                      className={`flex flex-col items-center gap-1.5 rounded-xl border px-3 py-3.5 text-xs font-medium transition-all ${
-                        type === label
-                          ? 'border-ink-900 bg-ink-900 text-white shadow-card'
-                          : 'border-ink-200 text-ink-600 hover:border-ink-300'
-                      }`}
-                    >
-                      <Icon size={18} />
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <Field label="Адрес" hint="Можно пропустить и заполнить позже в редакторе">
-                <TextInput value={address} onChange={(e) => setAddress(e.target.value)} placeholder="ул. Ленина, 24" />
-              </Field>
-
-              <Field label="Короткое описание">
-                <TextArea
-                  value={about}
-                  onChange={(e) => setAbout(e.target.value)}
-                  placeholder="Спешелти кофе и завтраки в центре города"
-                />
-              </Field>
-
-              <button
-                onClick={() => setStep(2)}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
-              >
-                Далее — выбрать шаблон
-                <ArrowRight size={16} />
-              </button>
+            <div className="space-y-5 rounded-3xl border border-ink-100 bg-white p-6 sm:p-8 shadow-card">
+              <Field label="Название заведения"><TextInput value={name} onChange={(e) => setName(e.target.value)} placeholder="Кофейня «Аврора»" /></Field>
+              <div><p className="text-sm font-semibold text-ink-800">Тип заведения</p><div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {TYPES.map(({ label, icon: Icon }) => <button key={label} onClick={() => pickType(label)} className={`flex flex-col items-center gap-1.5 rounded-xl border px-3 py-3.5 text-xs font-medium ${type === label ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-200 text-ink-600'}`}><Icon size={18}/>{label}</button>)}
+              </div></div>
+              <Field label="Адрес" hint="Можно пропустить"><TextInput value={address} onChange={(e) => setAddress(e.target.value)} placeholder="ул. Ленина, 24" /></Field>
+              <Field label="Короткое описание"><TextArea value={about} onChange={(e) => setAbout(e.target.value)} placeholder="Коротко о заведении" /></Field>
+              <button onClick={() => { if (!name.trim()) { setError('Введите название заведения.'); return; } setError(''); setStep(2); }} className="w-full flex items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white">Далее — выбрать шаблон <ArrowRight size={16}/></button>
             </div>
           ) : (
-            <div className="space-y-5 animate-slideUp">
+            <div className="space-y-5">
               <div className="rounded-3xl border border-ink-100 bg-white p-6 sm:p-8 shadow-card">
-                <p className="font-bold">Выберите премиальный шаблон</p>
-                <p className="mt-1 text-sm text-ink-500">
-                  Дизайн можно сменить в любой момент — содержимое страницы сохранится.
-                </p>
+                <p className="font-bold">Выберите шаблон</p><p className="mt-1 text-sm text-ink-500">Дизайн можно изменить позже.</p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {TEMPLATES.map((t) => (
-                    <button
-                      key={t.id}
-                      onClick={() => setTemplateId(t.id)}
-                      className={`relative rounded-2xl border-2 p-4 text-left transition-all ${
-                        templateId === t.id
-                          ? 'border-ink-900 shadow-card'
-                          : 'border-ink-100 hover:border-ink-300'
-                      }`}
-                    >
-                      {templateId === t.id && (
-                        <span className="absolute top-3 right-3 grid size-6 place-items-center rounded-full bg-ink-900 text-white">
-                          <Check size={13} />
-                        </span>
-                      )}
-                      <div className={`h-16 rounded-xl bg-gradient-to-br ${t.gradient}`} />
-                      <p className="mt-3 font-bold">{t.name}</p>
-                      <p className="mt-0.5 text-xs text-ink-400 leading-relaxed">{t.description}</p>
-                    </button>
-                  ))}
+                  {TEMPLATES.map((t) => <button key={t.id} onClick={() => setTemplateId(t.id)} className={`relative rounded-2xl border-2 p-4 text-left ${templateId === t.id ? 'border-ink-900 shadow-card' : 'border-ink-100'}`}><div className={`h-16 rounded-xl bg-gradient-to-br ${t.gradient}`}/><p className="mt-3 font-bold">{t.name}</p><p className="mt-0.5 text-xs text-ink-400">{t.description}</p></button>)}
                 </div>
               </div>
-
               <div className="flex gap-3">
-                <button
-                  onClick={() => setStep(1)}
-                  className="flex items-center gap-2 rounded-xl border border-ink-200 px-4 py-3 text-sm font-semibold text-ink-600 transition-colors hover:border-ink-300"
-                >
-                  <ArrowLeft size={16} />
-                  Назад
-                </button>
-                <button
-                  onClick={create}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
-                >
-                  Создать и открыть редактор
-                  <ArrowRight size={16} />
-                </button>
+                <button onClick={() => setStep(1)} disabled={busy} className="flex items-center gap-2 rounded-xl border border-ink-200 px-4 py-3 text-sm font-semibold"><ArrowLeft size={16}/>Назад</button>
+                <button onClick={create} disabled={busy} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white disabled:opacity-60">{busy ? 'Создаём…' : 'Создать и открыть редактор'} <ArrowRight size={16}/></button>
               </div>
             </div>
           )}
+          {error && <p role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
         </div>
       </PageShell>
     </>
