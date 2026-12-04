@@ -234,7 +234,7 @@ export const demoVenues: Venue[] = [
   },
 ];
 
-export function emptyVenue(templateId = 'aurora'): Venue {
+export function emptyVenue(templateId = 'graphite'): Venue {
   const tpl = TEMPLATES.find((t) => t.id === templateId) ?? TEMPLATES[0];
   return {
     id: `v${Date.now()}`,
