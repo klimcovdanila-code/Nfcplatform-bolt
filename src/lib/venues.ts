@@ -5,6 +5,20 @@ import type { Venue } from '@/types';
 
 export type VenueRow = Record<string, any>;
 
+/** Generates a readable slug with a high-entropy suffix for every venue. */
+export function generateVenueSlug(name: string): string {
+  const base = name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-zа-яё0-9]+/gi, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40) || 'venue';
+  const suffix = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+    : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+  return `${base}-${suffix}`;
+}
+
 export function friendlyDbError(error: { code?: string; message?: string; status?: number }): string {
   const message = error.message ?? '';
   const code = String(error.code ?? '');
