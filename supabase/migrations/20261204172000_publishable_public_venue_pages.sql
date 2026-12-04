@@ -14,7 +14,7 @@ drop policy if exists "Public can view published venue content" on public.venues
 create policy "Public can view published venue content"
   on public.venues
   for select
-  to anon
+  to anon, authenticated
   using (is_published is true);
 
 -- Do not grant the anonymous role broad table access. It can read only the
@@ -52,4 +52,4 @@ from public.venues
 where is_published is true;
 
 revoke all privileges on table public.public_venues from anon, authenticated, public;
-grant select on table public.public_venues to anon;
+grant select on table public.public_venues to anon, authenticated;
