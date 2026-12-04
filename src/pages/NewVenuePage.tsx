@@ -15,7 +15,7 @@ const TYPES = [
   { label: 'Бар', icon: Beer }, { label: 'Фитнес', icon: Dumbbell },
   { label: 'Магазин', icon: Store }, { label: 'Другое', icon: MoreHorizontal },
 ];
-const RECOMMENDED: Record<string, string> = { 'Кафе': 'aurora', 'Ресторан': 'terrace', 'Барбершоп': 'noir', 'Салон красоты': 'blossom', 'Бар': 'marine' };
+const RECOMMENDED: Record<string, string> = { 'Кафе': 'graphite', 'Ресторан': 'terrace', 'Барбершоп': 'noir', 'Салон красоты': 'blossom', 'Бар': 'marine' };
 
 export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
   const navigate = useNavigate();
@@ -24,7 +24,7 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
   const [type, setType] = useState('Кафе');
   const [address, setAddress] = useState('');
   const [about, setAbout] = useState('');
-  const [templateId, setTemplateId] = useState('aurora');
+  const [templateId, setTemplateId] = useState('graphite');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const pickType = (t: string) => { setType(t); if (RECOMMENDED[t]) setTemplateId(RECOMMENDED[t]); };
@@ -82,7 +82,7 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
           </div>
           {step === 1 ? (
             <div className="space-y-5 rounded-3xl border border-ink-100 bg-white p-6 sm:p-8 shadow-card">
-              <Field label="Название заведения"><TextInput value={name} onChange={(e) => setName(e.target.value)} placeholder="Кофейня «Аврора»" /></Field>
+              <Field label="Название заведения"><TextInput value={name} onChange={(e) => setName(e.target.value)} placeholder="Название заведения" /></Field>
               <div><p className="text-sm font-semibold text-ink-800">Тип заведения</p><div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {TYPES.map(({ label, icon: Icon }) => <button key={label} onClick={() => pickType(label)} className={`flex flex-col items-center gap-1.5 rounded-xl border px-3 py-3.5 text-xs font-medium ${type === label ? 'border-ink-900 bg-ink-900 text-white' : 'border-ink-200 text-ink-600'}`}><Icon size={18}/>{label}</button>)}
               </div></div>
