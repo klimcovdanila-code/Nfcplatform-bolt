@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom';
 import type { User } from '@supabase/supabase-js';
+
 import { Sidebar } from '@/components/Sidebar';
 import { ConfigErrorScreen } from '@/components/ConfigErrorScreen';
 import { AuthPage } from '@/pages/AuthPage';
@@ -16,19 +23,65 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return null;
 }
 
 export default function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
+}
+
+function AppContent() {
   const [session, setSession] = useState<User | null | undefined>(undefined);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session?.user ?? null));
+    if (!isSupabaseConfigured) return;
+
+    let mounted = true;
+    const startupTimeout = window.setTimeout(() => {
+      if (mounted) {
+        console.warn('NFC Platform: session startup timed out; showing sign-in screen.');
+        setSession(null);
+      }
+    }, 12000);
+
+    void supabase.auth
+      .getSession()
+      .then(({ data, error }) => {
+        if (error) {
+          console.error('NFC Platform: failed to restore Supabase session:', error);
+        }
+        if (mounted) {
+          setSession(data.session?.user ?? null);
+        }
+      })
+      .catch((error: unknown) => {
+        console.error('NFC Platform: could not initialize Supabase session:', error);
+        if (mounted) setSession(null);
+      })
+      .finally(() => {
+        window.clearTimeout(startupTimeout);
+      });
+
     const { data: sub } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setSession(newSession?.user ?? null);
+      if (mounted) {
+        setSession(newSession?.user ?? null);
+      }
     });
-    return () => sub.subscription.unsubscribe();
+
+    return () => {
+      mounted = false;
+      window.clearTimeout(startupTimeout);
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   if (!isSupabaseConfigured) {
@@ -38,7 +91,10 @@ export default function App() {
   if (session === undefined) {
     return (
       <div className="min-h-screen grid place-items-center bg-ink-50">
-        <div className="size-10 rounded-full border-4 border-ink-200 border-t-primary-600 animate-spin" />
+        <div className="flex flex-col items-center gap-3 text-ink-500" role="status" aria-live="polite">
+          <div className="size-10 rounded-full border-4 border-ink-200 border-t-primary-600 animate-spin" />
+          <p className="text-sm">Подключаемся к аккаунту…</p>
+        </div>
       </div>
     );
   }
@@ -48,34 +104,117 @@ export default function App() {
   }
 
   const displayName =
-    (session.user_metadata?.full_name as string | undefined) ?? session.email?.split('@')[0] ?? 'Владелец';
-  const user = { name: displayName, email: session.email ?? '' };
+    (session.user_metadata?.full_name as string | undefined) ??
+    session.email?.split('@')[0] ??
+    'Владелец';
+
+  const user = {
+    name: displayName,
+    email: session.email ?? '',
+  };
+
   const signOut = () => supabase.auth.signOut();
 
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <Shell user={user} onSignOut={signOut} />
-    </BrowserRouter>
+    </>
   );
 }
 
-function Shell({ user, onSignOut }: { user: { name: string; email: string }; onSignOut: () => void }) {
+function Shell({
+  user,
+  onSignOut,
+}: {
+  user: { name: string; email: string };
+  onSignOut: () => void;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className="min-h-screen">
-      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} user={user} />
+      <Sidebar
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        user={user}
+      />
+
       <div className="lg:pl-72">
         <Routes>
-          <Route path="/" element={<DashboardPage user={user} onSignOut={onSignOut} onMenu={() => setMenuOpen(true)} />} />
-          <Route path="/venues" element={<VenuesPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
-          <Route path="/venues/new" element={<NewVenuePage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
-          <Route path="/venues/:id/edit" element={<EditorPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
-          <Route path="/venues/:id/preview" element={<PreviewPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
-          <Route path="/templates" element={<TemplatesPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
-          <Route path="/nfc" element={<NfcPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
-          <Route path="/landing" element={<LandingPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} />} />
+          <Route
+            path="/"
+            element={
+              <DashboardPage
+                user={user}
+                onSignOut={onSignOut}
+                onMenu={() => setMenuOpen(true)}
+              />
+            }
+          />
+          <Route
+            path="/venues"
+            element={
+              <VenuesPage
+                onMenu={() => setMenuOpen(true)}
+                onSignOut={onSignOut}
+              />
+            }
+          />
+          <Route
+            path="/venues/new"
+            element={
+              <NewVenuePage
+                onMenu={() => setMenuOpen(true)}
+                onSignOut={onSignOut}
+              />
+            }
+          />
+          <Route
+            path="/venues/:id/edit"
+            element={
+              <EditorPage
+                onMenu={() => setMenuOpen(true)}
+                onSignOut={onSignOut}
+              />
+            }
+          />
+          <Route
+            path="/venues/:id/preview"
+            element={
+              <PreviewPage
+                onMenu={() => setMenuOpen(true)}
+                onSignOut={onSignOut}
+              />
+            }
+          />
+          <Route
+            path="/templates"
+            element={
+              <TemplatesPage
+                onMenu={() => setMenuOpen(true)}
+                onSignOut={onSignOut}
+              />
+            }
+          />
+          <Route
+            path="/nfc"
+            element={
+              <NfcPage
+                onMenu={() => setMenuOpen(true)}
+                onSignOut={onSignOut}
+              />
+            }
+          />
+          <Route
+            path="/landing"
+            element={
+              <LandingPage
+                onMenu={() => setMenuOpen(true)}
+                onSignOut={onSignOut}
+              />
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
