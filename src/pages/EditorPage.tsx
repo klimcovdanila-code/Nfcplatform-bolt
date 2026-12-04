@@ -46,15 +46,65 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
   useEffect(() => {
     let active = true;
     if (!id) return;
-    void loadVenueById(id).then(({ venue: loaded, raw, error }) => {
+
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
+
+    const openVenue = async () => {
+      // Older demo links used IDs such as "v1". Convert that local demo
+      // record into a real database row before attempting UUID lookups.
+      if (!isUuid) {
+        const legacy = demoVenues.find((item) => item.id === id);
+        if (!legacy) {
+          if (active) setLoadError('Эта ссылка устарела: заведение не найдено в базе. Откройте список заведений и создайте его заново.');
+          return;
+        }
+
+        const { data: inserted, error: insertError } = await supabase.from('venues').insert({
+          name: legacy.name,
+          category: legacy.type,
+          type: legacy.type,
+          slug: legacy.slug,
+          template: legacy.template,
+          branding: legacy.branding,
+          blocks: legacy.blocks,
+          maps: legacy.maps,
+          wifi: legacy.wifi,
+          menu: legacy.menu,
+          booking: legacy.booking,
+          tips: legacy.tips,
+          promos: legacy.promos,
+          messengers: legacy.messengers,
+          contacts: legacy.contacts,
+          links: legacy.links,
+          nfc_tags: legacy.nfcTags,
+          views: legacy.views,
+        }).select('id').single();
+
+        if (!active) return;
+        if (insertError || !inserted?.id) {
+          setLoadError(insertError?.message || 'Не удалось перенести старое заведение в базу.');
+          return;
+        }
+        navigate(`/venues/${inserted.id}/edit`, { replace: true });
+        return;
+      }
+
+      const { venue: loaded, raw, error } = await loadVenueById(id);
       if (!active) return;
-      if (error || !loaded || !raw) { setLoadError(error || 'Не удалось загрузить заведение.'); return; }
+      if (error || !loaded || !raw) {
+        setLoadError(error || 'Не удалось загрузить заведение.');
+        return;
+      }
       setVenue(loaded);
       setRawVenue(raw);
       setLoadError('');
+    };
+
+    void openVenue().catch((error: unknown) => {
+      if (active) setLoadError(error instanceof Error ? error.message : 'Не удалось открыть заведение.');
     });
     return () => { active = false; };
-  }, [id]);
+  }, [id, navigate]);
 
   const [tab, setTab] = useState<'blocks' | 'design' | 'nfc'>('blocks');
   const [openBlock, setOpenBlock] = useState<BlockType | null>(null);
