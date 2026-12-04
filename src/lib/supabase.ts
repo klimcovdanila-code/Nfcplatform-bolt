@@ -11,10 +11,17 @@ const url =
   DEFAULT_SUPABASE_URL;
 
 // Support the current Supabase variable name and the previous anon-key name.
-const publishableKey =
-  (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ||
-  (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ||
-  DEFAULT_SUPABASE_PUBLISHABLE_KEY;
+// Ignore the old .env.example placeholder if it was copied into a local .env.
+const configuredKeyCandidates = [
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined,
+  import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined,
+];
+
+const configuredKey = configuredKeyCandidates
+  .map((key) => key?.trim())
+  .find((key) => key && !/^(вставьте|paste_|your_|placeholder)/i.test(key));
+
+const publishableKey = configuredKey || DEFAULT_SUPABASE_PUBLISHABLE_KEY;
 
 export const isSupabaseConfigured = Boolean(url && publishableKey);
 
