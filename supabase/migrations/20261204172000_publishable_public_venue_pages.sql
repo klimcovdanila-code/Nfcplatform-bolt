@@ -3,11 +3,6 @@
 alter table public.venues
   add column if not exists is_published boolean not null default false;
 
--- The demo Aurora venue is the first page intended to be guest-accessible.
-update public.venues
-set is_published = true
-where slug = 'aurora-coffee';
-
 alter table public.venues enable row level security;
 
 drop policy if exists "Public can view published venue content" on public.venues;
