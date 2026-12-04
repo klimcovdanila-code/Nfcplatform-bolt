@@ -88,6 +88,8 @@ export function venueToPayload(venue: Venue, raw: VenueRow): VenueRow {
       case 'messengers': payload[key] = venue.messengers; break;
       case 'contacts': payload[key] = venue.contacts; break;
       case 'links': payload[key] = venue.links; break;
+      case 'nfc_tags': payload[key] = venue.nfcTags; break;
+      case 'template': payload[key] = venue.template; break;
       default: payload[key] = raw[key];
     }
   }
