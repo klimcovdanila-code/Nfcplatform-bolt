@@ -21,12 +21,14 @@ function authErrorText(message: string): string {
 
 export function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [mode, setMode] = useState<'login' | 'register'>('register');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [resetBusy, setResetBusy] = useState(false);
+  const [notice, setNotice] = useState('');
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,6 +39,7 @@ export function AuthPage() {
 
     setBusy(true);
     setError('');
+    setNotice('');
 
     try {
       const { error: authError } =
@@ -59,6 +62,29 @@ export function AuthPage() {
       setError(authErrorText(message));
     } finally {
       setBusy(false);
+    }
+  };
+
+  const resetPassword = async () => {
+    if (!email.includes('@')) {
+      setError('Сначала укажите e-mail, на который зарегистрирован аккаунт.');
+      return;
+    }
+    setResetBusy(true);
+    setError('');
+    setNotice('');
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email);
+      if (resetError) {
+        setError(authErrorText(resetError.message));
+      } else {
+        setNotice('Если аккаунт с таким e-mail существует, письмо для сброса пароля отправлено. Проверьте входящие и папку «Спам».');
+      }
+    } catch (resetError) {
+      const message = resetError instanceof Error ? resetError.message : 'Не удалось отправить письмо.';
+      setError(authErrorText(message));
+    } finally {
+      setResetBusy(false);
     }
   };
 
@@ -171,6 +197,17 @@ export function AuthPage() {
               {mode === 'login' ? 'Войти' : 'Создать аккаунт'}
               {!busy && <ArrowRight size={16} />}
             </button>
+            {mode === 'login' && (
+              <button
+                type="button"
+                onClick={resetPassword}
+                disabled={resetBusy}
+                className="w-full text-sm font-semibold text-primary-600 hover:text-primary-700 disabled:opacity-60"
+              >
+                {resetBusy ? 'Отправляем письмо…' : 'Забыли пароль? Отправить ссылку для сброса'}
+              </button>
+            )}
+            {notice && <p className="rounded-xl border border-emerald-100 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700" role="status">{notice}</p>}
           </form>
 
           <p className="mt-6 text-center text-sm text-ink-500">
@@ -180,6 +217,7 @@ export function AuthPage() {
               onClick={() => {
                 setMode(mode === 'login' ? 'register' : 'login');
                 setError('');
+                setNotice('');
               }}
               className="font-semibold text-primary-600 hover:text-primary-700"
             >
