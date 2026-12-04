@@ -60,7 +60,7 @@ export function UsersPage({ onSignOut, onMenu }: Props) {
         <form onSubmit={createAccount} className="mt-6 space-y-4">
           <Field label="Имя"><TextInput value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Имя и фамилия" /></Field>
           <Field label="Логин"><TextInput value={login} onChange={e => setLogin(e.target.value)} placeholder="Например, anna-cafe" autoComplete="off" /></Field>
-          <Field label="Пароль"><TextInput type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Не менее 8 символов" autoComplete="new-password" /></Field>
+          <Field label="Пароль"><TextInput type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Например, Coffee2026" autoComplete="new-password" /><p className="mt-1 text-xs text-ink-500">Минимум 8 символов: хотя бы одна латинская буква и одна цифра. Например: Coffee2026</p></Field>
           <div>
             <p className="mb-2 text-sm font-semibold text-ink-800">Роль</p>
             <div className="grid grid-cols-2 gap-2">
@@ -70,7 +70,7 @@ export function UsersPage({ onSignOut, onMenu }: Props) {
           </div>
           {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
           {message && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700">{message}</p>}
-          <button type="submit" disabled={busy || login.trim().length < 3 || password.length < 8} className="w-full rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? 'Создаём аккаунт…' : 'Создать аккаунт'}</button>
+          <button type="submit" disabled={busy || login.trim().length < 3 || password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)} className="w-full rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? 'Создаём аккаунт…' : 'Создать аккаунт'}</button>
         </form>
       </div>}
     </PageShell>
