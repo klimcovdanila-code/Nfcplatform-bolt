@@ -21,6 +21,7 @@ import { EditorPage } from '@/pages/EditorPage';
 import { PreviewPage } from '@/pages/PreviewPage';
 import { UsersPage } from '@/pages/UsersPage';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+import { PublicVenuePage } from '@/pages/PublicVenuePage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -35,7 +36,11 @@ function ScrollToTop() {
 export default function App() {
   return (
     <BrowserRouter>
-      <AppContent />
+      <ScrollToTop />
+      <Routes>
+        <Route path="/p/:slug" element={<PublicVenuePage />} />
+        <Route path="*" element={<AppContent />} />
+      </Routes>
     </BrowserRouter>
   );
 }
@@ -125,7 +130,6 @@ function AppContent() {
 
   return (
     <>
-      <ScrollToTop />
       <Shell user={user} onSignOut={signOut} />
     </>
   );
