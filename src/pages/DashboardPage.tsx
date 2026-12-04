@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Building2, Eye, Nfc, Plus, TrendingUp, ArrowUpRight, ScanLine, Star } from 'lucide-react';
 import { PageShell } from '@/components/Sidebar';
 import { TopHeader } from '@/components/TopHeader';
-import { demoVenues } from '@/demo';
+import { useVenues, rowToVenue } from '@/lib/venues';
 
 interface DashboardPageProps {
   user: { name: string; email: string };
@@ -13,15 +13,17 @@ interface DashboardPageProps {
 const firstName = (full: string) => full.split(' ')[0];
 
 export function DashboardPage({ user, onSignOut, onMenu }: DashboardPageProps) {
-  const totalViews = demoVenues.reduce((s, v) => s + v.views, 0);
-  const totalTags = demoVenues.reduce((s, v) => s + v.nfcTags.filter((t) => t.status === 'active').length, 0);
-  const totalScans = demoVenues.reduce((s, v) => s + v.nfcTags.reduce((a, t) => a + t.scans, 0), 0);
+  const { venues: venueRows, status } = useVenues();
+  const actualVenues = venueRows.map(rowToVenue);
+  const totalViews = actualVenues.reduce((s, v) => s + v.views, 0);
+  const totalTags = actualVenues.reduce((s, v) => s + v.nfcTags.filter((t) => t.status === 'active').length, 0);
+  const totalScans = actualVenues.reduce((s, v) => s + v.nfcTags.reduce((a, t) => a + t.scans, 0), 0);
 
   const stats = [
-    { icon: Building2, label: 'Заведений', value: String(demoVenues.length), to: '/venues' },
-    { icon: ScanLine, label: 'Сканирований NFC', value: totalScans.toLocaleString('ru-RU'), to: '/nfc' },
-    { icon: Eye, label: 'Просмотров страниц', value: totalViews.toLocaleString('ru-RU'), to: '/venues' },
-    { icon: Nfc, label: 'Активных меток', value: String(totalTags), to: '/nfc' },
+    { icon: Building2, label: 'Заведений', value: status === 'loading' ? '…' : String(actualVenues.length), to: '/venues' },
+    { icon: ScanLine, label: 'Сканирований NFC', value: status === 'loading' ? '…' : totalScans.toLocaleString('ru-RU'), to: '/nfc' },
+    { icon: Eye, label: 'Просмотров страниц', value: status === 'loading' ? '…' : totalViews.toLocaleString('ru-RU'), to: '/venues' },
+    { icon: Nfc, label: 'Активных меток', value: status === 'loading' ? '…' : String(totalTags), to: '/nfc' },
   ];
 
   return (
@@ -86,7 +88,7 @@ export function DashboardPage({ user, onSignOut, onMenu }: DashboardPageProps) {
               </Link>
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {demoVenues.map((v) => (
+              {actualVenues.map((v) => (
                 <Link
                   key={v.id}
                   to={`/venues/${v.id}/edit`}
