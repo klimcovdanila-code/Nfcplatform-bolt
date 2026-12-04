@@ -46,12 +46,30 @@ function AppContent() {
     if (!isSupabaseConfigured) return;
 
     let mounted = true;
-
-    supabase.auth.getSession().then(({ data }) => {
+    const startupTimeout = window.setTimeout(() => {
       if (mounted) {
-        setSession(data.session?.user ?? null);
+        console.warn('NFC Platform: session startup timed out; showing sign-in screen.');
+        setSession(null);
       }
-    });
+    }, 12000);
+
+    void supabase.auth
+      .getSession()
+      .then(({ data, error }) => {
+        if (error) {
+          console.error('NFC Platform: failed to restore Supabase session:', error);
+        }
+        if (mounted) {
+          setSession(data.session?.user ?? null);
+        }
+      })
+      .catch((error: unknown) => {
+        console.error('NFC Platform: could not initialize Supabase session:', error);
+        if (mounted) setSession(null);
+      })
+      .finally(() => {
+        window.clearTimeout(startupTimeout);
+      });
 
     const { data: sub } = supabase.auth.onAuthStateChange((_event, newSession) => {
       if (mounted) {
@@ -61,6 +79,7 @@ function AppContent() {
 
     return () => {
       mounted = false;
+      window.clearTimeout(startupTimeout);
       sub.subscription.unsubscribe();
     };
   }, []);
@@ -72,7 +91,10 @@ function AppContent() {
   if (session === undefined) {
     return (
       <div className="min-h-screen grid place-items-center bg-ink-50">
-        <div className="size-10 rounded-full border-4 border-ink-200 border-t-primary-600 animate-spin" />
+        <div className="flex flex-col items-center gap-3 text-ink-500" role="status" aria-live="polite">
+          <div className="size-10 rounded-full border-4 border-ink-200 border-t-primary-600 animate-spin" />
+          <p className="text-sm">Подключаемся к аккаунту…</p>
+        </div>
       </div>
     );
   }
