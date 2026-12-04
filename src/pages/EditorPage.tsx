@@ -206,9 +206,10 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
       if (error) throw error;
       if (!data?.id) throw new Error('База не подтвердила сохранение. Проверьте права доступа и повторите попытку.');
 
+      // Only leave the editor after Supabase confirms that the row was updated.
       setRawVenue((current) => current ? { ...current, ...payload } : current);
       setSaved(true);
-      window.setTimeout(() => setSaved(false), 2500);
+      navigate('/venues', { replace: true });
     } catch (e) {
       const message = e instanceof Error ? e.message : 'Не удалось сохранить изменения.';
       setSaveError(message.includes('duplicate key') || message.includes('venues_slug_unique')
