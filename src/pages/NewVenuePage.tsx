@@ -6,6 +6,7 @@ import { TopHeader } from '@/components/TopHeader';
 import { Field, TextInput, TextArea } from '@/components/ui/Field';
 import { TEMPLATES, emptyVenue } from '@/demo';
 import { supabase } from '@/lib/supabase';
+import { generateVenueSlug } from '@/lib/venues';
 
 interface NewVenuePageProps { onSignOut: () => void; onMenu: () => void; }
 const TYPES = [
@@ -33,22 +34,31 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
     setBusy(true); setError('');
     try {
       const venue = emptyVenue(templateId);
-      const slugBase = name.toLowerCase().trim().replace(/[^a-zа-яё0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 36) || 'venue';
-      const slug = `${slugBase}-${Math.random().toString(36).slice(2, 7)}`;
       venue.name = name.trim();
       venue.type = type;
-      venue.slug = slug;
       venue.branding = { ...venue.branding, name: name.trim(), tagline: about.trim() || venue.branding.tagline };
       venue.contacts = { ...venue.contacts, address: address.trim() };
-      const { data, error: insertError } = await supabase.from('venues').insert({
-        name: venue.name, category: type, type: venue.type, slug: venue.slug, template: venue.template,
-        branding: venue.branding, blocks: venue.blocks, maps: venue.maps, wifi: venue.wifi,
-        menu: venue.menu, booking: venue.booking, tips: venue.tips, promos: venue.promos,
-        messengers: venue.messengers, contacts: venue.contacts, links: venue.links,
-        nfc_tags: venue.nfcTags, views: 0,
-      }).select('id').single();
-      if (insertError) throw insertError;
-      navigate(`/venues/${data.id}/edit`);
+
+      // Retry with a fresh unique slug if the database ever reports a collision.
+      let createdId: string | null = null;
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        venue.slug = generateVenueSlug(name);
+        const { data, error: insertError } = await supabase.from('venues').insert({
+          name: venue.name, category: type, type: venue.type, slug: venue.slug, template: venue.template,
+          branding: venue.branding, blocks: venue.blocks, maps: venue.maps, wifi: venue.wifi,
+          menu: venue.menu, booking: venue.booking, tips: venue.tips, promos: venue.promos,
+          messengers: venue.messengers, contacts: venue.contacts, links: venue.links,
+          nfc_tags: venue.nfcTags, views: 0,
+        }).select('id').single();
+
+        if (!insertError && data?.id) {
+          createdId = data.id;
+          break;
+        }
+        if (insertError?.code !== '23505' || attempt === 4) throw insertError ?? new Error('Не удалось создать заведение.');
+      }
+      if (!createdId) throw new Error('Не удалось подобрать свободный адрес. Попробуйте ещё раз.');
+      navigate(`/venues/${createdId}/edit`);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Не удалось создать заведение. Проверьте подключение и права доступа.');
     } finally { setBusy(false); }
