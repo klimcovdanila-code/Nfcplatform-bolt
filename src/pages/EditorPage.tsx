@@ -59,11 +59,31 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
           return;
         }
 
+        // If this legacy demo venue was already imported (or a real venue
+        // now owns its old slug), reuse the existing database row. Never
+        // attempt a second insert with the same unique slug.
+        const { data: existing, error: lookupError } = await supabase
+          .from('venues')
+          .select('id')
+          .eq('slug', legacy.slug)
+          .maybeSingle();
+
+        if (!active) return;
+        if (lookupError) {
+          setLoadError(lookupError.message);
+          return;
+        }
+        if (existing?.id) {
+          navigate(`/venues/${existing.id}/edit`, { replace: true });
+          return;
+        }
+
+        const uniqueSlug = `${legacy.slug || 'venue'}-${Math.random().toString(36).slice(2, 7)}`;
         const { data: inserted, error: insertError } = await supabase.from('venues').insert({
           name: legacy.name,
           category: legacy.type,
           type: legacy.type,
-          slug: legacy.slug,
+          slug: uniqueSlug,
           template: legacy.template,
           branding: legacy.branding,
           blocks: { ...legacy.blocks, links: true },
