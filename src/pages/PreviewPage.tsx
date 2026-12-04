@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { TopHeader } from '@/components/TopHeader';
 import { PublicPage } from '@/components/PublicPage';
 import { demoVenues } from '@/demo';
+import { getPublicVenueUrl } from '@/lib/publicUrl';
 import type { Venue } from '@/types';
 
 interface PreviewPageProps {
@@ -71,7 +72,7 @@ export function PreviewPage({ onSignOut, onMenu }: PreviewPageProps) {
               <span className="size-2.5 rounded-full bg-amber-400" />
               <span className="size-2.5 rounded-full bg-emerald-400" />
               <span className="ml-3 flex-1 truncate rounded-md bg-white px-3 py-1 font-mono text-[11px] text-ink-400">
-                nfc-page.ru/{venue.slug}
+                nfc-platform-ruddy.vercel.app/p/{venue.slug}
               </span>
             </div>
             <div className={device === 'phone' ? 'h-[72vh] overflow-y-auto scrollbar-thin' : 'max-h-[78vh] overflow-y-auto scrollbar-thin'}>
