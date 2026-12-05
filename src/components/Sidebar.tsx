@@ -27,7 +27,10 @@ export function Sidebar({ open, onClose, user }: SidebarProps) {
   const isActive = (to: string) =>
     to === '/' ? location.pathname === '/' : location.pathname === to || location.pathname.startsWith(to + '/');
 
-  const visibleNav = NAV.filter(({ to }) => !(user.accountType === 'Владелец' && to === '/landing'));
+  const visibleNav = NAV.filter(({ to }) => {
+    if (user.accountType === 'Главный администратор') return true;
+    return to !== '/landing' && to !== '/users';
+  });
 
   const nav = (
     <div className="flex h-full flex-col">
