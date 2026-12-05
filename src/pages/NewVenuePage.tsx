@@ -45,7 +45,7 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
         venue.slug = generateVenueSlug(name);
         const { data, error: insertError } = await supabase.from('venues').insert({
           name: venue.name, category: type, type: venue.type, slug: venue.slug, template: venue.template,
-          branding: venue.branding, blocks: venue.blocks, maps: venue.maps, wifi: venue.wifi,
+          branding: venue.branding, blocks: venue.blocks, wifi: venue.wifi,
           menu: venue.menu, booking: venue.booking, tips: venue.tips, promos: venue.promos,
           messengers: venue.messengers, contacts: venue.contacts, links: venue.links,
           nfc_tags: venue.nfcTags, views: 0, is_published: false,

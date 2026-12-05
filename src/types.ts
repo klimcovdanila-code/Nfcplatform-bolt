@@ -1,5 +1,4 @@
 export type BlockType =
-  | 'maps'
   | 'reviews'
   | 'wifi'
   | 'menu'
@@ -10,17 +9,15 @@ export type BlockType =
   | 'contacts'
   | 'links';
 
-export type MapServiceKey = 'yandex' | 'google' | 'twogis';
+export type ReviewServiceKey = 'yandex' | 'google' | 'twogis';
 
-export interface ServiceLinksConfig {
+export interface ReviewsConfig {
   yandex: string;
   google: string;
   twogis: string;
-  enabled?: Partial<Record<MapServiceKey, boolean>>;
+  enabled?: Partial<Record<ReviewServiceKey, boolean>>;
 }
 
-export type MapsConfig = ServiceLinksConfig;
-export type ReviewsConfig = ServiceLinksConfig;
 
 export interface WifiConfig {
   networkName: string;
@@ -114,7 +111,6 @@ export interface Venue {
   template: string;
   branding: Branding;
   blocks: Record<BlockType, boolean>;
-  maps: MapsConfig;
   reviews: ReviewsConfig;
   wifi: WifiConfig;
   menu: MenuConfig;

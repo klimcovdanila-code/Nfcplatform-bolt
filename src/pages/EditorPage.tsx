@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   ChevronLeft, Eye, Plus, Trash2, GripVertical, Wifi, Star, Gift, UtensilsCrossed,
-  MapPin, MessageCircle, Phone, CalendarCheck, Link2, Palette, Nfc, Layout, Copy, Check,
+  MessageCircle, Phone, CalendarCheck, Link2, Palette, Nfc, Layout, Copy, Check,
 } from 'lucide-react';
 import { PageShell } from '@/components/Sidebar';
 import { TopHeader } from '@/components/TopHeader';
@@ -13,7 +13,7 @@ import { demoVenues } from '@/demo';
 import { generateVenueSlug, loadVenueById, venueToPayload, type VenueRow } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
 import { getPublicVenueUrl } from '@/lib/publicUrl';
-import type { Venue, BlockType, MenuItem, PromoItem, LinkItem, ServiceLinksConfig, MapServiceKey } from '@/types';
+import type { Venue, BlockType, MenuItem, PromoItem, LinkItem, ReviewsConfig, ReviewServiceKey } from '@/types';
 
 interface EditorPageProps {
   onSignOut: () => void;
@@ -22,7 +22,6 @@ interface EditorPageProps {
 
 const BLOCK_META: Record<BlockType, { label: string; icon: typeof Wifi; description: string }> = {
   contacts: { label: 'Телефон, адрес и часы работы', icon: Phone, description: 'Контакты и график' },
-  maps: { label: 'Карты', icon: MapPin, description: 'Выберите сервисы, где вас найти' },
   reviews: { label: 'Отзывы', icon: Star, description: 'Ссылки, чтобы гости могли оставить отзыв' },
   messengers: { label: 'WhatsApp, Telegram, Instagram, VK', icon: MessageCircle, description: 'Мессенджеры и соцсети' },
   menu: { label: 'Меню и прайс-лист', icon: UtensilsCrossed, description: 'Позиции и цены' },
@@ -118,7 +117,6 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
             template: legacy.template,
             branding: legacy.branding,
             blocks: { ...legacy.blocks, links: true },
-            maps: legacy.maps,
             wifi: legacy.wifi,
             menu: legacy.menu,
             booking: legacy.booking,
@@ -570,7 +568,7 @@ function NfcTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>) =
 }
 
 const SERVICE_OPTIONS: {
-  key: MapServiceKey;
+  key: ReviewServiceKey;
   label: string;
   description: string;
   short: string;
@@ -579,47 +577,42 @@ const SERVICE_OPTIONS: {
   {
     key: 'yandex',
     label: 'Яндекс Карты',
-    description: 'Карточка организации в Яндексе',
+    description: 'Прямая ссылка на форму отзыва в Яндексе',
     short: 'Я',
-    placeholder: 'https://yandex.ru/maps/...',
+    placeholder: 'Ссылка на форму отзыва в Яндексе',
   },
   {
     key: 'twogis',
     label: '2ГИС',
-    description: 'Карточка организации в 2ГИС',
+    description: 'Прямая ссылка на форму отзыва в 2ГИС',
     short: '2Г',
-    placeholder: 'https://2gis.ru/...',
+    placeholder: 'Ссылка на форму отзыва в 2ГИС',
   },
   {
     key: 'google',
     label: 'Google Maps',
-    description: 'Карточка организации в Google',
+    description: 'Прямая ссылка на форму отзыва в Google',
     short: 'G',
-    placeholder: 'https://maps.google.com/...',
+    placeholder: 'Ссылка на форму отзыва в Google',
   },
 ];
 
 function ServiceLinksEditor({
-  purpose,
   config,
   onChange,
 }: {
-  purpose: 'maps' | 'reviews';
-  config: ServiceLinksConfig;
-  onChange: (value: ServiceLinksConfig) => void;
+  config: ReviewsConfig;
+  onChange: (value: ReviewsConfig) => void;
 }) {
-  const isReviews = purpose === 'reviews';
 
   return (
     <div className="space-y-4">
       <div className="rounded-2xl bg-primary-50/70 px-4 py-3">
         <p className="text-sm font-semibold text-ink-800">
-          {isReviews ? 'Подключите площадки для отзывов' : 'Выберите, где гостям удобно построить маршрут'}
+          Подключите площадки для отзывов
         </p>
         <p className="mt-1 text-xs leading-relaxed text-ink-500">
-          {isReviews
-            ? 'Включите только те сервисы, на которых принимаете отзывы. Каждая площадка появится отдельной кнопкой.'
-            : 'Можно добавить один сервис или сразу несколько. Неиспользуемые площадки останутся скрытыми.'}
+          Вставьте прямые ссылки на форму добавления отзыва в нужных сервисах. Гость попадёт сразу к публикации отзыва.
         </p>
       </div>
 
@@ -660,8 +653,8 @@ function ServiceLinksEditor({
             {enabled && (
               <div className="mt-4">
                 <Field
-                  label={isReviews ? `Ссылка для отзывов · ${service.label}` : `Ссылка на ${service.label}`}
-                  hint={isReviews ? 'Используйте прямую ссылку на форму или раздел отзывов' : 'Вставьте прямую ссылку на карточку заведения'}
+                  label={`Ссылка на форму отзыва · ${service.label}`}
+                  hint="Вставьте ссылку, которая открывает форму написания отзыва, а не просто карточку заведения"
                 >
                   <TextInput
                     value={config[service.key]}
@@ -690,19 +683,9 @@ function BlockEditor({
 
   const render = () => {
     switch (block) {
-      case 'maps':
-        return (
-          <ServiceLinksEditor
-            purpose="maps"
-            config={venue.maps}
-            onChange={(maps) => update({ maps })}
-          />
-        );
-
       case 'reviews':
         return (
           <ServiceLinksEditor
-            purpose="reviews"
             config={venue.reviews}
             onChange={(reviews) => update({ reviews })}
           />

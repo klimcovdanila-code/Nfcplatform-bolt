@@ -67,11 +67,6 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
     { url: venue.messengers.instagram, label: 'Instagram', icon: <Instagram size={18} /> },
     { url: venue.messengers.vk, label: 'VK', icon: <Music2 size={18} /> },
   ].filter((item) => safeExternalUrl(item.url));
-  const mapLinks = [
-    { key: 'yandex' as const, url: venue.maps.yandex, label: 'Яндекс Карты' },
-    { key: 'twogis' as const, url: venue.maps.twogis, label: '2ГИС' },
-    { key: 'google' as const, url: venue.maps.google, label: 'Google Maps' },
-  ].filter((item) => (venue.maps.enabled?.[item.key] ?? Boolean(item.url)) && safeExternalUrl(item.url));
   const reviewLinks = [
     { key: 'yandex' as const, url: venue.reviews.yandex, label: 'Яндекс Карты' },
     { key: 'twogis' as const, url: venue.reviews.twogis, label: '2ГИС' },
@@ -250,37 +245,13 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
             </section>
           )}
 
-          {venue.blocks.maps && mapLinks.length > 0 && (
-            <section className={card}>
-              <div className="flex items-center gap-2">
-                <MapPin size={16} style={{ color: b.primaryColor }} />
-                <h2 className={`font-bold ${heading}`}>Как нас найти</h2>
-              </div>
-              <div className="mt-3 grid gap-2">
-                {mapLinks.map((m) => (
-                    <a
-                      key={m.label}
-                      href={safeExternalUrl(m.url) ?? undefined}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${heading}`}
-                      style={{ backgroundColor: chipBg }}
-                    >
-                      {m.label}
-                      <ExternalLink size={15} className="text-ink-300" />
-                    </a>
-                  ))}
-              </div>
-            </section>
-          )}
-
           {venue.blocks.reviews && reviewLinks.length > 0 && (
             <section className={card}>
               <div className="flex items-center gap-2">
                 <Star size={16} style={{ color: b.accentColor }} />
                 <div>
                   <h2 className={`font-bold ${heading}`}>Оставить отзыв</h2>
-                  <p className={`mt-0.5 text-xs ${muted}`}>Выберите удобную площадку</p>
+                  <p className={`mt-0.5 text-xs ${muted}`}>Оставьте отзыв на удобной площадке</p>
                 </div>
               </div>
               <div className="mt-3 grid gap-2">
