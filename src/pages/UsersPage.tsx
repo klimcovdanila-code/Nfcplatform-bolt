@@ -85,7 +85,7 @@ export function UsersPage({ onSignOut, onMenu }: Props) {
               <button type="button" onClick={makePassword} className="inline-flex items-center gap-2 rounded-xl bg-primary-50 px-3 py-2 text-xs font-semibold text-primary-700"><RefreshCw size={14} /> Сгенерировать надёжный пароль</button>
               <button type="button" onClick={copyPassword} disabled={!password} className="inline-flex items-center gap-2 rounded-xl border border-ink-200 px-3 py-2 text-xs font-semibold text-ink-700 disabled:opacity-40"><Copy size={14} /> Копировать</button>
             </div>
-            <p className="mt-1 text-xs text-ink-500">20 случайных символов: буквы, цифры и знаки. Генерация на устройстве через криптографический API браузера; пароль не записывается в отдельную таблицу приложения.</p>
+            <p className="mt-1 text-xs text-ink-500">20 случайных символов: строчные и заглавные буквы, цифры и знаки. Минимум для ручного пароля — 12 символов всех четырёх типов. Генерация на устройстве через криптографический API браузера; пароль не записывается в отдельную таблицу приложения.</p>
             {copyMessage && <p className="mt-1 text-xs text-emerald-700" role="status">{copyMessage}</p>}
           </Field>
           <div>
@@ -98,7 +98,7 @@ export function UsersPage({ onSignOut, onMenu }: Props) {
           <div className="flex items-start gap-2 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800"><ShieldCheck size={16} className="mt-0.5 shrink-0" /><p>Пароль обрабатывается Supabase Auth. Не пересылайте его в открытых чатах и не используйте повторно на других сайтах.</p></div>
           {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
           {message && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700">{message}</p>}
-          <button type="submit" disabled={busy || login.trim().length < 3 || password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)} className="w-full rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? 'Создаём аккаунт…' : 'Создать аккаунт'}</button>
+          <button type="submit" disabled={busy || login.trim().length < 3 || password.length < 12 || !/[a-z]/.test(password) || !/[A-Z]/.test(password) || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)} className="w-full rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? 'Создаём аккаунт…' : 'Создать аккаунт'}</button>
         </form>
       </div>}
     </PageShell>
