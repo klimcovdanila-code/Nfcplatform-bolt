@@ -4,6 +4,7 @@ import {
   Smartphone, Coffee, ExternalLink, Copy, Check, UtensilsCrossed,
 } from 'lucide-react';
 import type { Venue } from '@/types';
+import { safeExternalUrl } from '@/lib/safeUrl';
 
 function CopyBtn({ text, dark }: { text: string; dark: boolean }) {
   const [done, setDone] = useState(false);
@@ -60,6 +61,18 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
   const chipBg = dark ? 'rgba(255,255,255,0.07)' : '#f7f7f8';
 
   const menuCategories = [...new Set(venue.menu.items.map((i) => i.category))];
+  const messengerLinks = [
+    { url: venue.messengers.whatsapp, label: 'WhatsApp', icon: <MessageCircle size={18} /> },
+    { url: venue.messengers.telegram, label: 'Telegram', icon: <Send size={18} /> },
+    { url: venue.messengers.instagram, label: 'Instagram', icon: <Instagram size={18} /> },
+    { url: venue.messengers.vk, label: 'VK', icon: <Music2 size={18} /> },
+  ].filter((item) => safeExternalUrl(item.url));
+  const mapLinks = [
+    { url: venue.maps.yandex, label: 'Яндекс Карты' },
+    { url: venue.maps.google, label: 'Google Maps' },
+    { url: venue.maps.twogis, label: '2ГИС' },
+  ].filter((item) => safeExternalUrl(item.url));
+  const customLinks = venue.links.items.filter((item) => safeExternalUrl(item.url));
 
   return (
     <div
@@ -90,26 +103,14 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
             <CtaLink href={`tel:${venue.contacts.phone}`} filled color={b.primaryColor} dark={dark} icon={<Phone size={17} />} label="Позвонить" />
           )}
 
-          {venue.blocks.messengers && [
-            { url: venue.messengers.whatsapp, label: 'WhatsApp', icon: <MessageCircle size={18} /> },
-            { url: venue.messengers.telegram, label: 'Telegram', icon: <Send size={18} /> },
-            { url: venue.messengers.instagram, label: 'Instagram', icon: <Instagram size={18} /> },
-            { url: venue.messengers.vk, label: 'VK', icon: <Music2 size={18} /> },
-          ].filter(Boolean).length > 0 && (
+          {venue.blocks.messengers && messengerLinks.length > 0 && (
             <section className={card}>
               <p className={`text-xs font-bold uppercase tracking-wider ${muted}`}>Мы на связи</p>
               <div className="mt-3 grid grid-cols-4 gap-2">
-                {[
-                  { url: venue.messengers.whatsapp, label: 'WhatsApp', icon: <MessageCircle size={18} /> },
-                  { url: venue.messengers.telegram, label: 'Telegram', icon: <Send size={18} /> },
-                  { url: venue.messengers.instagram, label: 'Instagram', icon: <Instagram size={18} /> },
-                  { url: venue.messengers.vk, label: 'VK', icon: <Music2 size={18} /> },
-                ]
-                  .filter((m) => m.url)
-                  .map((m) => (
+                {messengerLinks.map((m) => (
                     <a
                       key={m.label}
-                      href={m.url}
+                      href={safeExternalUrl(m.url) ?? undefined}
                       target="_blank"
                       rel="noreferrer"
                       className={`flex flex-col items-center gap-1.5 rounded-2xl py-3 text-[11px] font-semibold transition-transform hover:-translate-y-0.5 ${heading}`}
@@ -244,23 +245,17 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
             </section>
           )}
 
-          {(venue.maps.yandex || venue.maps.google || venue.maps.twogis) && (
+          {mapLinks.length > 0 && (
             <section className={card}>
               <div className="flex items-center gap-2">
                 <MapPin size={16} style={{ color: b.primaryColor }} />
                 <h2 className={`font-bold ${heading}`}>Как нас найти</h2>
               </div>
               <div className="mt-3 grid gap-2">
-                {[
-                  { url: venue.maps.yandex, label: 'Яндекс Карты' },
-                  { url: venue.maps.google, label: 'Google Maps' },
-                  { url: venue.maps.twogis, label: '2ГИС' },
-                ]
-                  .filter((m) => m.url)
-                  .map((m) => (
+                {mapLinks.map((m) => (
                     <a
                       key={m.label}
-                      href={m.url}
+                      href={safeExternalUrl(m.url) ?? undefined}
                       target="_blank"
                       rel="noreferrer"
                       className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${heading}`}
@@ -310,12 +305,12 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
             </section>
           )}
 
-          {venue.blocks.links && venue.links.items.length > 0 && (
+          {venue.blocks.links && customLinks.length > 0 && (
             <section className="space-y-2">
-              {venue.links.items.map((l) => (
+              {customLinks.map((l) => (
                 <a
                   key={l.id}
-                  href={l.url}
+                  href={safeExternalUrl(l.url) ?? undefined}
                   target="_blank"
                   rel="noreferrer"
                   className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${heading}`}
