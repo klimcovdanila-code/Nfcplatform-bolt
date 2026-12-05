@@ -108,6 +108,7 @@ function AppContent() {
     return <Routes>
       <Route path="/" element={<PublicHomePage />} />
       <Route path="/account" element={<AuthPage />} />
+      <Route path="/partner-demo" element={<Navigate to="/account" replace />} />
       <Route path="/faq" element={<Navigate to="/advertising/faq" replace />} />
       <Route path="/demo" element={<Navigate to="/advertising/demo" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
