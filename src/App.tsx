@@ -22,6 +22,7 @@ import { PreviewPage } from '@/pages/PreviewPage';
 import { UsersPage } from '@/pages/UsersPage';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { PublicVenuePage } from '@/pages/PublicVenuePage';
+import { FaqPage } from '@/pages/FaqPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -47,6 +48,7 @@ function AppContent() {
   const isPublicPage = pathname.startsWith('/p/');
   const [session, setSession] = useState<User | null | undefined>(undefined);
   const [passwordRecovery, setPasswordRecovery] = useState(false);
+  const [accountType, setAccountType] = useState('Определяем тип кабинета…');
 
   useEffect(() => {
     if (isPublicPage || !isSupabaseConfigured) return;
@@ -92,6 +94,30 @@ function AppContent() {
     };
   }, [isPublicPage]);
 
+  useEffect(() => {
+    if (!session) {
+      setAccountType('');
+      return;
+    }
+    let active = true;
+    const resolveAccountType = async () => {
+      const { data: adminMarker, error } = await supabase
+        .from('platform_admins')
+        .select('user_id')
+        .eq('user_id', session.id)
+        .maybeSingle();
+      if (!active) return;
+      if (!error && adminMarker) {
+        setAccountType('Главный администратор');
+        return;
+      }
+      const role = session.app_metadata?.platform_role;
+      setAccountType(role === 'partner' ? 'Партнёр' : role === 'owner' ? 'Владелец' : 'Пользователь');
+    };
+    void resolveAccountType();
+    return () => { active = false; };
+  }, [session]);
+
   if (isPublicPage) {
     return (
       <Routes>
@@ -132,6 +158,7 @@ function AppContent() {
   const user = {
     name: displayName,
     email: session.email ?? '',
+    accountType,
   };
 
   const signOut = () => supabase.auth.signOut();
@@ -147,7 +174,7 @@ function Shell({
   user,
   onSignOut,
 }: {
-  user: { name: string; email: string };
+  user: { name: string; email: string; accountType: string };
   onSignOut: () => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -162,6 +189,7 @@ function Shell({
 
       <div className="lg:pl-72">
         <Routes>
+          <Route path="/faq" element={<FaqPage onMenu={() => setMenuOpen(true)} onSignOut={onSignOut} accountType={user.accountType} />} />
           <Route
             path="/"
             element={
