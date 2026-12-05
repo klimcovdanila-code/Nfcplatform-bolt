@@ -1,1 +1,3 @@
 Run npm audit fix without force, verify audit/typecheck/build, then commit only if all checks pass.
+
+Retry after applying the targeted brace-expansion override; require strict audit, typecheck and build before commit.
