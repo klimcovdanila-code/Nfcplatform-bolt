@@ -10,7 +10,7 @@ import { Field, TextInput, TextArea } from '@/components/ui/Field';
 import { Modal } from '@/components/ui/Modal';
 import { PublicPage } from '@/components/PublicPage';
 import { demoVenues } from '@/demo';
-import { generateVenueSlug, loadVenueById, venueToPayload } from '@/lib/venues';
+import { generateVenueSlug, loadVenueById, venueToPayload, type VenueRow } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
 import { getPublicVenueUrl } from '@/lib/publicUrl';
 import type { Venue, BlockType, MenuItem, PromoItem, LinkItem } from '@/types';
@@ -39,7 +39,7 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
   const navigate = useNavigate();
 
   const [venue, setVenue] = useState<Venue>(() => demoVenues.find((v) => v.id === id) ?? demoVenues[0]);
-  const [rawVenue, setRawVenue] = useState<Record<string, any> | null>(null);
+  const [rawVenue, setRawVenue] = useState<VenueRow | null>(null);
   const [loadError, setLoadError] = useState('');
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
@@ -223,8 +223,6 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
   };
 
   const publicUrl = getPublicVenueUrl(venue.slug || 'adres-zavedeniya');
-
-  const activeBlocks = (Object.keys(BLOCK_META) as BlockType[]).filter((t) => venue.blocks[t]);
 
   return (
     <>
