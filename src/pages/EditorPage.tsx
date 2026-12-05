@@ -13,7 +13,7 @@ import { demoVenues } from '@/demo';
 import { generateVenueSlug, loadVenueById, venueToPayload, type VenueRow } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
 import { getPublicVenueUrl } from '@/lib/publicUrl';
-import type { Venue, BlockType, MenuItem, PromoItem, LinkItem } from '@/types';
+import type { Venue, BlockType, MenuItem, PromoItem, LinkItem, ServiceLinksConfig, MapServiceKey } from '@/types';
 
 interface EditorPageProps {
   onSignOut: () => void;
@@ -22,7 +22,8 @@ interface EditorPageProps {
 
 const BLOCK_META: Record<BlockType, { label: string; icon: typeof Wifi; description: string }> = {
   contacts: { label: 'Телефон, адрес и часы работы', icon: Phone, description: 'Контакты и график' },
-  maps: { label: 'Карты: Яндекс, Google, 2ГИС', icon: MapPin, description: 'Как добраться' },
+  maps: { label: 'Карты', icon: MapPin, description: 'Выберите сервисы, где вас найти' },
+  reviews: { label: 'Отзывы', icon: Star, description: 'Ссылки, чтобы гости могли оставить отзыв' },
   messengers: { label: 'WhatsApp, Telegram, Instagram, VK', icon: MessageCircle, description: 'Мессенджеры и соцсети' },
   menu: { label: 'Меню и прайс-лист', icon: UtensilsCrossed, description: 'Позиции и цены' },
   booking: { label: 'Онлайн-запись', icon: CalendarCheck, description: 'Кнопка записи для гостей' },
@@ -568,6 +569,115 @@ function NfcTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>) =
   );
 }
 
+const SERVICE_OPTIONS: {
+  key: MapServiceKey;
+  label: string;
+  description: string;
+  short: string;
+  placeholder: string;
+}[] = [
+  {
+    key: 'yandex',
+    label: 'Яндекс Карты',
+    description: 'Карточка организации в Яндексе',
+    short: 'Я',
+    placeholder: 'https://yandex.ru/maps/...',
+  },
+  {
+    key: 'twogis',
+    label: '2ГИС',
+    description: 'Карточка организации в 2ГИС',
+    short: '2Г',
+    placeholder: 'https://2gis.ru/...',
+  },
+  {
+    key: 'google',
+    label: 'Google Maps',
+    description: 'Карточка организации в Google',
+    short: 'G',
+    placeholder: 'https://maps.google.com/...',
+  },
+];
+
+function ServiceLinksEditor({
+  purpose,
+  config,
+  onChange,
+}: {
+  purpose: 'maps' | 'reviews';
+  config: ServiceLinksConfig;
+  onChange: (value: ServiceLinksConfig) => void;
+}) {
+  const isReviews = purpose === 'reviews';
+
+  return (
+    <div className="space-y-4">
+      <div className="rounded-2xl bg-primary-50/70 px-4 py-3">
+        <p className="text-sm font-semibold text-ink-800">
+          {isReviews ? 'Подключите площадки для отзывов' : 'Выберите, где гостям удобно построить маршрут'}
+        </p>
+        <p className="mt-1 text-xs leading-relaxed text-ink-500">
+          {isReviews
+            ? 'Включите только те сервисы, на которых принимаете отзывы. Каждая площадка появится отдельной кнопкой.'
+            : 'Можно добавить один сервис или сразу несколько. Неиспользуемые площадки останутся скрытыми.'}
+        </p>
+      </div>
+
+      {SERVICE_OPTIONS.map((service) => {
+        const enabled = config.enabled?.[service.key] ?? Boolean(config[service.key]);
+
+        return (
+          <section
+            key={service.key}
+            className={`rounded-2xl border p-4 transition-colors ${enabled ? 'border-primary-200 bg-white shadow-card' : 'border-ink-100 bg-ink-50/60'}`}
+          >
+            <div className="flex items-center gap-3">
+              <div className={`grid size-11 shrink-0 place-items-center rounded-xl text-sm font-extrabold ${enabled ? 'bg-primary-50 text-primary-700' : 'bg-white text-ink-400'}`}>
+                {service.short}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold text-ink-900">{service.label}</p>
+                <p className="mt-0.5 text-xs text-ink-400">{service.description}</p>
+              </div>
+              <label className="inline-flex cursor-pointer items-center gap-2">
+                <span className={`text-xs font-semibold ${enabled ? 'text-primary-700' : 'text-ink-400'}`}>
+                  {enabled ? 'Добавлено' : 'Добавить'}
+                </span>
+                <input
+                  type="checkbox"
+                  className="peer sr-only"
+                  checked={enabled}
+                  onChange={(event) => onChange({
+                    ...config,
+                    enabled: { ...config.enabled, [service.key]: event.target.checked },
+                  })}
+                  aria-label={`${enabled ? 'Убрать' : 'Добавить'} ${service.label}`}
+                />
+                <span className="relative h-6 w-11 rounded-full bg-ink-200 transition-colors after:absolute after:left-1 after:top-1 after:size-4 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:bg-primary-500 peer-checked:after:translate-x-5 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary-500" />
+              </label>
+            </div>
+
+            {enabled && (
+              <div className="mt-4">
+                <Field
+                  label={isReviews ? `Ссылка для отзывов · ${service.label}` : `Ссылка на ${service.label}`}
+                  hint={isReviews ? 'Используйте прямую ссылку на форму или раздел отзывов' : 'Вставьте прямую ссылку на карточку заведения'}
+                >
+                  <TextInput
+                    value={config[service.key]}
+                    onChange={(event) => onChange({ ...config, [service.key]: event.target.value })}
+                    placeholder={service.placeholder}
+                  />
+                </Field>
+              </div>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
 function BlockEditor({
   venue, block, onClose, update,
 }: {
@@ -582,29 +692,20 @@ function BlockEditor({
     switch (block) {
       case 'maps':
         return (
-          <div className="space-y-4">
-            <Field label="Ссылка на Яндекс Карты">
-              <TextInput
-                value={venue.maps.yandex}
-                onChange={(e) => update({ maps: { ...venue.maps, yandex: e.target.value } })}
-                placeholder="https://yandex.ru/maps/..."
-              />
-            </Field>
-            <Field label="Ссылка на Google Maps">
-              <TextInput
-                value={venue.maps.google}
-                onChange={(e) => update({ maps: { ...venue.maps, google: e.target.value } })}
-                placeholder="https://maps.google.com/..."
-              />
-            </Field>
-            <Field label="Ссылка на 2ГИС">
-              <TextInput
-                value={venue.maps.twogis}
-                onChange={(e) => update({ maps: { ...venue.maps, twogis: e.target.value } })}
-                placeholder="https://2gis.ru/..."
-              />
-            </Field>
-          </div>
+          <ServiceLinksEditor
+            purpose="maps"
+            config={venue.maps}
+            onChange={(maps) => update({ maps })}
+          />
+        );
+
+      case 'reviews':
+        return (
+          <ServiceLinksEditor
+            purpose="reviews"
+            config={venue.reviews}
+            onChange={(reviews) => update({ reviews })}
+          />
         );
 
       case 'wifi':
