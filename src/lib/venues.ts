@@ -74,6 +74,10 @@ export function rowToVenue(row: VenueRow): Venue {
     },
     blocks: { ...base.blocks, ...asRecord(row.blocks) } as Venue['blocks'],
     maps: { ...base.maps, ...asRecord(row.maps) } as Venue['maps'],
+    reviews: {
+      ...base.reviews,
+      ...asRecord(asRecord(row.links).reviews),
+    } as Venue['reviews'],
     wifi: { ...base.wifi, ...asRecord(row.wifi) } as Venue['wifi'],
     menu:
       Array.isArray(asRecord(row.menu).items)
@@ -137,6 +141,7 @@ export function venueToPayload(venue: Venue, raw: VenueRow): VenueRow {
           .filter((item) => item && typeof item.title === 'string' && typeof item.url === 'string')
           .map((item) => ({ id: String(item.id), title: item.title.trim(), url: item.url.trim() }))
       : [],
+    reviews: venue.reviews,
   };
   payload.blocks = venue.blocks;
 
