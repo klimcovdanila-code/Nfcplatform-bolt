@@ -23,6 +23,8 @@ export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
 
   const filtered = venues.filter((v) => venueDisplayName(v).toLowerCase().includes(query.toLowerCase()));
   const linkRow = venues.find((v) => v.id === linkVenue);
+  const linkRowSlug = typeof linkRow?.slug === 'string' ? linkRow.slug : '';
+  const linkRowIsPublished = linkRow?.is_published === true;
 
   const togglePublication = async (row: VenueRow) => {
     const rowId = String(row.id);
@@ -48,9 +50,9 @@ export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
   };
 
   const copyPublicLink = async () => {
-    if (!linkRow?.is_published || !linkRow.slug) return;
+    if (!linkRowIsPublished || !linkRowSlug) return;
     try {
-      await navigator.clipboard.writeText(getPublicVenueUrl(linkRow.slug));
+      await navigator.clipboard.writeText(getPublicVenueUrl(linkRowSlug));
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
@@ -240,10 +242,10 @@ export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
           </p>
           <div className="mt-4 rounded-xl bg-ink-50 border border-ink-100 px-4 py-3 font-mono text-sm break-all">
             {linkRow?.is_published && linkRow.slug
-              ? getPublicVenueUrl(linkRow.slug)
+              ? getPublicVenueUrl(linkRowSlug)
               : 'Страница пока не опубликована'}
           </div>
-          {linkRow?.is_published && linkRow.slug ? (
+          {linkRowIsPublished && linkRowSlug ? (
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
@@ -253,7 +255,7 @@ export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
                 {copied ? 'Скопировано' : 'Скопировать ссылку'}
               </button>
               <a
-                href={getPublicVenueUrl(linkRow.slug)}
+                href={getPublicVenueUrl(linkRowSlug)}
                 target="_blank"
                 rel="noreferrer"
                 className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ink-900 px-3 py-2.5 text-sm font-semibold text-white hover:bg-ink-800"
