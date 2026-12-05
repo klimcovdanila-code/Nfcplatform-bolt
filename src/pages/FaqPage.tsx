@@ -84,7 +84,7 @@ export function FaqPage({ onSignOut, onMenu, accountType }: Props) {
   return (
     <>
       {accountType === "Гость" ? (
-        <header className="border-b border-ink-100 bg-white px-4 py-4"><div className="mx-auto flex max-w-4xl items-center justify-between"><Link to="/" className="text-sm font-semibold text-ink-600">NFC Platform</Link><Link to="/account" className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-semibold text-white">Личный кабинет</Link></div></header>
+        <header className="border-b border-ink-100 bg-white px-4 py-4"><div className="mx-auto flex max-w-4xl items-center justify-between"><Link to="/advertising" className="text-sm font-semibold text-ink-600">NFC Platform</Link><Link to="/account" className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-semibold text-white">Личный кабинет</Link></div></header>
       ) : <TopHeader title="FAQ и помощь" onMenu={onMenu} onSignOut={onSignOut} />}
       <PageShell>
         <div className="mx-auto max-w-4xl animate-fadeIn space-y-6">
