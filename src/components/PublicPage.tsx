@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   MapPin, Wifi, Phone, Clock, Star, Gift, Send, Instagram, MessageCircle, Music2,
-  Smartphone, Coffee, ExternalLink, Copy, Check, UtensilsCrossed,
+  Smartphone, ExternalLink, Copy, Check, UtensilsCrossed,
 } from 'lucide-react';
 import type { Venue } from '@/types';
 import { safeExternalUrl } from '@/lib/safeUrl';
