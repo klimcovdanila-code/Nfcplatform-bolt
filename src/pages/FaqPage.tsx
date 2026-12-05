@@ -1,4 +1,5 @@
 import { BookOpen, ShieldCheck, UserRound, Users, Nfc, CircleHelp } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { PageShell } from '@/components/Sidebar';
 import { TopHeader } from '@/components/TopHeader';
 
@@ -82,7 +83,9 @@ const sections = [
 export function FaqPage({ onSignOut, onMenu, accountType }: Props) {
   return (
     <>
-      <TopHeader title="FAQ и помощь" onMenu={onMenu} onSignOut={onSignOut} />
+      {accountType === "Гость" ? (
+        <header className="border-b border-ink-100 bg-white px-4 py-4"><div className="mx-auto flex max-w-4xl items-center justify-between"><Link to="/" className="text-sm font-semibold text-ink-600">NFC Platform</Link><Link to="/account" className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-semibold text-white">Личный кабинет</Link></div></header>
+      ) : <TopHeader title="FAQ и помощь" onMenu={onMenu} onSignOut={onSignOut} />}
       <PageShell>
         <div className="mx-auto max-w-4xl animate-fadeIn space-y-6">
           <section className="overflow-hidden rounded-3xl bg-ink-950 p-6 text-white sm:p-8">
