@@ -68,10 +68,15 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
     { url: venue.messengers.vk, label: 'VK', icon: <Music2 size={18} /> },
   ].filter((item) => safeExternalUrl(item.url));
   const mapLinks = [
-    { url: venue.maps.yandex, label: 'Яндекс Карты' },
-    { url: venue.maps.google, label: 'Google Maps' },
-    { url: venue.maps.twogis, label: '2ГИС' },
-  ].filter((item) => safeExternalUrl(item.url));
+    { key: 'yandex' as const, url: venue.maps.yandex, label: 'Яндекс Карты' },
+    { key: 'twogis' as const, url: venue.maps.twogis, label: '2ГИС' },
+    { key: 'google' as const, url: venue.maps.google, label: 'Google Maps' },
+  ].filter((item) => (venue.maps.enabled?.[item.key] ?? Boolean(item.url)) && safeExternalUrl(item.url));
+  const reviewLinks = [
+    { key: 'yandex' as const, url: venue.reviews.yandex, label: 'Яндекс Карты' },
+    { key: 'twogis' as const, url: venue.reviews.twogis, label: '2ГИС' },
+    { key: 'google' as const, url: venue.reviews.google, label: 'Google Maps' },
+  ].filter((item) => (venue.reviews.enabled?.[item.key] ?? Boolean(item.url)) && safeExternalUrl(item.url));
   const customLinks = venue.links.items.filter((item) => safeExternalUrl(item.url));
 
   return (
@@ -245,7 +250,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
             </section>
           )}
 
-          {mapLinks.length > 0 && (
+          {venue.blocks.maps && mapLinks.length > 0 && (
             <section className={card}>
               <div className="flex items-center gap-2">
                 <MapPin size={16} style={{ color: b.primaryColor }} />
@@ -265,6 +270,36 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
                       <ExternalLink size={15} className="text-ink-300" />
                     </a>
                   ))}
+              </div>
+            </section>
+          )}
+
+          {venue.blocks.reviews && reviewLinks.length > 0 && (
+            <section className={card}>
+              <div className="flex items-center gap-2">
+                <Star size={16} style={{ color: b.accentColor }} />
+                <div>
+                  <h2 className={`font-bold ${heading}`}>Оставить отзыв</h2>
+                  <p className={`mt-0.5 text-xs ${muted}`}>Выберите удобную площадку</p>
+                </div>
+              </div>
+              <div className="mt-3 grid gap-2">
+                {reviewLinks.map((item) => (
+                  <a
+                    key={item.key}
+                    href={safeExternalUrl(item.url) ?? undefined}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${heading}`}
+                    style={{ backgroundColor: chipBg }}
+                  >
+                    <span>{item.label}</span>
+                    <span className="flex items-center gap-2 text-xs font-semibold" style={{ color: b.primaryColor }}>
+                      Оставить отзыв
+                      <ExternalLink size={14} />
+                    </span>
+                  </a>
+                ))}
               </div>
             </section>
           )}
