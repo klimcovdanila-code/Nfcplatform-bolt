@@ -1,4 +1,4 @@
-import { Building2, LayoutDashboard, Nfc, Plus, Search, Megaphone, Palette, CloudOff, Users } from 'lucide-react';
+import { Building2, LayoutDashboard, Nfc, Plus, Search, Megaphone, Palette, CloudOff, Users, CircleHelp } from 'lucide-react';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -11,12 +11,13 @@ const NAV = [
   { to: '/templates', label: 'Шаблоны', icon: Palette },
   { to: '/nfc', label: 'NFC-метки', icon: Nfc },
   { to: '/landing', label: 'Промо-сайт', icon: Megaphone },
+  { to: '/faq', label: 'FAQ и помощь', icon: CircleHelp },
 ];
 
 interface SidebarProps {
   open: boolean;
   onClose: () => void;
-  user: { name: string; email: string };
+  user: { name: string; email: string; accountType: string };
 }
 
 export function Sidebar({ open, onClose, user }: SidebarProps) {
@@ -62,6 +63,7 @@ export function Sidebar({ open, onClose, user }: SidebarProps) {
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">{user.name}</p>
             <p className="truncate text-xs text-ink-400">{user.email}</p>
+            <span className="mt-1 inline-flex rounded-full bg-primary-50 px-2 py-0.5 text-[10px] font-bold text-primary-700">{user.accountType || 'Тип не определён'}</span>
           </div>
         </div>
         <p className="mt-3 px-1 text-[11px] leading-relaxed text-ink-400 flex items-start gap-1.5">
