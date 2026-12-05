@@ -3,7 +3,13 @@ import { supabase } from '@/lib/supabase';
 import { emptyVenue } from '@/demo';
 import type { Venue } from '@/types';
 
-export type VenueRow = Record<string, any>;
+export type VenueRow = Record<string, unknown>;
+
+function asRecord(value: unknown): VenueRow {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? value as VenueRow
+    : {};
+}
 
 /** Generates a readable slug with a high-entropy suffix for every venue. */
 const CYRILLIC_SLUG_MAP: Record<string, string> = {
@@ -49,7 +55,7 @@ export function venueDisplayName(row: VenueRow): string {
 
 export function rowToVenue(row: VenueRow): Venue {
   const base = emptyVenue();
-  const b = typeof row.branding === 'object' && row.branding !== null ? row.branding : {};
+  const b = asRecord(row.branding);
   const name = venueDisplayName(row);
   return {
     ...base,
@@ -66,28 +72,31 @@ export function rowToVenue(row: VenueRow): Venue {
       accentColor: typeof b.accentColor === 'string' ? b.accentColor : base.branding.accentColor,
       style: b.style === 'dark' ? 'dark' : 'light',
     },
-    blocks: { ...base.blocks, ...(typeof row.blocks === 'object' && row.blocks !== null ? row.blocks : {}) },
-    maps: { ...base.maps, ...(typeof row.maps === 'object' && row.maps !== null ? row.maps : {}) },
-    wifi: { ...base.wifi, ...(typeof row.wifi === 'object' && row.wifi !== null ? row.wifi : {}) },
+    blocks: { ...base.blocks, ...asRecord(row.blocks) } as Venue['blocks'],
+    maps: { ...base.maps, ...asRecord(row.maps) } as Venue['maps'],
+    wifi: { ...base.wifi, ...asRecord(row.wifi) } as Venue['wifi'],
     menu:
-      typeof row.menu === 'object' && row.menu !== null && Array.isArray(row.menu.items)
-        ? row.menu
+      Array.isArray(asRecord(row.menu).items)
+        ? row.menu as Venue['menu']
         : base.menu,
-    booking: { ...base.booking, ...(typeof row.booking === 'object' && row.booking !== null ? row.booking : {}) },
-    tips: { ...base.tips, ...(typeof row.tips === 'object' && row.tips !== null ? row.tips : {}) },
-    promos: Array.isArray(row.promos) ? row.promos : [],
-    messengers: { ...base.messengers, ...(typeof row.messengers === 'object' && row.messengers !== null ? row.messengers : {}) },
-    contacts: { ...base.contacts, ...(typeof row.contacts === 'object' && row.contacts !== null ? row.contacts : {}) },
-    links: { ...base.links, ...(typeof row.links === 'object' && row.links !== null ? row.links : {}) },
+    booking: { ...base.booking, ...asRecord(row.booking) } as Venue['booking'],
+    tips: { ...base.tips, ...asRecord(row.tips) } as Venue['tips'],
+    promos: Array.isArray(row.promos) ? row.promos as Venue['promos'] : [],
+    messengers: { ...base.messengers, ...asRecord(row.messengers) } as Venue['messengers'],
+    contacts: { ...base.contacts, ...asRecord(row.contacts) } as Venue['contacts'],
+    links: { ...base.links, ...asRecord(row.links) } as Venue['links'],
     nfcTags: Array.isArray(row.nfc_tags)
-      ? row.nfc_tags.map((t: VenueRow, i: number) => ({
-          id: String(t.id ?? i),
-          label: typeof t.label === 'string' ? t.label : 'Метка',
-          code: typeof t.code === 'string' ? t.code : '—',
-          status: t.status === 'active' || t.status === 'ordered' ? t.status : 'inactive',
-          scans: Number(t.scans ?? 0),
-          lastScan: typeof t.last_scan === 'string' ? t.last_scan : undefined,
-        }))
+      ? row.nfc_tags.map((value, i) => {
+          const tag = asRecord(value);
+          return {
+            id: String(tag.id ?? i),
+            label: typeof tag.label === 'string' ? tag.label : 'Метка',
+            code: typeof tag.code === 'string' ? tag.code : '—',
+            status: tag.status === 'active' || tag.status === 'ordered' ? tag.status : 'inactive',
+            scans: Number(tag.scans ?? 0),
+            lastScan: typeof tag.last_scan === 'string' ? tag.last_scan : undefined,
+          };
+        })
       : [],
     views: Number(row.views ?? 0),
     createdAt: typeof row.created_at === 'string' ? new Date(row.created_at).toLocaleDateString('ru-RU') : '',
