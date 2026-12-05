@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Eye, Pencil, ExternalLink, Nfc, MapPin, Search, AlertTriangle, RefreshCw } from 'lucide-react';
 import { PageShell } from '@/components/Sidebar';
@@ -7,6 +7,7 @@ import { Modal } from '@/components/ui/Modal';
 import { useVenues, rowToVenue, venueDisplayName, type VenueRow } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
 import { getPublicVenueUrl } from '@/lib/publicUrl';
+import { TransferVenueButton, VenueTransferInbox } from '@/components/VenueManagementTransfers';
 
 interface VenuesPageProps {
   onSignOut: () => void;
@@ -20,6 +21,26 @@ export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
   const [publishingId, setPublishingId] = useState<string | null>(null);
   const [publicationError, setPublicationError] = useState('');
   const [copied, setCopied] = useState(false);
+  const [canTransferAll, setCanTransferAll] = useState(false);
+  const [transferableVenueIds, setTransferableVenueIds] = useState<Set<string>>(new Set());
+  const [transferRefresh, setTransferRefresh] = useState(0);
+
+  useEffect(() => {
+    let alive = true;
+    void supabase.auth.getUser().then(async ({ data }) => {
+      if (!data.user) return;
+      const [membershipResult, adminResult] = await Promise.all([
+        supabase.from('venue_members').select('venue_id, role').eq('user_id', data.user.id),
+        supabase.from('platform_admins').select('user_id').eq('user_id', data.user.id).maybeSingle(),
+      ]);
+      if (!alive) return;
+      setCanTransferAll(!!adminResult.data && !adminResult.error);
+      setTransferableVenueIds(new Set((membershipResult.data ?? [])
+        .filter((member) => member.role === 'owner' || member.role === 'partner_assistant')
+        .map((member) => member.venue_id)));
+    });
+    return () => { alive = false; };
+  }, [venues]);
 
   const filtered = venues.filter((v) => venueDisplayName(v).toLowerCase().includes(query.toLowerCase()));
   const linkRow = venues.find((v) => v.id === linkVenue);
@@ -78,6 +99,7 @@ export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
       />
       <PageShell>
         <div className="animate-fadeIn space-y-5">
+          <VenueTransferInbox key={transferRefresh} />
           {publicationError && (
             <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
               {publicationError}
@@ -186,7 +208,7 @@ export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
                           </span>
                         </div>
 
-                        <div className="mt-4 flex gap-2">
+                        <div className="mt-4 flex flex-wrap gap-2">
                           <Link
                             to={`/venues/${v.id}/edit`}
                             className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-ink-900 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-ink-800"
@@ -201,6 +223,13 @@ export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
                           >
                             <Eye size={15} />
                           </Link>
+                          {(canTransferAll || transferableVenueIds.has(v.id)) && (
+                            <TransferVenueButton
+                              venueId={v.id}
+                              venueName={venueDisplayName(row)}
+                              onCreated={() => setTransferRefresh((value) => value + 1)}
+                            />
+                          )}
                           <button
                             onClick={() => setLinkVenue(v.id)}
                             className="grid place-items-center rounded-xl border border-ink-200 px-3 py-2 text-ink-600 transition-colors hover:border-ink-300 hover:text-ink-900"
