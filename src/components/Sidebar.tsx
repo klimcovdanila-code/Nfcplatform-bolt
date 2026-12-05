@@ -1,4 +1,4 @@
-import { Building2, LayoutDashboard, Nfc, Plus, Search, Megaphone, Palette, CloudOff, Users, CircleHelp } from 'lucide-react';
+import { Building2, LayoutDashboard, Nfc, Plus, Search, Megaphone, Palette, CloudOff, Users, CircleHelp, UserRound } from 'lucide-react';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -12,6 +12,7 @@ const NAV = [
   { to: '/nfc', label: 'NFC-метки', icon: Nfc },
   { to: '/landing', label: 'Промо-сайт', icon: Megaphone },
   { to: '/faq', label: 'FAQ и помощь', icon: CircleHelp },
+  { to: '/account', label: 'Личный кабинет', icon: UserRound },
 ];
 
 interface SidebarProps {
@@ -26,6 +27,8 @@ export function Sidebar({ open, onClose, user }: SidebarProps) {
   const isActive = (to: string) =>
     to === '/' ? location.pathname === '/' : location.pathname === to || location.pathname.startsWith(to + '/');
 
+  const visibleNav = NAV.filter(({ to }) => !(user.accountType === 'Владелец' && to === '/landing'));
+
   const nav = (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-6 pt-7 pb-6">
@@ -39,7 +42,7 @@ export function Sidebar({ open, onClose, user }: SidebarProps) {
       </div>
 
       <nav className="flex-1 space-y-1 px-3 overflow-y-auto scrollbar-thin">
-        {NAV.map(({ to, label, icon: Icon }) => (
+        {visibleNav.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}
             to={to}

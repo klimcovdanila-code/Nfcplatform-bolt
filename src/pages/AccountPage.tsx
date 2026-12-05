@@ -1,0 +1,44 @@
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ShieldCheck, UserRound, Building2, BookOpen, LogOut } from 'lucide-react';
+
+interface AccountPageProps {
+  user: { name: string; email: string; accountType: string };
+  onSignOut: () => void;
+}
+
+const rolePermissions: Record<string, string[]> = {
+  'Главный администратор': ['Управление платформой и аккаунтами', 'Доступ ко всем заведениям', 'Управление партнёрами и владельцами'],
+  'Партнёр': ['Создание заведений', 'Управление назначенными заведениями', 'Передача управления в рамках доступных прав'],
+  'Владелец': ['Управление собственными заведениями', 'Редактирование страниц и отзывов', 'Просмотр NFC-меток своих заведений'],
+  'Пользователь': ['Просмотр справки и демо редактора'],
+};
+
+export function AccountPage({ user, onSignOut }: AccountPageProps) {
+  const permissions = rolePermissions[user.accountType] ?? rolePermissions.Пользователь;
+  return (
+    <main className="min-h-screen bg-ink-50">
+      <header className="border-b border-ink-100 bg-white">
+        <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
+          <Link to="/" className="text-sm font-semibold text-ink-600"><ArrowLeft size={16} className="mr-1 inline"/>На главную</Link>
+          <button onClick={onSignOut} className="text-sm font-semibold text-ink-500 hover:text-ink-900"><LogOut size={15} className="mr-1 inline"/>Выйти</button>
+        </div>
+      </header>
+      <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
+        <section className="rounded-3xl bg-ink-950 p-6 text-white">
+          <div className="flex items-center gap-3"><div className="grid size-12 place-items-center rounded-2xl bg-white/10"><UserRound size={23}/></div><div><p className="text-sm text-white/60">Личный кабинет</p><h1 className="text-2xl font-extrabold">{user.name}</h1></div></div>
+          <p className="mt-4 text-sm text-white/65">{user.email}</p>
+          <div className="mt-4 flex flex-wrap gap-2"><span className="rounded-full bg-primary-500/20 px-3 py-1.5 text-sm font-bold text-primary-200">{user.accountType || 'Определяем тип…'}</span><span className="rounded-full bg-emerald-500/15 px-3 py-1.5 text-sm font-bold text-emerald-200">Аккаунт активен</span></div>
+        </section>
+        <section className="rounded-2xl border border-ink-100 bg-white p-5 shadow-card">
+          <h2 className="flex items-center gap-2 font-extrabold"><ShieldCheck size={18}/>Ваши полномочия</h2>
+          <ul className="mt-4 space-y-3">{permissions.map(item => <li key={item} className="flex items-start gap-2 text-sm text-ink-600"><span className="mt-1 size-2 rounded-full bg-primary-500"/>{item}</li>)}</ul>
+          <p className="mt-4 text-xs leading-relaxed text-ink-400">Фактические действия дополнительно проверяются системой прав доступа. Этот список — краткая справка, а не способ выдать себе дополнительные права.</p>
+        </section>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Link to="/faq" className="rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card"><BookOpen size={18} className="mb-2 text-primary-600"/>FAQ и помощь</Link>
+          <Link to="/demo" className="rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card"><Building2 size={18} className="mb-2 text-primary-600"/>Демо редактора</Link>
+        </div>
+      </div>
+    </main>
+  );
+}
