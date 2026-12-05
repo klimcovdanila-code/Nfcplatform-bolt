@@ -115,6 +115,16 @@ function AppContent() {
     </Routes>;
   }
 
+  if (pathname === '/partner-demo') {
+    if (!accountType || accountType === 'Определяем тип кабинета…') {
+      return <div className="min-h-screen grid place-items-center bg-ink-50"><p className="text-sm text-ink-500">Проверяем доступ к демо-стенду…</p></div>;
+    }
+    if (['Главный администратор', 'Партнёр', 'Владелец'].includes(accountType)) {
+      return <DemoWorkspacePage mode="partner" />;
+    }
+    return <Navigate to="/" replace />;
+  }
+
   const displayName = (session.user_metadata?.full_name as string | undefined) ?? session.email?.split('@')[0] ?? 'Пользователь';
   const user = { name: displayName, email: session.email ?? '', accountType };
   const signOut = () => { void supabase.auth.signOut(); };
@@ -144,7 +154,6 @@ function Shell({ user, onSignOut }: {
           <Route path="/templates" element={<TemplatesPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           <Route path="/nfc" element={<NfcPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           {user.accountType === 'Главный администратор' && <Route path="/landing" element={<LandingPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}
-          {['Главный администратор', 'Партнёр', 'Владелец'].includes(user.accountType) && <Route path="/partner-demo" element={<DemoWorkspacePage mode="partner"/>}/>}
           <Route path="/demo" element={<Navigate to="/advertising/demo" replace/>}/>
           <Route path="*" element={<Navigate to="/" replace/>}/>
         </Routes>
