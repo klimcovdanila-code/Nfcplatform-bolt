@@ -4,7 +4,7 @@ import { Plus, Eye, Pencil, ExternalLink, Nfc, MapPin, Search, AlertTriangle, Re
 import { PageShell } from '@/components/Sidebar';
 import { TopHeader } from '@/components/TopHeader';
 import { Modal } from '@/components/ui/Modal';
-import { useVenues, rowToVenue, venueDisplayName } from '@/lib/venues';
+import { useVenues, rowToVenue, venueDisplayName, type VenueRow } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
 import { getPublicVenueUrl } from '@/lib/publicUrl';
 
@@ -24,7 +24,7 @@ export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
   const filtered = venues.filter((v) => venueDisplayName(v).toLowerCase().includes(query.toLowerCase()));
   const linkRow = venues.find((v) => v.id === linkVenue);
 
-  const togglePublication = async (row: Record<string, any>) => {
+  const togglePublication = async (row: VenueRow) => {
     const rowId = String(row.id);
     if (publishingId) return;
     setPublishingId(rowId);
