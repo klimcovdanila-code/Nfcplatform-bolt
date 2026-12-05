@@ -116,7 +116,7 @@ function AppContent() {
   }
 
   if (pathname === '/partner-demo') {
-    if (accountType === 'Определяем тип кабинета…') {
+    if (!accountType || accountType === 'Определяем тип кабинета…') {
       return <div className="min-h-screen grid place-items-center bg-ink-50"><p className="text-sm text-ink-500">Проверяем доступ к демо-стенду…</p></div>;
     }
     if (['Главный администратор', 'Партнёр', 'Владелец'].includes(accountType)) {
