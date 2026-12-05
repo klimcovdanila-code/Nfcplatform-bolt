@@ -73,7 +73,6 @@ export function rowToVenue(row: VenueRow): Venue {
       style: b.style === 'dark' ? 'dark' : 'light',
     },
     blocks: { ...base.blocks, ...asRecord(row.blocks) } as Venue['blocks'],
-    maps: { ...base.maps, ...asRecord(row.maps) } as Venue['maps'],
     reviews: {
       ...base.reviews,
       ...asRecord(asRecord(row.links).reviews),
@@ -117,7 +116,6 @@ export function venueToPayload(venue: Venue, raw: VenueRow): VenueRow {
       case 'slug': payload[key] = venue.slug; break;
       case 'branding': payload[key] = venue.branding; break;
       case 'blocks': payload[key] = venue.blocks; break;
-      case 'maps': payload[key] = venue.maps; break;
       case 'wifi': payload[key] = venue.wifi; break;
       case 'menu': payload[key] = venue.menu; break;
       case 'booking': payload[key] = venue.booking; break;
