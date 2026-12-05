@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Nfc, Plus, Package, QrCode, Activity } from 'lucide-react';
+import { Nfc, Package, QrCode, Activity } from 'lucide-react';
 import { TopHeader } from '@/components/TopHeader';
 import { PageShell } from '@/components/Sidebar';
 import { Modal } from '@/components/ui/Modal';
