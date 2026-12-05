@@ -18,7 +18,7 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { PublicVenuePage } from '@/pages/PublicVenuePage';
 import { FaqPage } from '@/pages/FaqPage';
 import { PublicHomePage } from '@/pages/PublicHomePage';
-import { DemoPage } from '@/pages/DemoPage';
+import { DemoWorkspacePage } from '@/pages/DemoWorkspacePage';
 import { AccountPage } from '@/pages/AccountPage';
 
 function ScrollToTop() {
@@ -34,12 +34,13 @@ export default function App() {
 function AppContent() {
   const { pathname } = useLocation();
   const isPublicVenue = pathname.startsWith('/p/');
+  const isAdvertisingSite = pathname === '/advertising' || pathname.startsWith('/advertising/');
   const [session, setSession] = useState<User | null | undefined>(undefined);
   const [passwordRecovery, setPasswordRecovery] = useState(false);
   const [accountType, setAccountType] = useState('Определяем тип кабинета…');
 
   useEffect(() => {
-    if (isPublicVenue || !isSupabaseConfigured) return;
+    if (isPublicVenue || isAdvertisingSite || !isSupabaseConfigured) return;
     let mounted = true;
     const startupTimeout = window.setTimeout(() => {
       if (mounted) setSession(null);
@@ -65,7 +66,7 @@ function AppContent() {
       window.clearTimeout(startupTimeout);
       sub.subscription.unsubscribe();
     };
-  }, [isPublicVenue]);
+  }, [isPublicVenue, isAdvertisingSite]);
 
   useEffect(() => {
     if (!session) { setAccountType(''); return; }
@@ -86,6 +87,15 @@ function AppContent() {
     return <Routes><Route path="/p/:slug" element={<PublicVenuePage />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>;
   }
 
+  if (isAdvertisingSite) {
+    return <Routes>
+      <Route path="/advertising" element={<PublicHomePage />} />
+      <Route path="/advertising/demo" element={<DemoWorkspacePage mode="advertising" />} />
+      <Route path="/advertising/faq" element={<FaqPage onMenu={() => undefined} onSignOut={() => undefined} accountType="Гость" />} />
+      <Route path="*" element={<Navigate to="/advertising" replace />} />
+    </Routes>;
+  }
+
   if (!isSupabaseConfigured) return <ConfigErrorScreen />;
 
   if (session === undefined) {
@@ -98,8 +108,8 @@ function AppContent() {
     return <Routes>
       <Route path="/" element={<PublicHomePage />} />
       <Route path="/account" element={<AuthPage />} />
-      <Route path="/faq" element={<FaqPage onMenu={() => undefined} onSignOut={() => undefined} accountType="Гость" />} />
-      <Route path="/demo" element={<DemoPage />} />
+      <Route path="/faq" element={<Navigate to="/advertising/faq" replace />} />
+      <Route path="/demo" element={<Navigate to="/advertising/demo" replace />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>;
   }
@@ -133,7 +143,8 @@ function Shell({ user, onSignOut }: {
           <Route path="/templates" element={<TemplatesPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           <Route path="/nfc" element={<NfcPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           {user.accountType === 'Главный администратор' && <Route path="/landing" element={<LandingPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}
-          <Route path="/demo" element={<DemoPage/>}/>
+          {['Главный администратор', 'Партнёр', 'Владелец'].includes(user.accountType) && <Route path="/partner-demo" element={<DemoWorkspacePage mode="partner"/>}/>}
+          <Route path="/demo" element={<Navigate to="/advertising/demo" replace/>}/>
           <Route path="*" element={<Navigate to="/" replace/>}/>
         </Routes>
       </div>
