@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, UserRound, Building2, BookOpen, LogOut } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, UserRound, Building2, BookOpen, LogOut, Megaphone, MonitorSmartphone } from 'lucide-react';
 
 interface AccountPageProps {
   user: { name: string; email: string; accountType: string };
@@ -34,10 +34,30 @@ export function AccountPage({ user, onSignOut }: AccountPageProps) {
           <ul className="mt-4 space-y-3">{permissions.map(item => <li key={item} className="flex items-start gap-2 text-sm text-ink-600"><span className="mt-1 size-2 rounded-full bg-primary-500"/>{item}</li>)}</ul>
           <p className="mt-4 text-xs leading-relaxed text-ink-400">Фактические действия дополнительно проверяются системой прав доступа. Этот список — краткая справка, а не способ выдать себе дополнительные права.</p>
         </section>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Link to="/faq" className="rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card"><BookOpen size={18} className="mb-2 text-primary-600"/>FAQ и помощь</Link>
-          <Link to="/demo" className="rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card"><Building2 size={18} className="mb-2 text-primary-600"/>Демо редактора</Link>
-        </div>
+        {user.accountType === 'Главный администратор' ? (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Link to="/advertising" className="rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card">
+              <Megaphone size={18} className="mb-2 text-primary-600"/>Рекламная площадка
+              <span className="mt-1 block text-xs font-normal text-ink-400">Публичная ссылка для будущих партнёров и посетителей</span>
+            </Link>
+            <Link to="/partner-demo" className="rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card">
+              <MonitorSmartphone size={18} className="mb-2 text-primary-600"/>Демо-стенд партнёров
+              <span className="mt-1 block text-xs font-normal text-ink-400">Закрытый тестовый режим для партнёров и владельцев</span>
+            </Link>
+          </div>
+        ) : user.accountType === 'Партнёр' || user.accountType === 'Владелец' ? (
+          <div>
+            <Link to="/partner-demo" className="block rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card">
+              <MonitorSmartphone size={18} className="mb-2 text-primary-600"/>Демо-стенд
+              <span className="mt-1 block text-xs font-normal text-ink-400">Без реальных заведений, сохранения и создания ссылок</span>
+            </Link>
+          </div>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Link to="/advertising/faq" className="rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card"><BookOpen size={18} className="mb-2 text-primary-600"/>FAQ и помощь</Link>
+            <Link to="/advertising/demo" className="rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card"><Building2 size={18} className="mb-2 text-primary-600"/>Демо редактора</Link>
+          </div>
+        )}
       </div>
     </main>
   );
