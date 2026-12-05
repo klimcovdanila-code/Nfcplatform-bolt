@@ -125,14 +125,14 @@ function Shell({ user, onSignOut }: {
           <Route path="/account" element={<AccountPage user={user} onSignOut={onSignOut}/>}/>
           <Route path="/faq" element={<FaqPage onMenu={onMenu} onSignOut={onSignOut} accountType={user.accountType}/>}/>
           <Route path="/" element={<DashboardPage user={user} onSignOut={onSignOut} onMenu={onMenu}/>}/>
-          <Route path="/users" element={<UsersPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
+          {user.accountType === 'Главный администратор' && <Route path="/users" element={<UsersPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}
           <Route path="/venues" element={<VenuesPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           <Route path="/venues/new" element={<NewVenuePage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           <Route path="/venues/:id/edit" element={<EditorPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           <Route path="/venues/:id/preview" element={<PreviewPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           <Route path="/templates" element={<TemplatesPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           <Route path="/nfc" element={<NfcPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
-          {user.accountType !== 'Владелец' && <Route path="/landing" element={<LandingPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}
+          {user.accountType === 'Главный администратор' && <Route path="/landing" element={<LandingPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}
           <Route path="/demo" element={<DemoPage/>}/>
           <Route path="*" element={<Navigate to="/" replace/>}/>
         </Routes>
