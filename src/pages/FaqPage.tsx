@@ -1,4 +1,4 @@
-import { BookOpen, ShieldCheck, UserRound, Users, Nfc, ArrowLeftRight, MessageCircle, CircleHelp } from 'lucide-react';
+import { BookOpen, ShieldCheck, UserRound, Users, Nfc, MessageCircle, CircleHelp } from 'lucide-react';
 import { PageShell } from '@/components/Sidebar';
 import { TopHeader } from '@/components/TopHeader';
 
