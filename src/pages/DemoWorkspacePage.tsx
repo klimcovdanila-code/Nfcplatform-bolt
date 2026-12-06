@@ -6,6 +6,7 @@ import {
   Phone, CalendarCheck, Link2, Plus, Trash2, MonitorSmartphone,
 } from 'lucide-react';
 import { PublicPage } from '@/components/PublicPage';
+import { CompanyShowcase } from '@/components/CompanyShowcase';
 import { ShareableUrl } from '@/components/ShareableUrl';
 import { demoVenues } from '@/demo';
 import type { Venue, BlockType, MenuItem, PromoItem } from '@/types';
@@ -65,7 +66,7 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
 
   const headerLink = isPartnerMode ? '/account' : '/advertising';
   const headerLabel = isPartnerMode ? 'В личный кабинет' : 'На рекламную страницу';
-  const title = isPartnerMode ? 'Демо-стенд партнёра' : 'Попробуйте редактор NFC-страницы';
+  const title = isPartnerMode ? 'Демо-стенд для компаний' : 'Попробуйте редактор NFC-страницы';
 
   return (
     <main className="min-h-screen bg-ink-50">
@@ -87,16 +88,16 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
       </header>
 
       <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:py-9">
-        <ShareableUrl path={isPartnerMode ? '/partner-demo' : '/advertising'} title={isPartnerMode ? 'Ссылка на демо-стенд партнёров' : 'Ссылка на рекламную площадку'} description={isPartnerMode ? 'Отправляйте эту ссылку партнёрам и владельцам. Для входа потребуется активный аккаунт.' : 'Публичная ссылка — её можно отправлять будущим партнёрам и всем желающим.'}/>
+        <ShareableUrl path={isPartnerMode ? '/partner-demo' : '/advertising'} title={isPartnerMode ? 'Ссылка на демо-стенд для компаний' : 'Ссылка на рекламную площадку'} description={isPartnerMode ? 'Закрытый информационный стенд для владельцев, управляющих и маркетологов компаний. Требуется активный аккаунт.' : 'Публичная ссылка для потенциальных партнёров и оптовых покупателей карт.'}/>
         <section className="overflow-hidden rounded-3xl bg-ink-950 p-6 text-white sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-primary-200">
-                <MonitorSmartphone size={15} />{isPartnerMode ? 'Песочница аккаунта' : 'Открытая демо-площадка'}
+                <MonitorSmartphone size={15} />{isPartnerMode ? 'Информация для владельцев и команд компаний' : 'Открытая демо-площадка для партнёров'}
               </div>
               <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">{title}</h1>
               <p className="mt-2 text-sm leading-relaxed text-white/65">
-                Настраивайте демо-страницу, включайте блоки и проверяйте результат. Все изменения остаются только в этом окне: реальные заведения, аккаунты, NFC-ссылки и публикации не создаются.
+                {isPartnerMode ? 'Узнайте, как NFC-карта помогает работе с гостями и маркетингу компании. Изучите возможности системы, покрутите демонстрационную карту в 3D и попробуйте редактор цифровой страницы. Здесь нет оптовых цен, реальных заведений и публикаций.' : 'Покажите клиенту, как выглядит цифровая страница и какие задачи решает NFC-карта. Меняйте демонстрационные данные и оформление. Все изменения остаются только в этом окне: реальные заведения, аккаунты, NFC-ссылки и публикации не создаются.'}
               </p>
             </div>
             <button type="button" onClick={reset} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/15">
@@ -104,6 +105,8 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
             </button>
           </div>
         </section>
+
+        {isPartnerMode && <CompanyShowcase />}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex rounded-xl bg-ink-100 p-1">
