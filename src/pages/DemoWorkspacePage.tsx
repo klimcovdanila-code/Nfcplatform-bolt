@@ -73,11 +73,11 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
     <main className="min-h-screen bg-[#080c0a] text-white">
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#080c0a]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-          <Link to={headerLink} className="text-sm font-semibold text-ink-600 hover:text-ink-900">
+          <div className="flex items-center gap-4"><BrandLogo to={headerLink}/><Link to={headerLink} className="text-sm font-semibold text-white/55 hover:text-white">
             <ArrowLeft size={16} className="mr-1 inline" />{headerLabel}
-          </Link>
-          <div className="flex items-center gap-2 text-xs font-bold text-ink-500">
-            <ShieldCheck size={16} className="text-primary-600" />
+          </Link></div>
+          <div className="flex items-center gap-2 text-xs font-bold text-white/45">
+            <ShieldCheck size={16} className="text-emerald-300" />
             Только демо
           </div>
           {mode === 'advertising' ? (
@@ -93,7 +93,7 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
         <section className="overflow-hidden rounded-3xl border border-emerald-300/15 bg-gradient-to-br from-[#14251c] to-[#090d0b] p-6 text-white sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-primary-200">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-emerald-200">
                 <MonitorSmartphone size={15} />{isPartnerMode ? 'Информация для владельцев и команд компаний' : 'Открытая демо-площадка для партнёров'}
               </div>
               <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">{title}</h1>
