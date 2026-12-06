@@ -38,10 +38,10 @@ export function AccountPage({ user, onSignOut }: AccountPageProps) {
         {user.accountType === 'Главный администратор' ? (
           <div className="space-y-3">
             <ShareableUrl path="/advertising" title="Ссылка на рекламную площадку" description="Публичная ссылка для будущих партнёров и посетителей." compact/>
-            <ShareableUrl path="/partner-demo" title="Ссылка на демо-стенд партнёров" description="Закрытая ссылка: вход доступен партнёрам и владельцам с активным аккаунтом." compact/>
+            <ShareableUrl path="/partner-demo" title="Ссылка на демо-стенд для компаний" description="Закрытый информационный стенд для владельцев, управляющих и маркетологов компаний." compact/>
           </div>
         ) : user.accountType === 'Партнёр' || user.accountType === 'Владелец' ? (
-          <ShareableUrl path="/partner-demo" title="Ссылка на демо-стенд" description="Эту ссылку можно открыть после входа в аккаунт." compact/>
+          <ShareableUrl path="/partner-demo" title="Ссылка на демо-стенд для компаний" description="Эту ссылку можно открыть после входа в аккаунт." compact/>
         ) : null}
 
         {user.accountType === 'Главный администратор' ? (
@@ -51,15 +51,15 @@ export function AccountPage({ user, onSignOut }: AccountPageProps) {
               <span className="mt-1 block text-xs font-normal text-ink-400">Публичная ссылка для будущих партнёров и посетителей</span>
             </Link>
             <Link to="/partner-demo" className="rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card">
-              <MonitorSmartphone size={18} className="mb-2 text-primary-600"/>Демо-стенд партнёров
-              <span className="mt-1 block text-xs font-normal text-ink-400">Закрытый тестовый режим для партнёров и владельцев</span>
+              <MonitorSmartphone size={18} className="mb-2 text-primary-600"/>Демо-стенд для компаний
+              <span className="mt-1 block text-xs font-normal text-ink-400">Информация о системе, карте и возможностях для бизнеса</span>
             </Link>
           </div>
         ) : user.accountType === 'Партнёр' || user.accountType === 'Владелец' ? (
           <div>
             <Link to="/partner-demo" className="block rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card">
               <MonitorSmartphone size={18} className="mb-2 text-primary-600"/>Демо-стенд
-              <span className="mt-1 block text-xs font-normal text-ink-400">Без реальных заведений, сохранения и создания ссылок</span>
+              <span className="mt-1 block text-xs font-normal text-ink-400">Информация о системе, интерактивная карта и демо редактора</span>
             </Link>
           </div>
         ) : (
