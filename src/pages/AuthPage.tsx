@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Nfc, Mail, Lock, ArrowRight, Sparkles, QrCode, MousePointerClick, LoaderCircle, AlertCircle } from 'lucide-react';
+import { Mail, Lock, ArrowRight, Sparkles, QrCode, MousePointerClick, LoaderCircle, AlertCircle } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
 import { Field, TextInput } from '@/components/ui/Field';
 import { supabase } from '@/lib/supabase';
 
@@ -58,7 +59,7 @@ export function PasswordRecoveryPage() {
     <div className="min-h-screen grid place-items-center bg-ink-50 p-6">
       <form onSubmit={savePassword} className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-sm space-y-4">
         <h1 className="text-2xl font-extrabold">Новый пароль</h1>
-        <p className="text-sm text-ink-500">Введите новый пароль для входа в NFC Platform.</p>
+        <p className="text-sm text-ink-500">Введите новый пароль для входа в NEXO.</p>
         <Field label="Новый пароль">
           <TextInput type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Не менее 8 символов" autoComplete="new-password" />
         </Field>
@@ -144,13 +145,13 @@ export function AuthPage() {
     <div className="min-h-screen grid lg:grid-cols-2">
       <div className="relative hidden lg:flex flex-col justify-between bg-ink-950 text-white p-12 overflow-hidden">
         <div className="absolute -top-32 -left-32 size-96 rounded-full bg-primary-600/30 blur-3xl" />
-        <div className="absolute bottom-0 right-0 size-80 rounded-full bg-amber-500/20 blur-3xl" />
+        <div className="absolute bottom-0 right-0 size-80 rounded-full bg-emerald-400/15 blur-3xl" />
 
         <div className="relative flex items-center gap-3">
           <div className="grid size-11 place-items-center rounded-2xl bg-primary-500">
             <Nfc size={22} />
           </div>
-          <span className="text-xl font-extrabold tracking-tight">NFC Platform</span>
+          <span className="text-xl font-extrabold tracking-tight">NEXO</span>
         </div>
 
         <div className="relative space-y-8">
@@ -183,7 +184,7 @@ export function AuthPage() {
             <div className="grid size-10 place-items-center rounded-2xl bg-primary-600 text-white">
               <Nfc size={20} />
             </div>
-            <span className="text-lg font-extrabold tracking-tight">NFC Platform</span>
+            <span className="text-lg font-extrabold tracking-tight">NEXO</span>
           </div>
 
           <h2 className="text-2xl font-extrabold tracking-tight">
