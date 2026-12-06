@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ShareableUrl } from '@/components/ShareableUrl';
 import { BrandLogo } from '@/components/BrandLogo';
 import { ArrowRight, BadgeCheck, Boxes, ChartNoAxesCombined, Handshake, PackageCheck, ShieldCheck, Store, Truck, Zap } from 'lucide-react';
 
@@ -89,7 +88,6 @@ export function PublicHomePage() {
       <footer className="border-t border-white/[0.07] bg-[#050706]">
         <div className="mx-auto max-w-7xl px-5 py-9 sm:px-8"><div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"><div><BrandLogo to="/advertising"/><p className="mt-3 text-xs text-white/35">NEXO — NFC-инструменты для современного бизнеса.</p></div><div className="flex flex-wrap gap-5 text-sm text-white/45"><Link to="/advertising/demo" className="hover:text-white">Демо продукта</Link><Link to="/advertising/faq" className="hover:text-white">FAQ</Link><Link to="/account" className="hover:text-white">Личный кабинет</Link></div></div><div className="mt-8 border-t border-white/[0.07] pt-5 text-xs text-white/25">© {new Date().getFullYear()} NEXO. Демо не создаёт реальные страницы и ссылки.</div></div>
       </footer>
-      <div className="sr-only"><ShareableUrl path="/advertising" title="Ссылка на рекламную площадку"/></div>
     </main>
   );
 }
