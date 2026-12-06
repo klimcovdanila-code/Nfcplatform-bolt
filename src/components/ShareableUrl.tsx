@@ -28,7 +28,7 @@ export function ShareableUrl({ path, title, description, compact = false }: Shar
   };
 
   return (
-    <section className={`rounded-2xl border border-ink-100 bg-white shadow-card ${compact ? 'p-3' : 'p-4 sm:p-5'}`}>
+    <section className={`nexo-light-card rounded-2xl border border-ink-100 bg-white shadow-card ${compact ? 'p-3' : 'p-4 sm:p-5'}`}>
       <div className="flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-50 text-primary-700"><Link2 size={18}/></span>
         <div className="min-w-0 flex-1">

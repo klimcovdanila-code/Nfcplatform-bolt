@@ -5,23 +5,84 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    -webkit-font-smoothing: antialiased;
-  }
-  body {
-    @apply bg-ink-50 text-ink-900 font-sans;
-  }
-  ::selection {
-    @apply bg-primary-200 text-primary-900;
-  }
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-ink-50 text-ink-900 font-sans; }
+  ::selection { @apply bg-primary-200 text-primary-900; }
+}
+
+/* NEXO authenticated workspace */
+.nexo-app {
+  min-height: 100vh;
+  color: #f4f8f5;
+  background:
+    radial-gradient(900px 520px at 72% -12%, rgba(10, 112, 78, .16), transparent 62%),
+    #080c0a;
+  color-scheme: dark;
+}
+.nexo-app [class~="bg-white"],
+.nexo-app [class*="bg-white/"] { background-color: #101713 !important; }
+.nexo-app [class~="bg-ink-50"],
+.nexo-app [class*="bg-ink-50/"] { background-color: #0c120f !important; }
+.nexo-app [class~="bg-ink-100"],
+.nexo-app [class*="bg-ink-100/"] { background-color: #17211b !important; }
+.nexo-app [class~="border-ink-100"],
+.nexo-app [class~="border-ink-200"],
+.nexo-app [class~="border-ink-300"] { border-color: rgba(224, 255, 239, .11) !important; }
+.nexo-app [class~="text-ink-900"],
+.nexo-app [class~="text-ink-800"],
+.nexo-app [class~="text-ink-700"] { color: #f2f7f4 !important; }
+.nexo-app [class~="text-ink-600"],
+.nexo-app [class~="text-ink-500"] { color: #a6b3ac !important; }
+.nexo-app [class~="text-ink-400"],
+.nexo-app [class~="text-ink-300"] { color: #75857d !important; }
+.nexo-app [class~="bg-primary-50"],
+.nexo-app [class~="bg-primary-100"] { background-color: rgba(36, 206, 145, .12) !important; }
+.nexo-app [class~="text-primary-700"],
+.nexo-app [class~="text-primary-800"],
+.nexo-app [class~="text-primary-600"] { color: #63e3b2 !important; }
+.nexo-app [class~="shadow-card"],
+.nexo-app [class~="shadow-pop"] { box-shadow: 0 18px 48px rgba(0,0,0,.24) !important; }
+.nexo-app input,
+.nexo-app textarea,
+.nexo-app select {
+  color-scheme: dark;
+  background-color: #0b110e;
+  color: #f2f7f4;
+  border-color: rgba(224,255,239,.16);
+}
+.nexo-app input::placeholder,
+.nexo-app textarea::placeholder { color: #68786f; }
+.nexo-app button:focus-visible,
+.nexo-app a:focus-visible,
+.nexo-app input:focus-visible,
+.nexo-app textarea:focus-visible,
+.nexo-app select:focus-visible {
+  outline: 2px solid #35d69c;
+  outline-offset: 3px;
+}
+.nexo-app .nexo-light-card {
+  background: #f8faf9 !important;
+  color: #171d19 !important;
+  border-color: #e4e9e6 !important;
+}
+.nexo-app .nexo-light-card [class~="text-ink-900"],
+.nexo-app .nexo-light-card [class~="text-ink-800"],
+.nexo-app .nexo-light-card [class~="text-ink-700"] { color: #171d19 !important; }
+.nexo-app .nexo-light-card [class~="text-ink-600"],
+.nexo-app .nexo-light-card [class~="text-ink-500"] { color: #5e6b64 !important; }
+.nexo-app .nexo-light-card input {
+  color-scheme: light;
+  background: #f2f5f3 !important;
+  color: #343c37 !important;
+  border-color: #d7dfda !important;
+}
+.nexo-app .nexo-light-card button[class*="bg-ink-900"] {
+  background: #151a17 !important;
+  color: white !important;
 }
 
 @layer utilities {
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    @apply bg-ink-200 rounded-full;
-  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded-full; }
+  .nexo-glow { box-shadow: 0 0 0 1px rgba(69, 225, 163, .08), 0 22px 70px rgba(0,0,0,.28); }
 }
