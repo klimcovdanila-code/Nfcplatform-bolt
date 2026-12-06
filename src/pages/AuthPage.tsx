@@ -147,12 +147,7 @@ export function AuthPage() {
         <div className="absolute -top-32 -left-32 size-96 rounded-full bg-primary-600/30 blur-3xl" />
         <div className="absolute bottom-0 right-0 size-80 rounded-full bg-emerald-400/15 blur-3xl" />
 
-        <div className="relative flex items-center gap-3">
-          <div className="grid size-11 place-items-center rounded-2xl bg-primary-500">
-            <Nfc size={22} />
-          </div>
-          <span className="text-xl font-extrabold tracking-tight">NEXO</span>
-        </div>
+        <div className="relative"><BrandLogo to="/advertising"/></div>
 
         <div className="relative space-y-8">
           <h1 className="text-4xl font-extrabold leading-tight tracking-tight">
@@ -180,12 +175,7 @@ export function AuthPage() {
 
       <div className="flex items-center justify-center p-6 sm:p-12 bg-ink-50">
         <div className="w-full max-w-sm">
-          <div className="lg:hidden flex items-center gap-3 mb-8">
-            <div className="grid size-10 place-items-center rounded-2xl bg-primary-600 text-white">
-              <Nfc size={20} />
-            </div>
-            <span className="text-lg font-extrabold tracking-tight">NEXO</span>
-          </div>
+          <div className="lg:hidden mb-8"><BrandLogo to="/advertising" dark={false}/></div>
 
           <h2 className="text-2xl font-extrabold tracking-tight">
             {'Вход в кабинет'}
