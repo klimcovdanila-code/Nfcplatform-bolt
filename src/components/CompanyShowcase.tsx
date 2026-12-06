@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BarChart3, CalendarCheck, CheckCircle2, MousePointer2, Nfc, Palette, QrCode, ShieldCheck, Smartphone, Star, Wifi } from 'lucide-react';
+import { TrendingUp, CalendarCheck, CheckCircle2, MousePointer2, Nfc, Palette, QrCode, ShieldCheck, Smartphone, Star, Wifi } from 'lucide-react';
 
 export function CompanyShowcase() {
   const [rotateY, setRotateY] = useState(-22);
@@ -18,7 +18,7 @@ export function CompanyShowcase() {
           {[
             { icon: Smartphone, title: 'Гостю проще', text: 'Одно касание смартфоном — и перед человеком контакты, меню, запись и другие важные разделы.' },
             { icon: Star, title: 'Больше отзывов', text: 'Разместите прямую кнопку отзыва, чтобы гостю было проще поделиться впечатлением.' },
-            { icon: BarChart3, title: 'Маркетинг в одном месте', text: 'Ведите гостя к нужному действию: подписке, бронированию, заказу или повторному визиту.' },
+            { icon: TrendingUp, title: 'Маркетинг в одном месте', text: 'Ведите гостя к нужному действию: подписке, бронированию, заказу или повторному визиту.' },
             { icon: Wifi, title: 'Меньше вопросов персоналу', text: 'Гость самостоятельно найдёт Wi-Fi, часы работы, адрес и ответы на частые вопросы.' },
             { icon: CalendarCheck, title: 'Удобные обращения', text: 'Добавьте запись, телефон, мессенджеры и ссылки на ваши сервисы.' },
             { icon: Palette, title: 'В стиле бренда', text: 'Настройте цвета, оформление и состав страницы под формат и фирменный стиль точки.' },
