@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/BrandLogo';
 import { Building2, LayoutDashboard, Nfc, Plus, Search, Megaphone, Palette, CloudOff, Users, CircleHelp, UserRound } from 'lucide-react';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import type { ReactNode } from 'react';
