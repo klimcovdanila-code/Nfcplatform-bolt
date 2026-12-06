@@ -5,6 +5,7 @@ import {
   Palette, SlidersHorizontal, Wifi, Star, Gift, UtensilsCrossed, MessageCircle,
   Phone, CalendarCheck, Link2, Plus, Trash2, MonitorSmartphone,
 } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
 import { PublicPage } from '@/components/PublicPage';
 import { CompanyShowcase } from '@/components/CompanyShowcase';
 import { ShareableUrl } from '@/components/ShareableUrl';
@@ -69,14 +70,14 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
   const title = isPartnerMode ? 'Демо-стенд для компаний' : 'Попробуйте редактор NFC-страницы';
 
   return (
-    <main className="min-h-screen bg-ink-50">
-      <header className="sticky top-0 z-30 border-b border-ink-100 bg-white/95 backdrop-blur">
+    <main className="min-h-screen bg-[#080c0a] text-white">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#080c0a]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-          <Link to={headerLink} className="text-sm font-semibold text-ink-600 hover:text-ink-900">
+          <div className="flex items-center gap-4"><BrandLogo to={headerLink}/><Link to={headerLink} className="text-sm font-semibold text-white/55 hover:text-white">
             <ArrowLeft size={16} className="mr-1 inline" />{headerLabel}
-          </Link>
-          <div className="flex items-center gap-2 text-xs font-bold text-ink-500">
-            <ShieldCheck size={16} className="text-primary-600" />
+          </Link></div>
+          <div className="flex items-center gap-2 text-xs font-bold text-white/45">
+            <ShieldCheck size={16} className="text-emerald-300" />
             Только демо
           </div>
           {mode === 'advertising' ? (
@@ -89,10 +90,10 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
 
       <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:py-9">
         <ShareableUrl path={isPartnerMode ? '/partner-demo' : '/advertising'} title={isPartnerMode ? 'Ссылка на демо-стенд для компаний' : 'Ссылка на рекламную площадку'} description={isPartnerMode ? 'Закрытый информационный стенд для владельцев, управляющих и маркетологов компаний. Требуется активный аккаунт.' : 'Публичная ссылка для потенциальных партнёров и оптовых покупателей карт.'}/>
-        <section className="overflow-hidden rounded-3xl bg-ink-950 p-6 text-white sm:p-8">
+        <section className="overflow-hidden rounded-3xl border border-emerald-300/15 bg-gradient-to-br from-[#14251c] to-[#090d0b] p-6 text-white sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-primary-200">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-emerald-200">
                 <MonitorSmartphone size={15} />{isPartnerMode ? 'Информация для владельцев и команд компаний' : 'Открытая демо-площадка для партнёров'}
               </div>
               <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">{title}</h1>
@@ -109,8 +110,8 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
         {isPartnerMode && <CompanyShowcase />}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl bg-ink-100 p-1">
-            <button onClick={() => setView('editor')} className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition ${view === 'editor' ? 'bg-white text-ink-900 shadow-card' : 'text-ink-500'}`}><Pencil size={15}/>Редактор</button>
+          <div className="inline-flex rounded-xl bg-white/10 p-1">
+            <button onClick={() => setView('editor')} className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition ${view === 'editor' ? 'bg-emerald-300 text-[#06100c] shadow-card' : 'text-ink-500'}`}><Pencil size={15}/>Редактор</button>
             <button onClick={() => setView('preview')} className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition ${view === 'preview' ? 'bg-white text-ink-900 shadow-card' : 'text-ink-500'}`}><Eye size={15}/>Предпросмотр</button>
           </div>
           <span className="text-xs text-ink-400">Демо-заведение: {venue.branding.name}</span>

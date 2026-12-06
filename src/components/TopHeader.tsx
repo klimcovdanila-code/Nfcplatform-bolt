@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/BrandLogo';
 import { LogOut, Menu as MenuIcon } from 'lucide-react';
 
 interface TopHeaderProps {
@@ -18,7 +19,7 @@ export function TopHeader({ title, onMenu, onSignOut, action }: TopHeaderProps) 
         >
           <MenuIcon size={18} />
         </button>
-        <h1 className="flex-1 truncate text-base sm:text-lg font-extrabold tracking-tight">{title}</h1>
+        <div className="hidden sm:block"><BrandLogo to="/" dark={false}/></div><h1 className="flex-1 truncate text-base sm:text-lg font-extrabold tracking-tight">{title}</h1>
         {action}
         <button
           onClick={onSignOut}

@@ -84,7 +84,7 @@ export function FaqPage({ onSignOut, onMenu, accountType }: Props) {
   return (
     <>
       {accountType === "Гость" ? (
-        <header className="border-b border-ink-100 bg-white px-4 py-4"><div className="mx-auto flex max-w-4xl items-center justify-between"><Link to="/advertising" className="text-sm font-semibold text-ink-600">NFC Platform</Link><Link to="/account" className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-semibold text-white">Личный кабинет</Link></div></header>
+        <header className="border-b border-ink-100 bg-white px-4 py-4"><div className="mx-auto flex max-w-4xl items-center justify-between"><Link to="/advertising" className="text-sm font-semibold text-ink-600">NEXO</Link><Link to="/account" className="rounded-xl bg-ink-900 px-4 py-2 text-sm font-semibold text-white">Личный кабинет</Link></div></header>
       ) : <TopHeader title="FAQ и помощь" onMenu={onMenu} onSignOut={onSignOut} />}
       <PageShell>
         <div className="mx-auto max-w-4xl animate-fadeIn space-y-6">
@@ -94,7 +94,7 @@ export function FaqPage({ onSignOut, onMenu, accountType }: Props) {
                 <BookOpen size={23} />
               </div>
               <div className="min-w-0">
-                <p className="text-sm text-white/60">Справочный центр NFC Platform</p>
+                <p className="text-sm text-white/60">Справочный центр NEXO</p>
                 <h2 className="mt-1 text-2xl font-extrabold tracking-tight">Ответы на частые вопросы</h2>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/65">
                   Здесь собраны короткие объяснения о типах кабинетов, доступах, заведениях и работе NFC-страниц.
