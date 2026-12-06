@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ShareableUrl } from '@/components/ShareableUrl';
 import { ArrowLeft, ShieldCheck, UserRound, Building2, BookOpen, LogOut, Megaphone, MonitorSmartphone } from 'lucide-react';
 
 interface AccountPageProps {
@@ -34,6 +35,15 @@ export function AccountPage({ user, onSignOut }: AccountPageProps) {
           <ul className="mt-4 space-y-3">{permissions.map(item => <li key={item} className="flex items-start gap-2 text-sm text-ink-600"><span className="mt-1 size-2 rounded-full bg-primary-500"/>{item}</li>)}</ul>
           <p className="mt-4 text-xs leading-relaxed text-ink-400">Фактические действия дополнительно проверяются системой прав доступа. Этот список — краткая справка, а не способ выдать себе дополнительные права.</p>
         </section>
+        {user.accountType === 'Главный администратор' ? (
+          <div className="space-y-3">
+            <ShareableUrl path="/advertising" title="Ссылка на рекламную площадку" description="Публичная ссылка для будущих партнёров и посетителей." compact/>
+            <ShareableUrl path="/partner-demo" title="Ссылка на демо-стенд партнёров" description="Закрытая ссылка: вход доступен партнёрам и владельцам с активным аккаунтом." compact/>
+          </div>
+        ) : user.accountType === 'Партнёр' || user.accountType === 'Владелец' ? (
+          <ShareableUrl path="/partner-demo" title="Ссылка на демо-стенд" description="Эту ссылку можно открыть после входа в аккаунт." compact/>
+        ) : null}
+
         {user.accountType === 'Главный администратор' ? (
           <div className="grid gap-3 sm:grid-cols-2">
             <Link to="/advertising" className="rounded-2xl border border-ink-100 bg-white p-4 text-sm font-semibold shadow-card">

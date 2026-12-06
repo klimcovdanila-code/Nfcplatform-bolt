@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ShareableUrl } from '@/components/ShareableUrl';
 import { ArrowRight, BookOpen, Eye, Nfc, ShieldCheck, Smartphone, PencilLine, Store } from 'lucide-react';
 
 export function PublicHomePage() {
@@ -20,6 +21,7 @@ export function PublicHomePage() {
             <div className="mt-7 flex flex-wrap gap-3"><Link to="/advertising/demo" className="inline-flex items-center gap-2 rounded-xl bg-primary-500 px-5 py-3 text-sm font-bold text-white hover:bg-primary-400">Посмотреть демо <Eye size={16}/></Link><Link to="/advertising/faq" className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20">FAQ и помощь <BookOpen size={16}/></Link></div>
           </div>
         </section>
+        <ShareableUrl path="/advertising" title="Ссылка на рекламную площадку" description="Скопируйте и отправьте эту ссылку тем, кто хочет посмотреть возможности платформы."/>
         <section className="grid gap-4 sm:grid-cols-3">
           {[{icon:Store,title:'Страница заведения',text:'Меню, контакты, отзывы и нужные гостям блоки.'},{icon:Smartphone,title:'Одно касание',text:'Гость прикладывает телефон к NFC-карте и открывает страницу.'},{icon:PencilLine,title:'Простое обновление',text:'Изменяйте информацию в кабинете — ссылка на карте остаётся прежней.'}].map(({icon:Icon,title,text})=><article key={title} className="rounded-2xl border border-ink-100 bg-white p-5 shadow-card"><Icon size={20} className="text-primary-600"/><h2 className="mt-3 font-extrabold">{title}</h2><p className="mt-1 text-sm leading-relaxed text-ink-500">{text}</p></article>)}
         </section>

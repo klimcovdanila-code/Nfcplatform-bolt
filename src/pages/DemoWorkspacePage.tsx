@@ -6,6 +6,7 @@ import {
   Phone, CalendarCheck, Link2, Plus, Trash2, MonitorSmartphone,
 } from 'lucide-react';
 import { PublicPage } from '@/components/PublicPage';
+import { ShareableUrl } from '@/components/ShareableUrl';
 import { demoVenues } from '@/demo';
 import type { Venue, BlockType, MenuItem, PromoItem } from '@/types';
 
@@ -86,6 +87,7 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
       </header>
 
       <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:py-9">
+        <ShareableUrl path={isPartnerMode ? '/partner-demo' : '/advertising'} title={isPartnerMode ? 'Ссылка на демо-стенд партнёров' : 'Ссылка на рекламную площадку'} description={isPartnerMode ? 'Отправляйте эту ссылку партнёрам и владельцам. Для входа потребуется активный аккаунт.' : 'Публичная ссылка — её можно отправлять будущим партнёрам и всем желающим.'}/>
         <section className="overflow-hidden rounded-3xl bg-ink-950 p-6 text-white sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
