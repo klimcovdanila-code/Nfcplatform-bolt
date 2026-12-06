@@ -35,14 +35,9 @@ export function Sidebar({ open, onClose, user }: SidebarProps) {
 
   const nav = (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-3 px-6 pt-7 pb-6">
-        <div className="grid size-10 place-items-center rounded-2xl bg-primary-600 text-white shadow-card">
-          <Nfc size={20} />
-        </div>
-        <div>
-          <p className="font-extrabold tracking-tight leading-none">NFC Platform</p>
-          <p className="text-[11px] text-ink-400 mt-1">Конструктор страниц</p>
-        </div>
+      <div className="px-6 pt-7 pb-6">
+        <BrandLogo to="/" dark={false}/>
+        <p className="mt-2 pl-1 text-[11px] text-ink-400">NFC-платформа для бизнеса</p>
       </div>
 
       <nav className="flex-1 space-y-1 px-3 overflow-y-auto scrollbar-thin">
@@ -112,7 +107,7 @@ export function Topbar({ onMenu, title }: { onMenu: () => void; title?: string }
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
-      <span className="font-extrabold tracking-tight">{title ?? 'NFC Platform'}</span>
+      <span className="font-extrabold tracking-tight">{title ?? 'NEXO'}</span>
     </header>
   );
 }
