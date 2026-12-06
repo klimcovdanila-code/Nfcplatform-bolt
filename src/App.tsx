@@ -99,7 +99,7 @@ function AppContent() {
   if (!isSupabaseConfigured) return <ConfigErrorScreen />;
 
   if (session === undefined) {
-    return <div className="min-h-screen grid place-items-center bg-ink-50"><div className="flex flex-col items-center gap-3 text-ink-500" role="status" aria-live="polite"><div className="size-10 rounded-full border-4 border-ink-200 border-t-primary-600 animate-spin"/><p className="text-sm">Подключаемся к аккаунту…</p></div></div>;
+    return <div className="min-h-screen grid place-items-center bg-[#080c0a] text-white"><div className="flex flex-col items-center gap-3 text-white/55" role="status" aria-live="polite"><div className="size-10 rounded-full border-4 border-white/10 border-t-emerald-400 animate-spin"/><p className="text-sm">Подключаемся к аккаунту…</p></div></div>;
   }
 
   if (passwordRecovery) return <PasswordRecoveryPage />;
@@ -139,7 +139,7 @@ function Shell({ user, onSignOut }: {
   const [menuOpen, setMenuOpen] = useState(false);
   const onMenu = () => setMenuOpen(true);
   return (
-    <div className="min-h-screen">
+    <div className="nexo-app min-h-screen">
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} user={user}/>
       <div className="lg:pl-72">
         <Routes>
