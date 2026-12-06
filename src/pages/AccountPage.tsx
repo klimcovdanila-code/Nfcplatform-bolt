@@ -21,8 +21,8 @@ export function AccountPage({ user, onSignOut }: AccountPageProps) {
     <main className="min-h-screen bg-[#080c0a] text-white">
       <header className="border-b border-white/10 bg-[#080c0a]">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
-          <Link to="/" className="text-sm font-semibold text-white/65"><ArrowLeft size={16} className="mr-1 inline"/>На главную</Link>
-          <button onClick={onSignOut} className="text-sm font-semibold text-ink-500 hover:text-ink-900"><LogOut size={15} className="mr-1 inline"/>Выйти</button>
+          <div className="flex items-center gap-4"><BrandLogo to="/" /><Link to="/" className="text-sm font-semibold text-white/65"><ArrowLeft size={16} className="mr-1 inline"/>На главную</Link></div>
+          <button onClick={onSignOut} className="text-sm font-semibold text-white/50 hover:text-white"><LogOut size={15} className="mr-1 inline"/>Выйти</button>
         </div>
       </header>
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
