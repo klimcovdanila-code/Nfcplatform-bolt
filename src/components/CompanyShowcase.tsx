@@ -51,7 +51,7 @@ export function CompanyShowcase() {
           </ol>
         </div>
         <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-          <div className="mx-auto grid max-w-xs place-items-center rounded-2xl bg-white p-6 text-center text-white">
+          <div className="mx-auto grid max-w-xs place-items-center rounded-2xl bg-[#0b100d] p-6 text-center text-white">
             <div className="grid size-16 place-items-center rounded-2xl bg-ink-950 text-white"><Nfc size={34}/></div>
             <p className="mt-4 text-lg font-extrabold">ВАША КОМПАНИЯ</p>
             <p className="mt-1 text-xs text-white/45">Меню · Запись · Отзывы · Контакты</p>
@@ -71,7 +71,7 @@ export function CompanyShowcase() {
           <div className="flex min-h-64 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#18241e] to-[#090d0b] p-8 [perspective:1000px]">
             <button type="button" onClick={() => setFlipped(value => !value)} aria-label="Перевернуть демонстрационную NFC-карту" className="relative h-52 w-80 max-w-full rounded-2xl text-left shadow-2xl transition-transform duration-500 [transform-style:preserve-3d]" style={{ transform: `rotateX(${rotateX}deg) rotateY(${rotateY + (flipped ? 180 : 0)}deg)` }}>
               <span className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/20 bg-gradient-to-br from-[#15382a] via-[#0b2118] to-[#050907] p-5 text-white [backface-visibility:hidden]">
-                <span className="flex items-center justify-between"><Nfc size={25}/><span className="text-[10px] font-bold tracking-[0.25em] text-white/60">NFC PLATFORM</span></span>
+                <span className="flex items-center justify-between"><Nfc size={25}/><span className="text-[10px] font-bold tracking-[0.25em] text-white/60">NEXO</span></span>
                 <span><span className="block text-2xl font-black tracking-wide">TAP.</span><span className="mt-1 block text-xs text-white/65">Всё нужное — в одном касании</span></span>
                 <span className="flex items-center justify-between text-[10px] font-semibold tracking-widest text-white/50"><span>DEMO CARD</span><span>01 / 01</span></span>
               </span>
