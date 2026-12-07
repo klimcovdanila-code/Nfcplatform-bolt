@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Boxes, ChartNoAxesCombined, Handshake, PackageCheck, Store, Truck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 
 const benefits = [
