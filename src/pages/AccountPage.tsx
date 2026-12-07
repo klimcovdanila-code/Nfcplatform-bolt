@@ -1,7 +1,7 @@
 import { BrandLogo } from '@/components/BrandLogo';
 import { Link } from 'react-router-dom';
 import { ShareableUrl } from '@/components/ShareableUrl';
-import { ArrowLeft, ShieldCheck, UserRound, BookOpen, LogOut, Megaphone, MonitorSmartphone, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, UserRound, LogOut } from 'lucide-react';
 
 interface AccountPageProps {
   user: { name: string; email: string; accountType: string };
@@ -85,36 +85,7 @@ export function AccountPage({ user, onSignOut }: AccountPageProps) {
           </section>
         )}
 
-        <section className="nexo-account-panel">
-          <p className="nexo-eyebrow">Быстрые переходы</p>
-          <div className="mt-4 grid gap-5 sm:grid-cols-2">
-            {user.accountType === 'Главный администратор' && (
-              <Link to="/advertising" className="nexo-account-link">
-                <span className="flex items-center justify-between"><Megaphone size={18} className="text-[#abff84]"/><ArrowUpRight size={16}/></span>
-                <strong className="mt-3 block text-base font-medium">Рекламная площадка</strong>
-                <span className="mt-1 block text-sm text-[#7c7c6f]">Для потенциальных партнёров и оптовых покупателей</span>
-              </Link>
-            )}
-            {(user.accountType === 'Главный администратор' || user.accountType === 'Партнёр' || user.accountType === 'Владелец') ? (
-              <Link to="/partner-demo" className="nexo-account-link">
-                <span className="flex items-center justify-between"><MonitorSmartphone size={18} className="text-[#abff84]"/><ArrowUpRight size={16}/></span>
-                <strong className="mt-3 block text-base font-medium">Демо-стенд для компаний</strong>
-                <span className="mt-1 block text-sm text-[#7c7c6f]">Возможности карты, маркетинг и редактор</span>
-              </Link>
-            ) : (
-              <>
-                <Link to="/advertising/faq" className="nexo-account-link">
-                  <span className="flex items-center justify-between"><BookOpen size={18} className="text-[#abff84]"/><ArrowUpRight size={16}/></span>
-                  <strong className="mt-3 block text-base font-medium">FAQ и помощь</strong>
-                </Link>
-                <Link to="/advertising/demo" className="nexo-account-link">
-                  <span className="flex items-center justify-between"><MonitorSmartphone size={18} className="text-[#abff84]"/><ArrowUpRight size={16}/></span>
-                  <strong className="mt-3 block text-base font-medium">Демо редактора</strong>
-                </Link>
-              </>
-            )}
-          </div>
-        </section>
+
       </div>
     </main>
   );
