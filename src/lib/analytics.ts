@@ -37,12 +37,12 @@ const EMPTY_SNAPSHOT: VenueAnalyticsSnapshot = {
 };
 
 export async function loadVenueAnalytics(
-  venueId: string,
+  venueSlug: string,
   days: 7 | 30 | 90 = 30,
 ): Promise<VenueAnalyticsSnapshot> {
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   const { data, error } = await supabase.rpc('get_owner_venue_analytics', {
-    p_venue_id: venueId,
+    p_venue_slug: venueSlug,
     p_days: days,
     p_timezone: timezone,
   });
