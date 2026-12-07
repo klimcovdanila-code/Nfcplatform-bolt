@@ -59,7 +59,7 @@ begin
 
     v_action_label := pg_catalog.left(
       pg_catalog.regexp_replace(
-        pg_catalog.left(pg_catalog.coalesce(p_action_label, ''), 240),
+        pg_catalog.left(coalesce(p_action_label, ''), 240),
         '[[:cntrl:]]',
         '',
         'g'
@@ -129,8 +129,8 @@ set search_path = ''
 as $$
 declare
   v_user_id uuid := auth.uid();
-  v_days integer := pg_catalog.greatest(7, pg_catalog.least(pg_catalog.coalesce(p_days, 30), 90));
-  v_timezone text := pg_catalog.coalesce(pg_catalog.nullif(p_timezone, ''), 'UTC');
+  v_days integer := greatest(7, least(coalesce(p_days, 30), 90));
+  v_timezone text := coalesce(nullif(p_timezone, ''), 'UTC');
   v_today date;
   v_start date;
   v_total_visits bigint := 0;
@@ -184,11 +184,11 @@ begin
   from private.venue_analytics_events as e
   where e.venue_id = p_venue_id;
 
-  select pg_catalog.coalesce(
+  select coalesce(
     pg_catalog.jsonb_agg(
       pg_catalog.jsonb_build_object(
         'date', pg_catalog.to_char(days.day, 'YYYY-MM-DD'),
-        'visits', pg_catalog.coalesce(daily.visits, 0)
+        'visits', coalesce(daily.visits, 0)
       )
       order by days.day
     ),
@@ -212,7 +212,7 @@ begin
     group by 1
   ) as daily on daily.day = days.day::date;
 
-  select pg_catalog.coalesce(
+  select coalesce(
     pg_catalog.jsonb_agg(
       pg_catalog.jsonb_build_object(
         'key', action_stats.action_key,
@@ -231,7 +231,7 @@ begin
       pg_catalog.max(e.action_label) as action_label,
       pg_catalog.count(*)::integer as click_count,
       pg_catalog.round(
-        pg_catalog.count(*)::numeric * 100.0 / pg_catalog.nullif(v_period_clicks, 0),
+        pg_catalog.count(*)::numeric * 100.0 / nullif(v_period_clicks, 0),
         1
       ) as percentage
     from private.venue_analytics_events as e
@@ -244,10 +244,10 @@ begin
 
   return pg_catalog.jsonb_build_object(
     'period_days', v_days,
-    'total_visits', pg_catalog.coalesce(v_total_visits, 0),
-    'period_visits', pg_catalog.coalesce(v_period_visits, 0),
-    'total_clicks', pg_catalog.coalesce(v_total_clicks, 0),
-    'period_clicks', pg_catalog.coalesce(v_period_clicks, 0),
+    'total_visits', coalesce(v_total_visits, 0),
+    'period_visits', coalesce(v_period_visits, 0),
+    'total_clicks', coalesce(v_total_clicks, 0),
+    'period_clicks', coalesce(v_period_clicks, 0),
     'last_visit_at', v_last_visit_at,
     'daily', v_daily,
     'actions', v_actions,
