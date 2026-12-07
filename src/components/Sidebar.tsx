@@ -1,5 +1,5 @@
 import { BrandLogo } from '@/components/BrandLogo';
-import { Building2, LayoutDashboard, Nfc, Plus, Search, Megaphone, Palette, CloudOff, Users, CircleHelp, UserRound } from 'lucide-react';
+import { Building2, LayoutDashboard, Nfc, Plus, Search, Megaphone, Palette, CloudOff, Users, CircleHelp, UserRound, ChartNoAxesCombined } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { isSupabaseConfigured } from '@/lib/supabase';
@@ -11,6 +11,7 @@ const NAV = [
   { to: '/users', label: 'Аккаунты', icon: Users },
   { to: '/templates', label: 'Шаблоны', icon: Palette },
   { to: '/nfc', label: 'NFC-метки', icon: Nfc },
+  { to: '/partner-metrics', label: 'Метрики партнёра', icon: ChartNoAxesCombined },
   { to: '/landing', label: 'Промо-сайт', icon: Megaphone },
   { to: '/faq', label: 'FAQ и помощь', icon: CircleHelp },
   { to: '/account', label: 'Личный кабинет', icon: UserRound },
@@ -29,7 +30,8 @@ export function Sidebar({ open, onClose, user }: SidebarProps) {
 
   const visibleNav = NAV.filter(({ to }) => {
     if (user.accountType === 'Главный администратор') return true;
-    return to !== '/landing' && to !== '/users';
+    if (user.accountType === 'Партнёр') return to !== '/landing' && to !== '/users';
+    return to !== '/landing' && to !== '/users' && to !== '/partner-metrics';
   });
 
   const nav = (
