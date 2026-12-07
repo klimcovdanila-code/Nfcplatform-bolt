@@ -325,6 +325,11 @@
 .nexo-showcase-card-back { transform: rotateY(180deg); }
 .nexo-showcase-card-stage { isolation: isolate; }
 
+
+/* Guest-facing page preview keeps its own explicit light/dark theme within the demo and app shells. */
+.nexo-app .nexo-guest-page [class~="text-white"], .nexo-demo .nexo-guest-page [class~="text-white"] { color: #fff !important; }
+.nexo-demo-editor [class~="text-primary-800"], .nexo-demo-editor [class~="text-primary-600"] { color: var(--color-light-green) !important; }
+
 /* Keep motion quiet and consistent. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
