@@ -1,88 +1,159 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html { -webkit-font-smoothing: antialiased; }
-  body { @apply bg-ink-50 text-ink-900 font-sans; }
-  ::selection { @apply bg-primary-200 text-primary-900; }
+/* NEXO design tokens — adapted from the supplied Wise-inspired reference. */
+:root {
+  color-scheme: light;
+  --color-forest-ink: #163300;
+  --color-lime-voltage: #9fe870;
+  --color-spruce: #054d28;
+  --color-linen-mist: #e2f6d5;
+  --color-signal-blue: #0b4c72;
+  --color-alarm-red: #cb272f;
+  --color-charcoal: #454745;
+  --color-obsidian: #0e0f0c;
+  --color-pebble: #868685;
+  --color-slate: #6a6c6a;
+  --color-fog: #e8ebe6;
+  --color-paper: #ffffff;
+  --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --text-micro: 12px;
+  --text-caption: 14px;
+  --text-body-sm: 16px;
+  --text-body: 18px;
+  --text-body-lg: 25px;
+  --text-subheading: 36px;
+  --text-heading-sm: 45px;
+  --text-heading: 61px;
+  --text-heading-lg: 89px;
+  --text-display: 105px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+  --spacing-unit: 4px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-100: 100px;
+  --spacing-124: 124px;
+  --page-max-width: 1200px;
+  --section-gap: 72px;
+  --card-padding: 24px;
+  --radius-sm: 2px;
+  --radius-cards: 10px;
+  --radius-inputs: 10px;
+  --radius-largecards: 28px;
+  --radius-buttons: 9999px;
+  --radius-tags: 9999px;
+  --radius-navsegments: 9999px;
+  --shadow-subtle: rgba(14, 15, 12, .12) 0 0 0 1px;
+  --shadow-lg: rgba(0, 0, 0, .08) 0 6px 20px 0;
+  --shadow-xl: rgba(0, 0, 0, .15) 0 10px 32px 0, rgba(0, 0, 0, .04) 0 40px 40px 0;
 }
 
-/* NEXO authenticated workspace */
+@layer base {
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { background: var(--color-paper); color: var(--color-charcoal); font-family: var(--font-inter); }
+  button, input, textarea, select { font: inherit; }
+  ::selection { background: var(--color-lime-voltage); color: var(--color-forest-ink); }
+  :focus-visible { outline: 2px solid var(--color-forest-ink); outline-offset: 3px; }
+}
+
+/* Authenticated workspace: paper canvas, restrained green surfaces, forest navigation. */
 .nexo-app {
   min-height: 100vh;
-  color: #f4f8f5;
-  background:
-    radial-gradient(900px 520px at 72% -12%, rgba(10, 112, 78, .16), transparent 62%),
-    #080c0a;
-  color-scheme: dark;
+  color: var(--color-charcoal);
+  background: var(--color-paper);
+  color-scheme: light;
+  font-family: var(--font-inter);
 }
-.nexo-app [class~="bg-white"],
-.nexo-app [class*="bg-white/"] { background-color: #101713 !important; }
-.nexo-app [class~="bg-ink-50"],
-.nexo-app [class*="bg-ink-50/"] { background-color: #0c120f !important; }
-.nexo-app [class~="bg-ink-100"],
-.nexo-app [class*="bg-ink-100/"] { background-color: #17211b !important; }
-.nexo-app [class~="border-ink-100"],
-.nexo-app [class~="border-ink-200"],
-.nexo-app [class~="border-ink-300"] { border-color: rgba(224, 255, 239, .11) !important; }
-.nexo-app [class~="text-ink-900"],
-.nexo-app [class~="text-ink-800"],
-.nexo-app [class~="text-ink-700"] { color: #f2f7f4 !important; }
-.nexo-app [class~="text-ink-600"],
-.nexo-app [class~="text-ink-500"] { color: #a6b3ac !important; }
-.nexo-app [class~="text-ink-400"],
-.nexo-app [class~="text-ink-300"] { color: #75857d !important; }
-.nexo-app [class~="bg-primary-50"],
-.nexo-app [class~="bg-primary-100"] { background-color: rgba(36, 206, 145, .12) !important; }
-.nexo-app [class~="text-primary-700"],
-.nexo-app [class~="text-primary-800"],
-.nexo-app [class~="text-primary-600"] { color: #63e3b2 !important; }
-.nexo-app [class~="shadow-card"],
-.nexo-app [class~="shadow-pop"] { box-shadow: 0 18px 48px rgba(0,0,0,.24) !important; }
-.nexo-app input,
-.nexo-app textarea,
-.nexo-app select {
-  color-scheme: dark;
-  background-color: #0b110e;
-  color: #f2f7f4;
-  border-color: rgba(224,255,239,.16);
+.nexo-app [class~="bg-white"] { background-color: var(--color-paper) !important; }
+.nexo-app [class~="bg-ink-50"], .nexo-app [class~="bg-ink-100"] { background-color: var(--color-fog) !important; }
+.nexo-app [class~="bg-ink-900"], .nexo-app [class~="bg-ink-950"] { background-color: var(--color-forest-ink) !important; }
+.nexo-app [class~="bg-primary-50"], .nexo-app [class~="bg-primary-100"] { background-color: var(--color-linen-mist) !important; }
+.nexo-app [class~="bg-primary-500"], .nexo-app [class~="bg-primary-600"] { background-color: var(--color-lime-voltage) !important; }
+.nexo-app [class~="text-ink-900"], .nexo-app [class~="text-ink-800"], .nexo-app [class~="text-ink-700"] { color: var(--color-obsidian) !important; }
+.nexo-app [class~="text-ink-600"], .nexo-app [class~="text-ink-500"] { color: var(--color-charcoal) !important; }
+.nexo-app [class~="text-ink-400"], .nexo-app [class~="text-ink-300"] { color: var(--color-slate) !important; }
+.nexo-app [class~="text-primary-700"], .nexo-app [class~="text-primary-800"], .nexo-app [class~="text-primary-600"] { color: var(--color-forest-ink) !important; }
+.nexo-app [class~="border-ink-100"], .nexo-app [class~="border-ink-200"], .nexo-app [class~="border-ink-300"] { border-color: rgba(22, 51, 0, .14) !important; }
+.nexo-app [class~="shadow-card"], .nexo-app [class~="shadow-pop"] { box-shadow: var(--shadow-subtle) !important; }
+.nexo-app input, .nexo-app textarea, .nexo-app select {
+  color-scheme: light;
+  color: var(--color-charcoal);
+  background-color: var(--color-paper);
+  border-color: var(--color-pebble);
+  border-radius: var(--radius-inputs);
 }
-.nexo-app input::placeholder,
-.nexo-app textarea::placeholder { color: #68786f; }
-.nexo-app button:focus-visible,
-.nexo-app a:focus-visible,
-.nexo-app input:focus-visible,
-.nexo-app textarea:focus-visible,
-.nexo-app select:focus-visible {
-  outline: 2px solid #35d69c;
+.nexo-app input::placeholder, .nexo-app textarea::placeholder { color: var(--color-pebble); }
+.nexo-app button { border-radius: var(--radius-buttons); }
+.nexo-app button:focus-visible, .nexo-app a:focus-visible, .nexo-app input:focus-visible, .nexo-app textarea:focus-visible, .nexo-app select:focus-visible {
+  outline: 2px solid var(--color-forest-ink);
   outline-offset: 3px;
 }
-.nexo-app .nexo-light-card {
-  background: #f8faf9 !important;
-  color: #171d19 !important;
-  border-color: #e4e9e6 !important;
+.nexo-app .nexo-light-card { background: var(--color-paper) !important; color: var(--color-charcoal) !important; border-color: var(--color-fog) !important; }
+
+/* Shared standalone product surfaces. */
+.nexo-demo, .nexo-account, .nexo-auth {
+  color: var(--color-charcoal);
+  background: var(--color-paper);
+  font-family: var(--font-inter);
 }
-.nexo-app .nexo-light-card [class~="text-ink-900"],
-.nexo-app .nexo-light-card [class~="text-ink-800"],
-.nexo-app .nexo-light-card [class~="text-ink-700"] { color: #171d19 !important; }
-.nexo-app .nexo-light-card [class~="text-ink-600"],
-.nexo-app .nexo-light-card [class~="text-ink-500"] { color: #5e6b64 !important; }
-.nexo-app .nexo-light-card input {
-  color-scheme: light;
-  background: #f2f5f3 !important;
-  color: #343c37 !important;
-  border-color: #d7dfda !important;
+.nexo-demo input, .nexo-demo textarea, .nexo-demo select, .nexo-auth input {
+  color: var(--color-charcoal);
+  background: var(--color-paper);
+  border-color: var(--color-pebble);
+  border-radius: var(--radius-inputs);
 }
-.nexo-app .nexo-light-card button[class*="bg-ink-900"] {
-  background: #151a17 !important;
-  color: white !important;
-}
+.nexo-demo button, .nexo-account button, .nexo-auth button { border-radius: var(--radius-buttons); }
+.nexo-demo [class~="bg-ink-50"], .nexo-demo [class~="bg-ink-100"] { background-color: var(--color-fog) !important; }
+.nexo-demo [class~="bg-ink-900"], .nexo-demo [class~="bg-ink-950"] { background-color: var(--color-forest-ink) !important; }
+.nexo-demo [class~="text-ink-900"], .nexo-demo [class~="text-ink-800"], .nexo-demo [class~="text-ink-700"] { color: var(--color-obsidian) !important; }
+.nexo-demo [class~="text-ink-600"], .nexo-demo [class~="text-ink-500"] { color: var(--color-charcoal) !important; }
+.nexo-demo [class~="text-ink-400"], .nexo-demo [class~="text-ink-300"] { color: var(--color-slate) !important; }
+.nexo-demo [class~="border-ink-100"], .nexo-demo [class~="border-ink-200"] { border-color: rgba(22, 51, 0, .14) !important; }
+.nexo-demo [class~="bg-primary-50"], .nexo-demo [class~="bg-primary-100"] { background-color: var(--color-linen-mist) !important; }
+.nexo-demo [class~="text-primary-700"], .nexo-demo [class~="text-primary-800"] { color: var(--color-forest-ink) !important; }
+.nexo-account > header { background: var(--color-paper); border-color: var(--color-fog); }
+.nexo-account > header a, .nexo-account > header button { color: var(--color-forest-ink); }
+.nexo-account section:first-child { background: var(--color-forest-ink); border-color: var(--color-forest-ink); }
+.nexo-account section:not(:first-child) { background: var(--color-fog); color: var(--color-charcoal); border-color: rgba(22, 51, 0, .12); }
+.nexo-auth .nexo-auth-panel { background: var(--color-forest-ink); }
+.nexo-showcase { color: var(--color-charcoal); }
+.nexo-showcase section:first-child, .nexo-showcase section:last-child { background: var(--color-paper); color: var(--color-charcoal); border: 1px solid rgba(22, 51, 0, .12); }
+.nexo-showcase section:first-child h2, .nexo-showcase section:last-child h2 { color: var(--color-obsidian); }
+.nexo-showcase section:first-child p, .nexo-showcase section:last-child p { color: var(--color-slate); }
+.nexo-showcase section:nth-child(2) { background: var(--color-forest-ink); color: var(--color-paper); }
+.nexo-showcase section:nth-child(3) { background: var(--color-fog); color: var(--color-charcoal); }
+.nexo-showcase section:nth-child(3) h2 { color: var(--color-obsidian); }
+
+.nexo-marketing { background: var(--color-paper); color: var(--color-charcoal); }
+.nexo-marketing h1, .nexo-marketing h2, .nexo-marketing h3 { color: var(--color-obsidian); }
+.nexo-marketing .nexo-display { font-weight: 900; letter-spacing: -.045em; line-height: .94; }
+.nexo-marketing .nexo-dark-section { background: var(--color-forest-ink); color: var(--color-paper); }
+.nexo-marketing .nexo-dark-section h2, .nexo-marketing .nexo-dark-section h3 { color: var(--color-paper); }
+.nexo-marketing .nexo-feature-card { background: var(--color-fog); border: 1px solid rgba(22, 51, 0, .08); border-radius: var(--radius-cards); }
+.nexo-marketing .nexo-primary-cta { background: var(--color-lime-voltage); color: var(--color-forest-ink); border-radius: var(--radius-buttons); }
+.nexo-marketing .nexo-outline-cta { border: 1px solid var(--color-forest-ink); color: var(--color-forest-ink); background: transparent; border-radius: var(--radius-buttons); }
 
 @layer utilities {
   .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
-  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded-full; }
-  .nexo-glow { box-shadow: 0 0 0 1px rgba(69, 225, 163, .08), 0 22px 70px rgba(0,0,0,.28); }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-pebble); border-radius: 9999px; }
+  .nexo-glow { box-shadow: var(--shadow-subtle); }
 }
