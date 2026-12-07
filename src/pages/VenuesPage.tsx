@@ -239,6 +239,7 @@ export function VenuesPage({ onSignOut, onMenu, accountType }: VenuesPageProps) 
                               venueId={v.id}
                               venueName={venueDisplayName(row)}
                               onCreated={() => setTransferRefresh((value) => value + 1)}
+                              canSell={accountType === 'Партнёр'}
                             />
                           )}
                           <button
