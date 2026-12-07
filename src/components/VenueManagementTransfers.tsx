@@ -2,12 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowLeftRight, Check, ChevronDown, ChevronUp, Clock3, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
-interface TransferTarget {
-  user_id: string;
-  display_name: string;
-  account_type: 'partner' | 'owner';
-}
-
 interface TransferRow {
   id: string;
   venue_id: string;
@@ -29,42 +23,34 @@ interface TransferVenueButtonProps {
 
 export function TransferVenueButton({ venueId, venueName, onCreated }: TransferVenueButtonProps) {
   const [open, setOpen] = useState(false);
-  const [targets, setTargets] = useState<TransferTarget[]>([]);
-  const [selected, setSelected] = useState('');
-  const [loadingTargets, setLoadingTargets] = useState(false);
+  const [login, setLogin] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  const openDialog = async () => {
+  const openDialog = () => {
     setOpen(true);
     setError('');
     setSuccess('');
-    setLoadingTargets(true);
-    const { data, error: rpcError } = await supabase.rpc('list_venue_transfer_targets', { p_venue_id: venueId });
-    if (rpcError) {
-      setError(rpcError.message || 'Не удалось загрузить список получателей.');
-      setTargets([]);
-    } else {
-      const rows = (data ?? []) as TransferTarget[];
-      setTargets(rows);
-      setSelected(rows[0]?.user_id ?? '');
-    }
-    setLoadingTargets(false);
+    setLogin('');
   };
 
   const submit = async () => {
-    if (!selected || busy) return;
+    const normalizedLogin = login.trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(normalizedLogin) || busy) {
+      setError('Введите логин: 3–24 символа, латинские буквы, цифры, точка, дефис или подчёркивание.');
+      return;
+    }
     setBusy(true);
     setError('');
-    const { error: rpcError } = await supabase.rpc('create_venue_management_transfer', {
+    const { error: rpcError } = await supabase.rpc('create_venue_management_transfer_by_login', {
       p_venue_id: venueId,
-      p_target_user_id: selected,
+      p_login: normalizedLogin,
     });
     if (rpcError) {
       setError(rpcError.message || 'Не удалось отправить запрос.');
     } else {
-      setSuccess('Запрос отправлен. Управление перейдёт после подтверждения получателем.');
+      setSuccess(`Запрос отправлен пользователю «${normalizedLogin}». Управление перейдёт после его подтверждения.`);
       onCreated();
     }
     setBusy(false);
@@ -84,21 +70,26 @@ export function TransferVenueButton({ venueId, venueName, onCreated }: TransferV
           <section role="dialog" aria-modal="true" aria-labelledby={`transfer-title-${venueId}`} className="w-full max-w-md rounded-2xl bg-white p-5 shadow-pop">
             <h2 id={`transfer-title-${venueId}`} className="text-lg font-extrabold">Передать управление</h2>
             <p className="mt-1 text-sm text-ink-500">{venueName}</p>
-            <p className="mt-3 text-sm text-ink-600">Выберите действующего партнёра или владельца платформы. Он должен принять запрос, прежде чем права изменятся.</p>
-            {loadingTargets ? <p className="mt-4 text-sm text-ink-500">Загружаем получателей…</p> : targets.length ? (
-              <select value={selected} onChange={(e) => setSelected(e.target.value)} className="mt-4 w-full rounded-xl border border-ink-200 bg-white px-3 py-3 text-sm outline-none focus:border-primary-500">
-                {targets.map((target) => (
-                  <option key={target.user_id} value={target.user_id}>
-                    {target.display_name} — {target.account_type === 'owner' ? 'владелец платформы' : 'партнёр'}
-                  </option>
-                ))}
-              </select>
-            ) : !error ? <p className="mt-4 rounded-xl bg-ink-50 p-3 text-sm text-ink-500">Нет доступных получателей. Сначала создайте аккаунт партнёра.</p> : null}
+            <p className="mt-3 text-sm text-ink-600">Введите логин существующего аккаунта NEXO. Получатель должен подтвердить запрос, прежде чем права изменятся.</p>
+            <label htmlFor={`transfer-login-${venueId}`} className="mt-4 block text-xs font-semibold text-ink-600">Логин получателя</label>
+            <input
+              id={`transfer-login-${venueId}`}
+              type="text"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              value={login}
+              onChange={(e) => setLogin(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 24))}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !busy) void submit(); }}
+              placeholder="например, partner_01"
+              className="mt-2 w-full rounded-xl border border-ink-200 bg-white px-3 py-3 text-sm outline-none transition focus:border-primary-500"
+            />
+            <p className="mt-2 text-xs text-ink-400">3–24 символа: латиница, цифры, точка, дефис и подчёркивание</p>
             {error && <p role="alert" className="mt-3 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
             {success && <p role="status" className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700">{success}</p>}
             <div className="mt-5 flex gap-2">
               <button type="button" onClick={() => setOpen(false)} className="flex-1 rounded-xl border border-ink-200 px-3 py-2.5 text-sm font-semibold text-ink-700">Закрыть</button>
-              {!success && <button type="button" onClick={() => void submit()} disabled={!selected || loadingTargets || busy} className="flex-1 rounded-xl bg-ink-900 px-3 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{busy ? 'Отправляем…' : 'Отправить запрос'}</button>}
+              {!success && <button type="button" onClick={() => void submit()} disabled={!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(login.trim().toLowerCase()) || busy} className="flex-1 rounded-xl bg-ink-900 px-3 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{busy ? 'Отправляем…' : 'Отправить запрос'}</button>}
             </div>
           </section>
         </div>
