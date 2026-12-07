@@ -7,6 +7,21 @@ import type { Venue } from '@/types';
 import { safeExternalUrl } from '@/lib/safeUrl';
 import { supabase } from '@/lib/supabase';
 
+type VenueAnalyticsEvent =
+  | { venue_slug: string; event_type: 'visit' }
+  | { venue_slug: string; event_type: 'click'; action_key: string; action_label: string };
+
+function recordVenueAnalyticsEvent(event: VenueAnalyticsEvent) {
+  void (async () => {
+    try {
+      const { error } = await supabase.from('venue_analytics_events').insert(event);
+      if (error) console.warn('Could not record venue analytics event:', error.message);
+    } catch (error: unknown) {
+      console.warn('Could not record venue analytics event:', error);
+    }
+  })();
+}
+
 function CopyBtn({ text, dark, onCopy }: { text: string; dark: boolean; onCopy: () => void }) {
   const [done, setDone] = useState(false);
   return (
@@ -59,24 +74,20 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
   useEffect(() => {
     if (preview || !venue.slug || trackedSlug.current === venue.slug) return;
     trackedSlug.current = venue.slug;
-    void supabase.from('venue_analytics_events').insert({
+    recordVenueAnalyticsEvent({
       venue_slug: venue.slug,
       event_type: 'visit',
-    }).then(({ error }) => {
-      if (error) console.warn('Could not record venue visit:', error.message);
-    }).catch((error: unknown) => console.warn('Could not record venue visit:', error));
+    });
   }, [preview, venue.slug]);
 
   const recordClick = (actionKey: string, actionLabel: string) => {
     if (preview || !venue.slug) return;
-    void supabase.from('venue_analytics_events').insert({
+    recordVenueAnalyticsEvent({
       venue_slug: venue.slug,
       event_type: 'click',
       action_key: actionKey,
       action_label: actionLabel,
-    }).then(({ error }) => {
-      if (error) console.warn('Could not record venue action:', error.message);
-    }).catch((error: unknown) => console.warn('Could not record venue action:', error));
+    });
   };
 
   const b = venue.branding;
