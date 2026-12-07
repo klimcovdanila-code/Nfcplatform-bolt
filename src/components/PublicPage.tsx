@@ -59,11 +59,9 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
   useEffect(() => {
     if (preview || !venue.slug || trackedSlug.current === venue.slug) return;
     trackedSlug.current = venue.slug;
-    void supabase.rpc('record_public_venue_event', {
-      p_slug: venue.slug,
-      p_event_type: 'visit',
-      p_action_key: null,
-      p_action_label: null,
+    void supabase.from('venue_analytics_events').insert({
+      venue_slug: venue.slug,
+      event_type: 'visit',
     }).then(({ error }) => {
       if (error) console.warn('Could not record venue visit:', error.message);
     }).catch((error: unknown) => console.warn('Could not record venue visit:', error));
@@ -71,11 +69,11 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
 
   const recordClick = (actionKey: string, actionLabel: string) => {
     if (preview || !venue.slug) return;
-    void supabase.rpc('record_public_venue_event', {
-      p_slug: venue.slug,
-      p_event_type: 'click',
-      p_action_key: actionKey,
-      p_action_label: actionLabel,
+    void supabase.from('venue_analytics_events').insert({
+      venue_slug: venue.slug,
+      event_type: 'click',
+      action_key: actionKey,
+      action_label: actionLabel,
     }).then(({ error }) => {
       if (error) console.warn('Could not record venue action:', error.message);
     }).catch((error: unknown) => console.warn('Could not record venue action:', error));
