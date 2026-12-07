@@ -144,8 +144,9 @@
 .nexo-showcase section:first-child article { background: var(--color-fog); }
 .nexo-showcase section:first-child article h3, .nexo-showcase section:last-child [class~="text-white/80"] { color: var(--color-forest-ink) !important; }
 .nexo-showcase section:first-child article p { color: var(--color-slate) !important; }
-.nexo-showcase section:nth-child(3) [class~="text-white"] { color: var(--color-charcoal) !important; }
-.nexo-showcase section:nth-child(3) [class*="text-white/"] { color: var(--color-slate) !important; }
+.nexo-showcase section:nth-child(3) > div:first-child h2 { color: var(--color-obsidian) !important; }
+.nexo-showcase section:nth-child(3) > div:first-child p { color: var(--color-slate) !important; }
+.nexo-showcase section:nth-child(3) label { color: var(--color-charcoal) !important; }
 .nexo-showcase section:nth-child(3) [class*="bg-white/"] { background: var(--color-paper) !important; }
 .nexo-showcase section:first-child p, .nexo-showcase section:last-child p { color: var(--color-slate); }
 .nexo-showcase section:nth-child(2) { background: var(--color-forest-ink); color: var(--color-paper); }
