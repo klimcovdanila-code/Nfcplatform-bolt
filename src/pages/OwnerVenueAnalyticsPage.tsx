@@ -49,7 +49,8 @@ export function OwnerVenueAnalyticsPage({ onSignOut, onMenu }: OwnerVenueAnalyti
       if (venueError) throw venueError;
       if (!venueRow) throw new Error('Заведение не найдено или у вас нет доступа к нему.');
 
-      const snapshot = await loadVenueAnalytics(venueId, period);
+      if (!venueRow.slug) throw new Error('У заведения пока нет опубликованной ссылки.');
+      const snapshot = await loadVenueAnalytics(String(venueRow.slug), period);
       if (!active) return;
       setVenue(venueRow as OwnerVenue);
       setAnalytics(snapshot);
