@@ -21,6 +21,7 @@ import { PublicHomePage } from '@/pages/PublicHomePage';
 import { DemoWorkspacePage } from '@/pages/DemoWorkspacePage';
 import { AccountPage } from '@/pages/AccountPage';
 import { OwnerVenueAnalyticsPage } from '@/pages/OwnerVenueAnalyticsPage';
+import { PartnerSalesPage } from '@/pages/PartnerSalesPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -146,6 +147,7 @@ function Shell({ user, onSignOut }: {
         <Routes>
           <Route path="/account" element={<AccountPage user={user} onSignOut={onSignOut}/>}/>
           {user.accountType === 'Владелец' && <Route path="/analytics/:venueId" element={<OwnerVenueAnalyticsPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}
+          {(user.accountType === 'Партнёр' || user.accountType === 'Главный администратор') && <Route path="/partner-metrics" element={<PartnerSalesPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}
           <Route path="/faq" element={<FaqPage onMenu={onMenu} onSignOut={onSignOut} accountType={user.accountType}/>}/>
           <Route path="/" element={<DashboardPage user={user} onSignOut={onSignOut} onMenu={onMenu}/>}/>
           {user.accountType === 'Главный администратор' && <Route path="/users" element={<UsersPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}
