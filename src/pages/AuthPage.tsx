@@ -142,8 +142,8 @@ export function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2">
-      <div className="relative hidden lg:flex flex-col justify-between bg-ink-950 text-white p-12 overflow-hidden">
+    <div className="nexo-auth min-h-screen grid lg:grid-cols-2">
+      <div className="nexo-auth-panel relative hidden lg:flex flex-col justify-between bg-ink-950 text-white p-12 overflow-hidden">
         <div className="absolute -top-32 -left-32 size-96 rounded-full bg-primary-600/30 blur-3xl" />
         <div className="absolute bottom-0 right-0 size-80 rounded-full bg-emerald-400/15 blur-3xl" />
 

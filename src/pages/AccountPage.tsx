@@ -18,8 +18,8 @@ const rolePermissions: Record<string, string[]> = {
 export function AccountPage({ user, onSignOut }: AccountPageProps) {
   const permissions = rolePermissions[user.accountType] ?? rolePermissions.Пользователь;
   return (
-    <main className="min-h-screen bg-[#080c0a] text-white">
-      <header className="border-b border-white/10 bg-[#080c0a]">
+    <main className="nexo-account min-h-screen bg-white text-ink-900">
+      <header className="border-b border-ink-100 bg-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
           <div className="flex items-center gap-4"><BrandLogo to="/" /><Link to="/" className="text-sm font-semibold text-white/65"><ArrowLeft size={16} className="mr-1 inline"/>На главную</Link></div>
           <button onClick={onSignOut} className="text-sm font-semibold text-white/50 hover:text-white"><LogOut size={15} className="mr-1 inline"/>Выйти</button>

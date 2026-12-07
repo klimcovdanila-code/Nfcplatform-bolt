@@ -7,7 +7,7 @@ export function CompanyShowcase() {
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="space-y-8 text-white">
+    <div className="nexo-showcase space-y-8 text-ink-900">
       <section className="rounded-3xl border border-white/10 bg-[#101713] p-6 shadow-card sm:p-8">
         <div className="max-w-3xl">
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">Для владельцев и команд заведений</span>
