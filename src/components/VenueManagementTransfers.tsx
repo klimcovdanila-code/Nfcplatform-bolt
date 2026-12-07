@@ -13,17 +13,20 @@ interface TransferRow {
   expires_at: string;
   direction: 'incoming' | 'outgoing';
   counterpart_name: string;
+  transfer_type: 'transfer' | 'sale';
 }
 
 interface TransferVenueButtonProps {
   venueId: string;
   venueName: string;
   onCreated: () => void;
+  canSell?: boolean;
 }
 
-export function TransferVenueButton({ venueId, venueName, onCreated }: TransferVenueButtonProps) {
+export function TransferVenueButton({ venueId, venueName, onCreated, canSell = false }: TransferVenueButtonProps) {
   const [open, setOpen] = useState(false);
   const [login, setLogin] = useState('');
+  const [isSale, setIsSale] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -33,6 +36,7 @@ export function TransferVenueButton({ venueId, venueName, onCreated }: TransferV
     setError('');
     setSuccess('');
     setLogin('');
+    setIsSale(false);
   };
 
   const submit = async () => {
@@ -46,11 +50,12 @@ export function TransferVenueButton({ venueId, venueName, onCreated }: TransferV
     const { error: rpcError } = await supabase.rpc('create_venue_management_transfer_by_login', {
       p_venue_id: venueId,
       p_login: normalizedLogin,
+      p_is_sale: isSale,
     });
     if (rpcError) {
       setError(rpcError.message || 'Не удалось отправить запрос.');
     } else {
-      setSuccess(`Запрос отправлен пользователю «${normalizedLogin}». Управление перейдёт после его подтверждения.`);
+      setSuccess(`Запрос на ${isSale ? 'продажу и передачу' : 'передачу управления'} отправлен пользователю «${normalizedLogin}». Права изменятся после подтверждения.`);
       onCreated();
     }
     setBusy(false);
@@ -68,9 +73,15 @@ export function TransferVenueButton({ venueId, venueName, onCreated }: TransferV
       {open && (
         <div className="fixed inset-0 z-[70] grid place-items-center bg-ink-950/50 p-4" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
           <section role="dialog" aria-modal="true" aria-labelledby={`transfer-title-${venueId}`} className="w-full max-w-md rounded-2xl bg-white p-5 shadow-pop">
-            <h2 id={`transfer-title-${venueId}`} className="text-lg font-extrabold">Передать управление</h2>
+            <h2 id={`transfer-title-${venueId}`} className="text-lg font-extrabold">{isSale ? "Продажа заведения" : "Передать управление"}</h2>
             <p className="mt-1 text-sm text-ink-500">{venueName}</p>
-            <p className="mt-3 text-sm text-ink-600">Введите логин существующего аккаунта NEXO. Получатель должен подтвердить запрос, прежде чем права изменятся.</p>
+            {canSell && (
+              <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-ink-50 p-1">
+                <button type="button" onClick={() => setIsSale(false)} className={`rounded-lg px-3 py-2 text-sm font-semibold ${!isSale ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500'}`}>Передача</button>
+                <button type="button" onClick={() => setIsSale(true)} className={`rounded-lg px-3 py-2 text-sm font-semibold ${isSale ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500'}`}>Продажа</button>
+              </div>
+            )}
+            <p className="mt-3 text-sm text-ink-600">{isSale ? 'Это будет отмечено как коммерческая продажа. После подтверждения получателем вы сможете внести количество карточек, сумму сделки и заметки в разделе «Метрики партнёра».' : 'Введите логин существующего аккаунта NEXO. Получатель должен подтвердить запрос, прежде чем права изменятся.'}</p>
             <label htmlFor={`transfer-login-${venueId}`} className="mt-4 block text-xs font-semibold text-ink-600">Логин получателя</label>
             <input
               id={`transfer-login-${venueId}`}
@@ -149,7 +160,7 @@ export function VenueTransferInbox() {
       {pendingIncoming.map((item) => (
         <div key={item.id} className="mt-3 rounded-xl border border-primary-100 bg-primary-50/50 p-3">
           <p className="text-sm font-semibold">{item.venue_name}</p>
-          <p className="mt-1 text-xs text-ink-600">Пользователь {item.counterpart_name} передаёт вам управление.</p>
+          <p className="mt-1 text-xs text-ink-600">{item.counterpart_name} {item.transfer_type === 'sale' ? 'предлагает продажу и передачу заведения.' : 'передаёт вам управление.'}</p>
           <div className="mt-3 flex gap-2">
             <button type="button" disabled={busyId === item.id} onClick={() => void respond(item.id, true)} className="inline-flex items-center gap-1.5 rounded-lg bg-ink-900 px-3 py-2 text-xs font-semibold text-white disabled:opacity-50"><Check size={14} /> Принять</button>
             <button type="button" disabled={busyId === item.id} onClick={() => void respond(item.id, false)} className="inline-flex items-center gap-1.5 rounded-lg border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700 disabled:opacity-50"><X size={14} /> Отклонить</button>
@@ -158,7 +169,7 @@ export function VenueTransferInbox() {
       ))}
       {pendingOutgoing.map((item) => (
         <div key={item.id} className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-ink-50 p-3">
-          <div><p className="text-sm font-semibold">{item.venue_name}</p><p className="text-xs text-ink-500">Ожидает подтверждения от {item.counterpart_name}</p></div>
+          <div><p className="text-sm font-semibold">{item.venue_name}</p><p className="text-xs text-ink-500">{item.transfer_type === 'sale' ? 'Продажа · ' : ''}Ожидает подтверждения от {item.counterpart_name}</p></div>
           <button type="button" disabled={busyId === item.id} onClick={() => void respond(item.id, false)} className="rounded-lg border border-ink-200 bg-white px-3 py-2 text-xs font-semibold text-ink-700 disabled:opacity-50">Отменить</button>
         </div>
       ))}
@@ -179,7 +190,7 @@ export function VenueTransferInbox() {
               <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Недавние передачи</p>
               {recent.map((item) => (
                 <div key={item.id} className="flex items-center justify-between gap-3 text-xs">
-                  <span className="truncate text-ink-600">{item.venue_name} · {item.counterpart_name}</span>
+                  <span className="truncate text-ink-600">{item.venue_name} · {item.counterpart_name}{item.transfer_type === 'sale' ? ' · Продажа' : ''}</span>
                   <span className="shrink-0 text-ink-400">{item.status === 'accepted' ? 'Принята' : item.status === 'expired' ? 'Истекла' : 'Отменена'}</span>
                 </div>
               ))}
