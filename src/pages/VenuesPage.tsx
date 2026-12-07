@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Eye, Pencil, ExternalLink, Nfc, MapPin, Search, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Plus, Eye, Pencil, ExternalLink, Nfc, MapPin, Search, AlertTriangle, RefreshCw, BarChart3 } from 'lucide-react';
 import { PageShell } from '@/components/Sidebar';
 import { TopHeader } from '@/components/TopHeader';
 import { Modal } from '@/components/ui/Modal';
@@ -12,9 +12,10 @@ import { TransferVenueButton, VenueTransferInbox } from '@/components/VenueManag
 interface VenuesPageProps {
   onSignOut: () => void;
   onMenu: () => void;
+  accountType: string;
 }
 
-export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
+export function VenuesPage({ onSignOut, onMenu, accountType }: VenuesPageProps) {
   const { status, venues, errorMessage, reload } = useVenues();
   const [query, setQuery] = useState('');
   const [linkVenue, setLinkVenue] = useState<string | null>(null);
@@ -223,6 +224,16 @@ export function VenuesPage({ onSignOut, onMenu }: VenuesPageProps) {
                           >
                             <Eye size={15} />
                           </Link>
+                          {accountType === 'Владелец' && row.is_published === true && (
+                            <Link
+                              to={`/analytics/${v.id}`}
+                              className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary-200 px-3 py-2 text-xs font-semibold text-primary-700 transition-colors hover:border-primary-400 hover:bg-primary-50"
+                              title="Посмотреть метрики заведения"
+                            >
+                              <BarChart3 size={15} />
+                              <span>Посмотреть метрики</span>
+                            </Link>
+                          )}
                           {(canTransferAll || transferableVenueIds.has(v.id)) && (
                             <TransferVenueButton
                               venueId={v.id}
