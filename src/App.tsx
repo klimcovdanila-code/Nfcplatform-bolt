@@ -20,6 +20,7 @@ import { FaqPage } from '@/pages/FaqPage';
 import { PublicHomePage } from '@/pages/PublicHomePage';
 import { DemoWorkspacePage } from '@/pages/DemoWorkspacePage';
 import { AccountPage } from '@/pages/AccountPage';
+import { OwnerVenueAnalyticsPage } from '@/pages/OwnerVenueAnalyticsPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -126,14 +127,14 @@ function AppContent() {
   }
 
   const displayName = (session.user_metadata?.full_name as string | undefined) ?? session.email?.split('@')[0] ?? 'Пользователь';
-  const user = { name: displayName, email: session.email ?? '', accountType };
+  const user = { id: session.id, name: displayName, email: session.email ?? '', accountType };
   const signOut = () => { void supabase.auth.signOut(); };
 
   return <Shell user={user} onSignOut={signOut} />;
 }
 
 function Shell({ user, onSignOut }: {
-  user: { name: string; email: string; accountType: string };
+  user: { id: string; name: string; email: string; accountType: string };
   onSignOut: () => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -144,6 +145,7 @@ function Shell({ user, onSignOut }: {
       <div className="lg:pl-64">
         <Routes>
           <Route path="/account" element={<AccountPage user={user} onSignOut={onSignOut}/>}/>
+          {user.accountType === 'Владелец' && <Route path="/analytics/:venueId" element={<OwnerVenueAnalyticsPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}
           <Route path="/faq" element={<FaqPage onMenu={onMenu} onSignOut={onSignOut} accountType={user.accountType}/>}/>
           <Route path="/" element={<DashboardPage user={user} onSignOut={onSignOut} onMenu={onMenu}/>}/>
           {user.accountType === 'Главный администратор' && <Route path="/users" element={<UsersPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}

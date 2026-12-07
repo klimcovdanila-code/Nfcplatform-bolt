@@ -2,9 +2,10 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { Link } from 'react-router-dom';
 import { ShareableUrl } from '@/components/ShareableUrl';
 import { ArrowLeft, ShieldCheck, UserRound, LogOut } from 'lucide-react';
+import { OwnerAnalyticsOverview } from '@/components/OwnerAnalyticsOverview';
 
 interface AccountPageProps {
-  user: { name: string; email: string; accountType: string };
+  user: { id: string; name: string; email: string; accountType: string };
   onSignOut: () => void;
 }
 
@@ -74,6 +75,8 @@ export function AccountPage({ user, onSignOut }: AccountPageProps) {
             </p>
           </section>
         </div>
+
+        {user.accountType === 'Владелец' && <OwnerAnalyticsOverview userId={user.id} />}
 
         {(user.accountType === 'Главный администратор' || user.accountType === 'Партнёр' || user.accountType === 'Владелец') && (
           <section className="space-y-3">
