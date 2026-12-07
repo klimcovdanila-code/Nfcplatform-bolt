@@ -112,3 +112,10 @@ revoke all on function public.create_venue_management_transfer_by_login(uuid, te
   from public, anon;
 grant execute on function public.create_venue_management_transfer_by_login(uuid, text)
   to authenticated;
+
+-- The login-based RPC is now the only client entry point.
+drop function if exists public.list_venue_transfer_targets(uuid);
+revoke all on function public.create_venue_management_transfer(uuid, uuid)
+  from public, anon, authenticated;
+grant execute on function public.create_venue_management_transfer_by_login(uuid, text)
+  to authenticated;
