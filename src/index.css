@@ -1,169 +1,299 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* NEXO design tokens — adapted from the supplied Wise-inspired reference. */
 :root {
-  color-scheme: light;
-  --color-forest-ink: #163300;
-  --color-lime-voltage: #9fe870;
-  --color-spruce: #054d28;
-  --color-linen-mist: #e2f6d5;
-  --color-signal-blue: #0b4c72;
-  --color-alarm-red: #cb272f;
-  --color-charcoal: #454745;
-  --color-obsidian: #0e0f0c;
-  --color-pebble: #868685;
-  --color-slate: #6a6c6a;
-  --color-fog: #e8ebe6;
-  --color-paper: #ffffff;
-  --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --text-micro: 12px;
+  color-scheme: dark;
+  --color-just-black: #0e100f;
+  --color-surface-cream: #fffce1;
+  --color-surface-50: #7c7c6f;
+  --color-surface-25: #42433d;
+  --color-off-black: #191919;
+  --color-shockingly-green: #0ae448;
+  --gradient-shockingly-green: linear-gradient(114.41deg, #0ae448 20.74%, #abff84 65.5%);
+  --color-light-green: #abff84;
+  --color-orangey: #ff8709;
+  --color-pink: #fec5fb;
+  --color-lilac: #9d95ff;
+  --color-blue: #00bae2;
+  --color-core-green: #dfffd1;
+  --color-lipstick-pink: #f100cb;
+  --font-mori: 'Inter Tight', 'Mori', ui-sans-serif, system-ui, sans-serif;
   --text-caption: 14px;
   --text-body-sm: 16px;
-  --text-body: 18px;
-  --text-body-lg: 25px;
-  --text-subheading: 36px;
-  --text-heading-sm: 45px;
-  --text-heading: 61px;
-  --text-heading-lg: 89px;
-  --text-display: 105px;
+  --text-body: 19px;
+  --text-body-lg: 23px;
+  --text-subheading: 34px;
+  --text-heading-sm: 44px;
+  --text-heading: 66px;
+  --text-heading-lg: 101px;
+  --text-display: 224px;
   --font-weight-regular: 400;
-  --font-weight-medium: 500;
   --font-weight-semibold: 600;
-  --font-weight-bold: 700;
-  --font-weight-black: 900;
   --spacing-unit: 4px;
-  --spacing-4: 4px;
   --spacing-8: 8px;
   --spacing-12: 12px;
   --spacing-16: 16px;
   --spacing-20: 20px;
   --spacing-24: 24px;
-  --spacing-28: 28px;
   --spacing-32: 32px;
-  --spacing-40: 40px;
-  --spacing-44: 44px;
-  --spacing-48: 48px;
-  --spacing-56: 56px;
-  --spacing-64: 64px;
-  --spacing-100: 100px;
-  --spacing-124: 124px;
-  --page-max-width: 1200px;
-  --section-gap: 72px;
+  --spacing-76: 76px;
+  --spacing-96: 96px;
+  --spacing-108: 108px;
+  --page-max-width: 1280px;
+  --section-gap: 80px;
   --card-padding: 24px;
-  --radius-sm: 2px;
-  --radius-cards: 10px;
-  --radius-inputs: 10px;
-  --radius-largecards: 28px;
-  --radius-buttons: 9999px;
-  --radius-tags: 9999px;
-  --radius-navsegments: 9999px;
-  --shadow-subtle: rgba(14, 15, 12, .12) 0 0 0 1px;
-  --shadow-lg: rgba(0, 0, 0, .08) 0 6px 20px 0;
-  --shadow-xl: rgba(0, 0, 0, .15) 0 10px 32px 0, rgba(0, 0, 0, .04) 0 40px 40px 0;
+  --radius-sm: 1px;
+  --radius-lg: 8px;
+  --radius-full: 100px;
+  --radius-full-2: 9999px;
+  --surface-canvas: #0e100f;
+  --surface-nested-panel: #191919;
+  --surface-cream-surface: #fffce1;
+  --line: rgba(255, 252, 225, .12);
+  --line-strong: rgba(255, 252, 225, .22);
+  --text-muted: #a7a695;
+  --ease-nexo: cubic-bezier(.22, 1, .36, 1);
 }
 
 @layer base {
-  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
-  body { background: var(--color-paper); color: var(--color-charcoal); font-family: var(--font-inter); }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    min-width: 320px;
+    background: var(--color-just-black);
+    color: var(--color-surface-cream);
+    font-family: var(--font-mori);
+    font-weight: 400;
+  }
   button, input, textarea, select { font: inherit; }
-  ::selection { background: var(--color-lime-voltage); color: var(--color-forest-ink); }
-  :focus-visible { outline: 2px solid var(--color-forest-ink); outline-offset: 3px; }
+  ::selection { background: var(--color-light-green); color: var(--color-just-black); }
+  :focus-visible { outline: 2px solid var(--color-light-green); outline-offset: 3px; }
 }
 
-/* Authenticated workspace: paper canvas, restrained green surfaces, forest navigation. */
+/* Shared authenticated workspace. */
 .nexo-app {
   min-height: 100vh;
-  color: var(--color-charcoal);
-  background: var(--color-paper);
-  color-scheme: light;
-  font-family: var(--font-inter);
+  color: var(--color-surface-cream);
+  background: var(--color-just-black);
+  color-scheme: dark;
+  font-family: var(--font-mori);
 }
-.nexo-app [class~="bg-white"] { background-color: var(--color-paper) !important; }
-.nexo-app [class~="bg-ink-50"], .nexo-app [class~="bg-ink-100"] { background-color: var(--color-fog) !important; }
-.nexo-app [class~="bg-ink-900"], .nexo-app [class~="bg-ink-950"] { background-color: var(--color-forest-ink) !important; }
-.nexo-app [class~="bg-primary-50"], .nexo-app [class~="bg-primary-100"] { background-color: var(--color-linen-mist) !important; }
-.nexo-app [class~="bg-primary-500"], .nexo-app [class~="bg-primary-600"] { background-color: var(--color-lime-voltage) !important; }
-.nexo-app [class~="text-ink-900"], .nexo-app [class~="text-ink-800"], .nexo-app [class~="text-ink-700"] { color: var(--color-obsidian) !important; }
-.nexo-app [class~="text-ink-600"], .nexo-app [class~="text-ink-500"] { color: var(--color-charcoal) !important; }
-.nexo-app [class~="text-ink-400"], .nexo-app [class~="text-ink-300"] { color: var(--color-slate) !important; }
-.nexo-app [class~="text-primary-700"], .nexo-app [class~="text-primary-800"], .nexo-app [class~="text-primary-600"] { color: var(--color-forest-ink) !important; }
-.nexo-app [class~="border-ink-100"], .nexo-app [class~="border-ink-200"], .nexo-app [class~="border-ink-300"] { border-color: rgba(22, 51, 0, .14) !important; }
-.nexo-app [class~="shadow-card"], .nexo-app [class~="shadow-pop"] { box-shadow: var(--shadow-subtle) !important; }
+.nexo-app [class~="bg-white"] { background-color: var(--color-off-black) !important; color: var(--color-surface-cream); }
+.nexo-app [class~="bg-ink-50"], .nexo-app [class~="bg-ink-100"] { background-color: #141615 !important; }
+.nexo-app [class~="bg-ink-900"] { background-color: var(--color-surface-cream) !important; color: var(--color-just-black) !important; }
+.nexo-app [class~="bg-ink-950"] { background-color: var(--color-just-black) !important; }
+.nexo-app [class~="bg-primary-50"], .nexo-app [class~="bg-primary-100"] { background-color: rgba(171, 255, 132, .08) !important; }
+.nexo-app [class~="bg-primary-500"], .nexo-app [class~="bg-primary-600"] { background-color: var(--color-surface-cream) !important; color: var(--color-just-black) !important; }
+.nexo-app [class~="text-ink-900"], .nexo-app [class~="text-ink-800"], .nexo-app [class~="text-ink-700"] { color: var(--color-surface-cream) !important; }
+.nexo-app [class~="text-ink-600"], .nexo-app [class~="text-ink-500"] { color: #b7b6a8 !important; }
+.nexo-app [class~="text-ink-400"], .nexo-app [class~="text-ink-300"] { color: var(--text-muted) !important; }
+.nexo-app [class~="text-primary-700"], .nexo-app [class~="text-primary-800"], .nexo-app [class~="text-primary-600"], .nexo-app [class~="text-primary-500"] { color: var(--color-light-green) !important; }
+.nexo-app [class~="border-ink-100"], .nexo-app [class~="border-ink-200"], .nexo-app [class~="border-ink-300"] { border-color: var(--line) !important; }
+.nexo-app [class~="shadow-card"], .nexo-app [class~="shadow-pop"] { box-shadow: none !important; }
 .nexo-app input, .nexo-app textarea, .nexo-app select {
-  color-scheme: light;
-  color: var(--color-charcoal);
-  background-color: var(--color-paper);
-  border-color: var(--color-pebble);
-  border-radius: var(--radius-inputs);
+  color-scheme: dark;
+  color: var(--color-surface-cream);
+  background-color: #141615;
+  border-color: var(--color-surface-25);
+  border-radius: 8px;
 }
-.nexo-app input::placeholder, .nexo-app textarea::placeholder { color: var(--color-pebble); }
-.nexo-app button { border-radius: var(--radius-buttons); }
+.nexo-app input::placeholder, .nexo-app textarea::placeholder { color: var(--color-surface-50); }
+.nexo-app button, .nexo-app a { transition: color .16s var(--ease-nexo), background-color .16s var(--ease-nexo), border-color .16s var(--ease-nexo), opacity .16s var(--ease-nexo); }
 .nexo-app button:focus-visible, .nexo-app a:focus-visible, .nexo-app input:focus-visible, .nexo-app textarea:focus-visible, .nexo-app select:focus-visible {
-  outline: 2px solid var(--color-forest-ink);
+  outline: 2px solid var(--color-light-green);
   outline-offset: 3px;
 }
-.nexo-app .nexo-light-card { background: var(--color-paper) !important; color: var(--color-charcoal) !important; border-color: var(--color-fog) !important; }
 
-/* Shared standalone product surfaces. */
-.nexo-demo, .nexo-account, .nexo-auth {
-  color: var(--color-charcoal);
-  background: var(--color-paper);
-  font-family: var(--font-inter);
+/* Sidebar and compact workspace chrome. */
+.nexo-sidebar { background: var(--color-just-black); color: var(--color-surface-cream); }
+.nexo-sidebar nav a { min-height: 36px; border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 400; }
+.nexo-sidebar nav a[aria-current="page"] { background: var(--color-off-black); color: var(--color-surface-cream); box-shadow: inset 2px 0 0 var(--color-light-green); }
+.nexo-sidebar nav a:not([aria-current="page"]):hover { background: rgba(255, 252, 225, .05); }
+.nexo-topbar { background: rgba(14, 16, 15, .96); color: var(--color-surface-cream); border-color: var(--line); }
+
+/* Reusable surfaces and controls. */
+.nexo-outline-cta {
+  display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 10px;
+  border: 1px solid var(--color-surface-cream); border-radius: var(--radius-full);
+  padding: 12px 22px; background: transparent; color: var(--color-surface-cream);
+  font-size: 16px; font-weight: 600; line-height: 1.1; text-decoration: none;
 }
-.nexo-demo input, .nexo-demo textarea, .nexo-demo select, .nexo-auth input {
-  color: var(--color-charcoal);
-  background: var(--color-paper);
-  border-color: var(--color-pebble);
-  border-radius: var(--radius-inputs);
+.nexo-outline-cta:hover { opacity: .78; }
+.nexo-outline-cta--green {
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--color-just-black), var(--color-just-black)) padding-box, var(--gradient-shockingly-green) border-box;
 }
-.nexo-demo button, .nexo-account button, .nexo-auth button { border-radius: var(--radius-buttons); }
-.nexo-demo [class~="bg-ink-50"], .nexo-demo [class~="bg-ink-100"] { background-color: var(--color-fog) !important; }
-.nexo-demo [class~="bg-ink-900"], .nexo-demo [class~="bg-ink-950"] { background-color: var(--color-forest-ink) !important; }
-.nexo-demo [class~="text-ink-900"], .nexo-demo [class~="text-ink-800"], .nexo-demo [class~="text-ink-700"] { color: var(--color-obsidian) !important; }
-.nexo-demo [class~="text-ink-600"], .nexo-demo [class~="text-ink-500"] { color: var(--color-charcoal) !important; }
-.nexo-demo [class~="text-ink-400"], .nexo-demo [class~="text-ink-300"] { color: var(--color-slate) !important; }
-.nexo-demo [class~="border-ink-100"], .nexo-demo [class~="border-ink-200"] { border-color: rgba(22, 51, 0, .14) !important; }
-.nexo-demo [class~="bg-primary-50"], .nexo-demo [class~="bg-primary-100"] { background-color: var(--color-linen-mist) !important; }
-.nexo-demo [class~="text-primary-700"], .nexo-demo [class~="text-primary-800"] { color: var(--color-forest-ink) !important; }
-.nexo-account > header { background: var(--color-paper); border-color: var(--color-fog); }
-.nexo-account > header a, .nexo-account > header button { color: var(--color-forest-ink); }
-.nexo-account section:first-child { background: var(--color-forest-ink); border-color: var(--color-forest-ink); }
-.nexo-account section:not(:first-child) { background: var(--color-fog); color: var(--color-charcoal); border-color: rgba(22, 51, 0, .12); }
-.nexo-account section:not(:first-child) [class~="text-white"] { color: var(--color-charcoal) !important; }
-.nexo-account section:not(:first-child) [class*="text-white/"] { color: var(--color-slate) !important; }
-.nexo-account section:not(:first-child) [class*="bg-[#101713]"] { background: var(--color-fog) !important; }
-.nexo-auth .nexo-auth-panel { background: var(--color-forest-ink); }
-.nexo-showcase { color: var(--color-charcoal); }
-.nexo-showcase section:first-child, .nexo-showcase section:last-child { background: var(--color-paper); color: var(--color-charcoal); border: 1px solid rgba(22, 51, 0, .12); }
-.nexo-showcase section:first-child h2, .nexo-showcase section:last-child h2 { color: var(--color-obsidian); }
-.nexo-showcase section:first-child article { background: var(--color-fog); }
-.nexo-showcase section:first-child article h3, .nexo-showcase section:last-child [class~="text-white/80"] { color: var(--color-forest-ink) !important; }
-.nexo-showcase section:first-child article p { color: var(--color-slate) !important; }
-.nexo-showcase section:nth-child(3) > div:first-child h2 { color: var(--color-obsidian) !important; }
-.nexo-showcase section:nth-child(3) > div:first-child p { color: var(--color-slate) !important; }
-.nexo-showcase section:nth-child(3) label { color: var(--color-charcoal) !important; }
-.nexo-showcase section:nth-child(3) [class*="bg-white/"] { background: var(--color-paper) !important; }
-.nexo-showcase section:first-child p, .nexo-showcase section:last-child p { color: var(--color-slate); }
-.nexo-showcase section:nth-child(2) { background: var(--color-forest-ink); color: var(--color-paper); }
-.nexo-showcase section:nth-child(3) { background: var(--color-fog); color: var(--color-charcoal); }
-.nexo-showcase section:nth-child(3) h2 { color: var(--color-obsidian); }
+.nexo-section { border-top: 1px solid var(--line); padding-block: 80px; }
+.nexo-eyebrow { color: var(--color-surface-50); font-size: 15px; line-height: 1.3; }
+.nexo-eyebrow::before { content: '{ '; color: var(--color-light-green); }
+.nexo-eyebrow::after { content: ' }'; color: var(--color-light-green); }
+.nexo-display { color: var(--color-surface-cream); font-size: clamp(48px, 7.3vw, 104px); font-weight: 600; line-height: .94; letter-spacing: -.055em; }
+.nexo-muted { color: var(--text-muted); }
 
-.nexo-marketing { background: var(--color-paper); color: var(--color-charcoal); }
-.nexo-marketing h1, .nexo-marketing h2, .nexo-marketing h3 { color: var(--color-obsidian); }
-.nexo-marketing .nexo-display { font-weight: 900; letter-spacing: -.045em; line-height: .94; }
-.nexo-marketing .nexo-dark-section { background: var(--color-forest-ink); color: var(--color-paper); }
-.nexo-marketing .nexo-dark-section h2, .nexo-marketing .nexo-dark-section h3 { color: var(--color-paper); }
-.nexo-marketing .nexo-feature-card { background: var(--color-fog); border: 1px solid rgba(22, 51, 0, .08); border-radius: var(--radius-cards); }
-.nexo-marketing .nexo-primary-cta { background: var(--color-lime-voltage); color: var(--color-forest-ink); border-radius: var(--radius-buttons); }
-.nexo-marketing .nexo-outline-cta { border: 1px solid var(--color-forest-ink); color: var(--color-forest-ink); background: transparent; border-radius: var(--radius-buttons); }
+/* Partner landing page. */
+.nexo-marketing { min-height: 100vh; background: var(--color-just-black); color: var(--color-surface-cream); overflow: clip; }
+.nexo-marketing h1, .nexo-marketing h2, .nexo-marketing h3 { color: var(--color-surface-cream); }
+.nexo-marketing-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--line); background: rgba(14, 16, 15, .95); backdrop-filter: blur(14px); }
+.nexo-marketing-header-inner { max-width: 1280px; height: 72px; margin: auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.nexo-marketing-nav { display: flex; align-items: center; gap: 24px; color: var(--text-muted); font-size: 15px; }
+.nexo-marketing-nav a:hover { color: var(--color-surface-cream); }
+.nexo-marketing-hero { max-width: 1280px; min-height: min(760px, calc(100svh - 72px)); margin: auto; padding: 72px 32px 88px; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(360px, .88fr); align-items: center; gap: 48px; }
+.nexo-marketing-hero-copy { max-width: 720px; }
+.nexo-marketing-hero h1 { max-width: 11ch; margin-top: 28px; }
+.nexo-marketing-hero-copy > p { max-width: 590px; margin-top: 28px; color: #c2c0b1; font-size: 19px; line-height: 1.42; }
+.nexo-marketing-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.nexo-marketing-note { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--color-surface-50); font-size: 13px; }
+.nexo-card-scene { position: relative; display: grid; place-items: center; min-height: 420px; perspective: 1200px; }
+.nexo-card-object { position: relative; width: min(100%, 440px); aspect-ratio: 1.58; transform: rotate(-8deg) rotateY(-12deg); transform-style: preserve-3d; border: 1px solid rgba(255,252,225,.28); border-radius: 18px; padding: 26px; background: #191d19; color: var(--color-surface-cream); box-shadow: 0 28px 64px rgba(0,0,0,.42); }
+.nexo-card-object::before { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(255,252,225,.12); border-radius: 11px; pointer-events: none; }
+.nexo-card-object-top, .nexo-card-object-bottom { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: rgba(255,252,225,.62); font-size: 10px; letter-spacing: .12em; }
+.nexo-card-object-mark { position: absolute; left: 26px; bottom: 68px; font-size: clamp(48px, 5vw, 72px); font-weight: 600; line-height: .9; letter-spacing: -.07em; }
+.nexo-card-object-mark span { color: var(--color-light-green); }
+.nexo-card-object-bottom { position: absolute; right: 26px; bottom: 24px; left: 26px; }
+.nexo-card-chip { width: 38px; height: 28px; border: 1px solid rgba(255,252,225,.38); border-radius: 6px; }
+.nexo-card-caption { position: absolute; bottom: -34px; left: 50%; width: max-content; max-width: 100%; transform: translateX(-50%); color: var(--color-surface-50); font-size: 12px; text-align: center; }
+.nexo-marketing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 44px; }
+.nexo-marketing-item { padding-top: 18px; border-top: 1px solid var(--line); }
+.nexo-marketing-item-number { color: var(--color-light-green); font-size: 13px; font-variant-numeric: tabular-nums; }
+.nexo-marketing-item h3 { margin-top: 18px; font-size: 22px; line-height: 1.15; font-weight: 500; }
+.nexo-marketing-item p { margin-top: 10px; max-width: 34ch; color: var(--text-muted); font-size: 15px; line-height: 1.45; }
+.nexo-marketing-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 44px; }
+.nexo-marketing-step { border-top: 1px solid var(--line-strong); padding-top: 16px; }
+.nexo-marketing-step-number { color: var(--color-light-green); font-size: 14px; font-variant-numeric: tabular-nums; }
+.nexo-marketing-step h3 { margin-top: 20px; font-size: 18px; font-weight: 500; }
+.nexo-marketing-step p { margin-top: 8px; color: #b7b5a7; font-size: 14px; line-height: 1.45; }
+.nexo-marketing-disclaimer { margin-top: 36px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+.nexo-marketing-footer { background: var(--color-off-black); border-top: 1px solid var(--line); }
+.nexo-marketing-footer-inner { max-width: 1280px; margin: auto; padding: 48px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.nexo-marketing-footer-links { display: flex; flex-wrap: wrap; gap: 22px; color: #c2c0b1; font-size: 14px; }
 
-@layer utilities {
-  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
-  .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-pebble); border-radius: 9999px; }
-  .nexo-glow { box-shadow: var(--shadow-subtle); }
+/* Company demo — a tactile card and editorial product explanation. */
+.nexo-showcase { color: var(--color-surface-cream); }
+.nexo-showcase-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr); align-items: center; gap: 42px; padding: 34px 0 64px; }
+.nexo-showcase-hero h2 { max-width: 14ch; margin-top: 18px; font-size: clamp(34px, 4vw, 56px); font-weight: 600; line-height: .98; letter-spacing: -.045em; }
+.nexo-showcase-hero p { max-width: 54ch; margin-top: 20px; color: #bbb9aa; font-size: 17px; line-height: 1.5; }
+.nexo-showcase-card-stage { min-height: 380px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: #141615; perspective: 1100px; }
+.nexo-showcase-card { position: relative; width: min(82%, 390px); aspect-ratio: 1.58; transform-style: preserve-3d; cursor: pointer; border-radius: 15px; border: 1px solid rgba(255,252,225,.28); background: #1d211d; box-shadow: 0 24px 56px rgba(0,0,0,.38); transition: transform .42s var(--ease-nexo); }
+.nexo-showcase-card-face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; border-radius: 15px; color: var(--color-surface-cream); backface-visibility: hidden; }
+.nexo-showcase-card-front { background: #1d211d; }
+.nexo-showcase-card-back { transform: rotateY(180deg); align-items: center; justify-content: center; background: #191919; border: 1px solid rgba(255,252,225,.14); text-align: center; }
+.nexo-showcase-card-back svg { width: 74px; height: 74px; color: var(--color-light-green); }
+.nexo-showcase-card-top, .nexo-showcase-card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: rgba(255,252,225,.58); font-size: 10px; letter-spacing: .12em; }
+.nexo-showcase-card-mark { font-size: 54px; font-weight: 600; line-height: .9; letter-spacing: -.07em; }
+.nexo-showcase-card-mark span { color: var(--color-light-green); }
+.nexo-showcase-controls { display: grid; gap: 18px; }
+.nexo-showcase-control label { display: flex; justify-content: space-between; gap: 16px; color: #c2c0b1; font-size: 14px; }
+.nexo-showcase-control input { width: 100%; margin-top: 10px; accent-color: var(--color-light-green); }
+.nexo-showcase-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.nexo-showcase-buttons button { min-height: 42px; border: 1px solid var(--line-strong); border-radius: 100px; padding: 10px 18px; color: var(--color-surface-cream); background: transparent; font-size: 14px; font-weight: 500; }
+.nexo-showcase-buttons button:hover { border-color: var(--color-surface-cream); }
+.nexo-showcase-note { color: var(--color-surface-50); font-size: 12px; line-height: 1.5; }
+.nexo-showcase-section { border-top: 1px solid var(--line); padding: 64px 0; }
+.nexo-showcase-section h3 { max-width: 20ch; font-size: clamp(28px, 3.2vw, 42px); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; }
+.nexo-showcase-benefits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin-top: 34px; }
+.nexo-showcase-benefit { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 14px; padding-top: 16px; border-top: 1px solid var(--line); }
+.nexo-showcase-benefit svg { width: 18px; height: 18px; color: var(--color-light-green); }
+.nexo-showcase-benefit h4 { font-size: 18px; font-weight: 500; }
+.nexo-showcase-benefit p { margin-top: 6px; max-width: 46ch; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+.nexo-showcase-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 34px; }
+.nexo-showcase-step { border-top: 1px solid var(--line-strong); padding-top: 16px; }
+.nexo-showcase-step span { color: var(--color-light-green); font-variant-numeric: tabular-nums; font-size: 13px; }
+.nexo-showcase-step h4 { margin-top: 18px; font-size: 17px; font-weight: 500; }
+.nexo-showcase-step p { margin-top: 8px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+.nexo-showcase-capabilities { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.nexo-showcase-capabilities span { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; color: #c2c0b1; font-size: 14px; }
+
+/* Demo editor. The guest page preview remains its own separate, theme-aware surface. */
+.nexo-demo { min-height: 100vh; color: var(--color-surface-cream); background: var(--color-just-black); }
+.nexo-demo-header { background: rgba(14,16,15,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+.nexo-demo-inner { max-width: 1280px; }
+.nexo-demo-intro { background: var(--color-off-black); border: 1px solid var(--line); border-radius: 14px; }
+.nexo-demo-editor { background: var(--color-off-black); border: 1px solid var(--line); border-radius: 14px; color: var(--color-surface-cream); }
+.nexo-demo-editor [class~="bg-white"] { background: #191919 !important; color: var(--color-surface-cream); }
+.nexo-demo-editor [class~="bg-ink-50"], .nexo-demo-editor [class~="bg-ink-100"] { background: #141615 !important; }
+.nexo-demo-editor [class~="bg-ink-900"] { background: var(--color-surface-cream) !important; color: var(--color-just-black) !important; }
+.nexo-demo-editor [class~="text-ink-900"], .nexo-demo-editor [class~="text-ink-800"], .nexo-demo-editor [class~="text-ink-700"] { color: var(--color-surface-cream) !important; }
+.nexo-demo-editor [class~="text-ink-600"], .nexo-demo-editor [class~="text-ink-500"] { color: #b7b6a8 !important; }
+.nexo-demo-editor [class~="text-ink-400"], .nexo-demo-editor [class~="text-ink-300"] { color: var(--text-muted) !important; }
+.nexo-demo-editor [class~="border-ink-100"], .nexo-demo-editor [class~="border-ink-200"] { border-color: var(--line) !important; }
+.nexo-demo-editor [class~="bg-primary-50"] { background: rgba(171,255,132,.08) !important; }
+.nexo-demo-editor [class~="text-primary-700"] { color: var(--color-light-green) !important; }
+.nexo-demo-editor input, .nexo-demo-editor textarea, .nexo-demo-editor select { color-scheme: dark; background: #141615; color: var(--color-surface-cream); border-color: var(--color-surface-25); }
+.nexo-demo-editor input::placeholder, .nexo-demo-editor textarea::placeholder { color: var(--color-surface-50); }
+.nexo-demo-tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); background: #141615; padding: 10px; }
+.nexo-demo-tabs button { border-radius: 7px; }
+.nexo-demo-preview { border: 1px solid var(--line); background: var(--color-off-black); border-radius: 14px; padding: 12px; }
+.nexo-demo-preview-frame { overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #fafafa; }
+.nexo-demo-preview-frame > div { color: #171717; }
+
+/* Account, authentication and sharing surfaces. */
+.nexo-account, .nexo-auth { min-height: 100vh; color: var(--color-surface-cream); background: var(--color-just-black); }
+.nexo-account-header { border-bottom: 1px solid var(--line); background: var(--color-just-black); }
+.nexo-account-panel { border: 1px solid var(--line); border-radius: 14px; background: var(--color-off-black); padding: 24px; }
+.nexo-account-identity { display: flex; align-items: center; gap: 16px; }
+.nexo-account-avatar { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 12px; color: var(--color-light-green); }
+.nexo-account-role { color: var(--color-light-green); font-size: 14px; }
+.nexo-account-muted { color: var(--text-muted); }
+.nexo-account-link { display: block; border-top: 1px solid var(--line); padding: 18px 0; color: var(--color-surface-cream); }
+.nexo-account-link:hover { color: var(--color-light-green); }
+.nexo-auth-grid { display: grid; min-height: 100vh; grid-template-columns: minmax(0, 1.05fr) minmax(400px, .95fr); }
+.nexo-auth-story { display: flex; flex-direction: column; justify-content: space-between; padding: 48px; border-right: 1px solid var(--line); background: #111312; }
+.nexo-auth-story h1 { max-width: 10ch; font-size: clamp(46px, 5vw, 72px); font-weight: 600; line-height: .96; letter-spacing: -.05em; }
+.nexo-auth-story p { color: var(--text-muted); }
+.nexo-auth-form-side { display: grid; place-items: center; padding: 48px 32px; }
+.nexo-auth-form { width: 100%; max-width: 420px; }
+.nexo-auth-form h2 { font-size: 36px; font-weight: 500; line-height: 1; letter-spacing: -.04em; }
+.nexo-auth input { width: 100%; min-height: 46px; border: 1px solid var(--color-surface-25); border-radius: 8px; padding: 10px 12px; color: var(--color-surface-cream); background: #141615; }
+.nexo-auth input::placeholder { color: var(--color-surface-50); }
+.nexo-auth button[type="submit"] { min-height: 46px; border: 1px solid var(--color-surface-cream); border-radius: 100px; padding: 12px 20px; background: transparent; color: var(--color-surface-cream); font-weight: 600; }
+.nexo-auth button[type="submit"]:hover { background: var(--color-surface-cream); color: var(--color-just-black); }
+.nexo-auth a, .nexo-auth button:not([type="submit"]) { color: var(--color-light-green); }
+.nexo-shareable { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--color-off-black); }
+.nexo-shareable h2 { color: var(--color-surface-cream) !important; font-weight: 500 !important; }
+.nexo-shareable p { color: var(--text-muted) !important; }
+.nexo-shareable input { background: #141615 !important; border-color: var(--line) !important; color: var(--color-surface-cream) !important; }
+.nexo-shareable button { border: 1px solid var(--color-surface-cream); border-radius: 100px; background: transparent !important; color: var(--color-surface-cream) !important; }
+.nexo-shareable button:hover { background: var(--color-surface-cream) !important; color: var(--color-just-black) !important; }
+.nexo-shareable a[aria-label] { border-color: var(--line) !important; color: var(--color-surface-cream) !important; }
+
+/* Recovery and fallback screens. */
+.nexo-auth-recovery { width: 100%; max-width: 420px; border: 1px solid var(--line); border-radius: 14px; padding: 28px; background: var(--color-off-black); }
+.nexo-auth-recovery h1 { font-size: 30px; font-weight: 500; letter-spacing: -.03em; }
+.nexo-auth-recovery p { color: var(--text-muted); }
+.nexo-auth-recovery input { width: 100%; border: 1px solid var(--color-surface-25); border-radius: 8px; background: #141615; color: var(--color-surface-cream); padding: 11px 12px; }
+.nexo-auth-recovery button { border: 1px solid var(--color-surface-cream); border-radius: 100px; background: transparent; padding: 12px 18px; color: var(--color-surface-cream); }
+
+/* Keep motion quiet and consistent. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media (max-width: 900px) {
+  .nexo-marketing-hero { grid-template-columns: minmax(0,1fr) minmax(280px,.8fr); gap: 28px; padding-inline: 24px; }
+  .nexo-marketing-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .nexo-showcase-hero { grid-template-columns: 1fr; }
+  .nexo-showcase-card-stage { min-height: 340px; }
+  .nexo-auth-grid { grid-template-columns: 1fr; }
+  .nexo-auth-story { display: none; }
+}
+@media (max-width: 640px) {
+  .nexo-marketing-header-inner { height: 64px; padding-inline: 18px; }
+  .nexo-marketing-nav { display: none; }
+  .nexo-marketing-hero { min-height: auto; padding: 60px 20px 72px; grid-template-columns: 1fr; gap: 32px; }
+  .nexo-marketing-hero h1 { max-width: 12ch; font-size: clamp(44px, 14vw, 64px); }
+  .nexo-marketing-hero-copy > p { font-size: 17px; }
+  .nexo-card-scene { min-height: 300px; }
+  .nexo-card-object { width: min(90%, 380px); padding: 20px; }
+  .nexo-card-object-mark { left: 20px; bottom: 54px; }
+  .nexo-card-object-bottom { right: 20px; bottom: 18px; left: 20px; }
+  .nexo-marketing-grid, .nexo-marketing-steps { grid-template-columns: 1fr; gap: 26px; }
+  .nexo-section { padding-block: 56px; }
+  .nexo-marketing-footer-inner { padding: 36px 20px; align-items: flex-start; flex-direction: column; }
+  .nexo-showcase-hero { padding: 24px 0 44px; }
+  .nexo-showcase-card-stage { min-height: 290px; }
+  .nexo-showcase-card { width: min(86%, 340px); }
+  .nexo-showcase-benefits, .nexo-showcase-flow { grid-template-columns: 1fr; gap: 20px; }
+  .nexo-showcase-section { padding-block: 48px; }
+  .nexo-auth-form-side { padding: 32px 22px; }
 }
