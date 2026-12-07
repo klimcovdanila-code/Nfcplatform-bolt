@@ -60,7 +60,8 @@ export function OwnerAnalyticsOverview({ userId }: { userId: string }) {
       const items = await Promise.all(
         ((venueRows ?? []) as OwnerVenue[]).map(async (venue) => {
           try {
-            return { venue, analytics: await loadVenueAnalytics(venue.id, 30), error: null };
+            if (!venue.slug) throw new Error('Для заведения ещё не настроена публичная ссылка.');
+            return { venue, analytics: await loadVenueAnalytics(venue.slug, 30), error: null };
           } catch (loadError) {
             return {
               venue,
