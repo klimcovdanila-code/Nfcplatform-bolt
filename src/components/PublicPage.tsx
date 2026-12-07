@@ -1,17 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   MapPin, Wifi, Phone, Clock, Star, Gift, Send, Instagram, MessageCircle, Music2,
   Smartphone, ExternalLink, Copy, Check, UtensilsCrossed,
 } from 'lucide-react';
 import type { Venue } from '@/types';
 import { safeExternalUrl } from '@/lib/safeUrl';
+import { supabase } from '@/lib/supabase';
 
-function CopyBtn({ text, dark }: { text: string; dark: boolean }) {
+function CopyBtn({ text, dark, onCopy }: { text: string; dark: boolean; onCopy: () => void }) {
   const [done, setDone] = useState(false);
   return (
     <button
       onClick={() => {
         navigator.clipboard?.writeText(text).catch(() => {});
+        onCopy();
         setDone(true);
         setTimeout(() => setDone(false), 1500);
       }}
@@ -25,13 +27,14 @@ function CopyBtn({ text, dark }: { text: string; dark: boolean }) {
 }
 
 function CtaLink({
-  href, icon, label, filled, color, dark,
+  href, icon, label, filled, color, dark, onClick,
 }: {
-  href: string; icon: React.ReactNode; label: string; filled?: boolean; color: string; dark: boolean;
+  href: string; icon: React.ReactNode; label: string; filled?: boolean; color: string; dark: boolean; onClick: () => void;
 }) {
   return (
     <a
       href={href}
+      onClick={onClick}
       target={href.startsWith('tel:') ? undefined : '_blank'}
       rel="noreferrer"
       className={`flex items-center justify-center gap-2 rounded-2xl px-4 py-3.5 text-sm font-semibold
@@ -51,6 +54,33 @@ function CtaLink({
 }
 
 export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean }) {
+  const trackedSlug = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (preview || !venue.slug || trackedSlug.current === venue.slug) return;
+    trackedSlug.current = venue.slug;
+    void supabase.rpc('record_public_venue_event', {
+      p_slug: venue.slug,
+      p_event_type: 'visit',
+      p_action_key: null,
+      p_action_label: null,
+    }).then(({ error }) => {
+      if (error) console.warn('Could not record venue visit:', error.message);
+    }).catch((error: unknown) => console.warn('Could not record venue visit:', error));
+  }, [preview, venue.slug]);
+
+  const recordClick = (actionKey: string, actionLabel: string) => {
+    if (preview || !venue.slug) return;
+    void supabase.rpc('record_public_venue_event', {
+      p_slug: venue.slug,
+      p_event_type: 'click',
+      p_action_key: actionKey,
+      p_action_label: actionLabel,
+    }).then(({ error }) => {
+      if (error) console.warn('Could not record venue action:', error.message);
+    }).catch((error: unknown) => console.warn('Could not record venue action:', error));
+  };
+
   const b = venue.branding;
   const dark = b.style === 'dark';
   const card = dark
@@ -100,7 +130,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
 
         <div className="mt-6 space-y-4">
           {venue.contacts.phone && (
-            <CtaLink href={`tel:${venue.contacts.phone}`} filled color={b.primaryColor} dark={dark} icon={<Phone size={17} />} label="Позвонить" />
+            <CtaLink href={`tel:${venue.contacts.phone}`} filled color={b.primaryColor} dark={dark} icon={<Phone size={17} />} label="Позвонить" onClick={() => recordClick('phone', 'Позвонить')} />
           )}
 
           {venue.blocks.messengers && messengerLinks.length > 0 && (
@@ -111,6 +141,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
                     <a
                       key={m.label}
                       href={safeExternalUrl(m.url) ?? undefined}
+                      onClick={() => recordClick(`messenger_${m.label.toLowerCase()}`, m.label)}
                       target="_blank"
                       rel="noreferrer"
                       className={`flex flex-col items-center gap-1.5 rounded-2xl py-3 text-[11px] font-semibold transition-transform hover:-translate-y-0.5 ${heading}`}
@@ -160,6 +191,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
               {venue.booking.phone && (
                 <a
                   href={`tel:${venue.booking.phone}`}
+                  onClick={() => recordClick('booking_phone', 'Записаться по телефону')}
                   className="mt-3 flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold text-white"
                   style={{ backgroundColor: b.accentColor }}
                 >
@@ -180,6 +212,8 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
                 {venue.tips.amounts.map((a) => (
                   <button
                     key={a}
+                    type="button"
+                    onClick={() => recordClick(`tip_${String(a).replace(/[^a-zA-Z0-9_-]/g, '')}`, `Чаевые: ${a} ₽`)}
                     className="rounded-2xl border py-3 text-sm font-bold transition-transform active:scale-95 hover:-translate-y-0.5"
                     style={{ borderColor: `${b.primaryColor}55`, color: b.primaryColor }}
                   >
@@ -237,7 +271,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
                   <span className={muted}>Пароль</span>
                   <div className="flex items-center gap-2">
                     <span className={`font-semibold ${heading}`}>{venue.wifi.password}</span>
-                    <CopyBtn text={venue.wifi.password} dark={dark} />
+                    <CopyBtn text={venue.wifi.password} dark={dark} onCopy={() => recordClick('wifi_copy', 'Скопировать пароль Wi-Fi')} />
                   </div>
                 </div>
               </div>
@@ -259,6 +293,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
                   <a
                     key={item.key}
                     href={safeExternalUrl(item.url) ?? undefined}
+                    onClick={() => recordClick(`review_${item.key}`, item.label)}
                     target="_blank"
                     rel="noreferrer"
                     className={`flex items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${heading}`}
@@ -284,7 +319,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
               <div className="mt-3 space-y-3 text-sm">
                 <div className="flex items-start gap-2.5">
                   <Phone size={15} className={`mt-0.5 shrink-0 ${muted}`} />
-                  <a href={`tel:${venue.contacts.phone}`} className={`font-semibold ${heading}`}>
+                  <a href={`tel:${venue.contacts.phone}`} onClick={() => recordClick('phone', 'Позвонить')} className={`font-semibold ${heading}`}>
                     {venue.contacts.phone}
                   </a>
                 </div>
@@ -313,10 +348,11 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
 
           {venue.blocks.links && customLinks.length > 0 && (
             <section className="space-y-2">
-              {customLinks.map((l) => (
+              {customLinks.map((l, linkIndex) => (
                 <a
                   key={l.id}
                   href={safeExternalUrl(l.url) ?? undefined}
+                  onClick={() => recordClick(`custom_link_${linkIndex + 1}`, l.title)}
                   target="_blank"
                   rel="noreferrer"
                   className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${heading}`}
