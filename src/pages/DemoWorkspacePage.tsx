@@ -71,7 +71,7 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
 
   return (
     <main className="nexo-demo min-h-screen bg-white text-ink-900">
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#080c0a]/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#163300]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-4"><BrandLogo to={headerLink}/><Link to={headerLink} className="text-sm font-semibold text-white/55 hover:text-white">
             <ArrowLeft size={16} className="mr-1 inline" />{headerLabel}
