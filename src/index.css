@@ -265,6 +265,42 @@
 .nexo-auth-recovery input { width: 100%; border: 1px solid var(--color-surface-25); border-radius: 8px; background: #141615; color: var(--color-surface-cream); padding: 11px 12px; }
 .nexo-auth-recovery button { border: 1px solid var(--color-surface-cream); border-radius: 100px; background: transparent; padding: 12px 18px; color: var(--color-surface-cream); }
 
+
+/* Workspace pages may contain a real guest-page preview. Keep that preview theme-aware. */
+.nexo-app .nexo-guest-page [class~="bg-white"] { background-color: #fff !important; color: #171717 !important; }
+.nexo-app .nexo-guest-page [class~="bg-ink-50"] { background-color: #f7f7f8 !important; }
+.nexo-app .nexo-guest-page [class~="bg-ink-100"] { background-color: #e8ebe6 !important; }
+.nexo-app .nexo-guest-page [class~="bg-ink-900"] { background-color: #163300 !important; color: #fff !important; }
+.nexo-app .nexo-guest-page [class~="bg-ink-950"] { background-color: #0e0f0c !important; }
+.nexo-app .nexo-guest-page [class~="text-ink-900"], .nexo-app .nexo-guest-page [class~="text-ink-800"], .nexo-app .nexo-guest-page [class~="text-ink-700"] { color: #171717 !important; }
+.nexo-app .nexo-guest-page [class~="text-ink-600"], .nexo-app .nexo-guest-page [class~="text-ink-500"] { color: #6a6c6a !important; }
+.nexo-app .nexo-guest-page [class~="text-ink-400"], .nexo-app .nexo-guest-page [class~="text-ink-300"] { color: #868685 !important; }
+.nexo-app .nexo-guest-page [class~="border-ink-100"], .nexo-app .nexo-guest-page [class~="border-ink-200"] { border-color: #e8ebe6 !important; }
+.nexo-app .nexo-guest-page [class~="shadow-card"] { box-shadow: 0 0 0 1px rgba(14,15,12,.08) !important; }
+.nexo-app .nexo-guest-page [class~="bg-primary-50"] { background-color: #e2f6d5 !important; }
+.nexo-app .nexo-guest-page [class~="text-primary-700"], .nexo-app .nexo-guest-page [class~="text-primary-800"] { color: #054d28 !important; }
+
+/* Small details for the standalone demo editor and login fields. */
+.nexo-demo-header .bg-ink-900 { background: var(--color-surface-cream) !important; color: var(--color-just-black) !important; }
+.nexo-demo-intro h1 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 500; line-height: 1.02; letter-spacing: -.04em; }
+.nexo-demo-intro p { max-width: 760px; color: #b7b6a8; font-size: 15px; line-height: 1.5; }
+.nexo-demo-toolbar { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.nexo-demo-toolbar > span { color: var(--color-surface-50); }
+.nexo-demo-view-toggle button { min-height: 40px; border: 1px solid var(--line); border-radius: 100px; padding: 9px 16px; background: transparent; color: #b7b6a8; }
+.nexo-demo-view-toggle button.bg-emerald-300, .nexo-demo-view-toggle button.bg-white { border-color: var(--color-surface-cream); background: var(--color-surface-cream); color: var(--color-just-black); }
+.nexo-demo-editor h2 { font-size: 18px; font-weight: 500; letter-spacing: -.02em; }
+.nexo-demo-editor button[class~="bg-ink-900"] { background: var(--color-surface-cream) !important; color: var(--color-just-black) !important; }
+.nexo-demo-editor button[class~="bg-ink-900"] svg { color: var(--color-just-black); }
+.nexo-demo-editor label { color: #c2c0b1; }
+.nexo-demo-editor input[type="checkbox"] { accent-color: var(--color-light-green); }
+.nexo-demo-preview > div:first-child { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--color-off-black) !important; color: var(--color-surface-cream); }
+.nexo-demo-preview-frame { background: #fafafa; }
+.nexo-demo-full-preview { border-color: var(--line) !important; background: var(--color-off-black) !important; }
+.nexo-auth label { color: #c2c0b1; }
+.nexo-auth [class~="text-ink-500"] { color: #a7a695 !important; }
+.nexo-auth input.pl-10 { padding-left: 40px; }
+.nexo-auth-recovery button:hover { background: var(--color-surface-cream); color: var(--color-just-black); }
+
 /* Keep motion quiet and consistent. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
