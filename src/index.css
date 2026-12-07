@@ -473,3 +473,35 @@
 .nexo-demo .nexo-demo-view-toggle button[class~="bg-white"] * {
   color: #0e100f !important;
 }
+
+
+/* Primary actions in the authenticated app are links as well as buttons.
+   Keep the same NEXO lime/dark contrast for both element types. */
+.nexo-app a[class~="bg-ink-900"],
+.nexo-app a[class~="bg-primary-500"],
+.nexo-app a[class~="bg-primary-600"],
+.nexo-app button[class~="bg-ink-900"],
+.nexo-app button[class~="bg-primary-500"],
+.nexo-app button[class~="bg-primary-600"] {
+  background-color: var(--color-light-green) !important;
+  border-color: var(--color-light-green) !important;
+  color: var(--color-just-black) !important;
+}
+.nexo-app a[class~="bg-ink-900"] *,
+.nexo-app a[class~="bg-primary-500"] *,
+.nexo-app a[class~="bg-primary-600"] *,
+.nexo-app button[class~="bg-ink-900"] *,
+.nexo-app button[class~="bg-primary-500"] *,
+.nexo-app button[class~="bg-primary-600"] * {
+  color: var(--color-just-black) !important;
+}
+.nexo-app a[class~="bg-ink-900"]:hover,
+.nexo-app a[class~="bg-primary-500"]:hover,
+.nexo-app a[class~="bg-primary-600"]:hover,
+.nexo-app button[class~="bg-ink-900"]:hover,
+.nexo-app button[class~="bg-primary-500"]:hover,
+.nexo-app button[class~="bg-primary-600"]:hover {
+  background-color: #dfffd1 !important;
+  border-color: #dfffd1 !important;
+  color: var(--color-just-black) !important;
+}
