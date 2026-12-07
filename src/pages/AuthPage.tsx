@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Mail, Lock, ArrowRight, Sparkles, QrCode, MousePointerClick, LoaderCircle, AlertCircle } from 'lucide-react';
+import { Mail, Lock, ArrowRight, QrCode, MousePointerClick, Palette, LoaderCircle, AlertCircle } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Field, TextInput } from '@/components/ui/Field';
 import { supabase } from '@/lib/supabase';
 
 const PERKS = [
-  { icon: QrCode, title: 'Одна ссылка навсегда', text: 'Меняйте содержимое страницы — NFC-карту переписывать не нужно.' },
-  { icon: MousePointerClick, title: 'Редактор без навыков', text: 'Блоки собираются мышкой: меню, Wi-Fi, карты, мессенджеры, чаевые.' },
-  { icon: Sparkles, title: 'Премиальные шаблоны', text: 'Готовый дизайн под кафе, барбершопы и салоны красоты.' },
+  { icon: QrCode, title: 'Одна ссылка', text: 'Обновляйте содержимое цифровой страницы, не меняя карту, пока ссылка остаётся прежней.' },
+  { icon: MousePointerClick, title: 'Редактор блоков', text: 'Настраивайте меню, Wi-Fi, контакты, отзывы и другие разделы страницы.' },
+  { icon: Palette, title: 'Оформление компании', text: 'Подберите структуру и визуальный стиль страницы под свою точку.' },
 ];
 
 function authErrorText(message: string): string {
@@ -56,19 +56,20 @@ export function PasswordRecoveryPage() {
   };
 
   return (
-    <div className="min-h-screen grid place-items-center bg-ink-50 p-6">
-      <form onSubmit={savePassword} className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-sm space-y-4">
-        <h1 className="text-2xl font-extrabold">Новый пароль</h1>
-        <p className="text-sm text-ink-500">Введите новый пароль для входа в NEXO.</p>
+    <div className="nexo-auth grid min-h-screen place-items-center px-5 py-12">
+      <form onSubmit={savePassword} className="nexo-auth-recovery space-y-4">
+        <p className="nexo-eyebrow">Безопасность аккаунта</p>
+        <h1 className="pt-3">Новый пароль</h1>
+        <p className="text-sm">Введите новый пароль для входа в NEXO.</p>
         <Field label="Новый пароль">
           <TextInput type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Не менее 8 символов" autoComplete="new-password" />
         </Field>
         <Field label="Повторите пароль">
           <TextInput type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Повторите новый пароль" autoComplete="new-password" />
         </Field>
-        {error && <p className="rounded-xl bg-rose-50 px-3.5 py-2.5 text-sm text-rose-600" role="alert">{error}</p>}
-        {success && <p className="text-sm text-emerald-700">Пароль сохранён.</p>}
-        <button type="submit" disabled={busy} className="w-full rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white disabled:opacity-60">
+        {error && <p className="rounded-lg border border-[#cb272f]/30 bg-[#cb272f]/10 px-3.5 py-2.5 text-sm text-[#ffaaa9]" role="alert">{error}</p>}
+        {success && <p className="text-sm text-[#abff84]">Пароль сохранён.</p>}
+        <button type="submit" disabled={busy} className="w-full disabled:opacity-60">
           {busy ? 'Сохраняем…' : 'Сохранить новый пароль'}
         </button>
       </form>
@@ -101,7 +102,7 @@ export function AuthPage() {
       const normalizedLogin = login.trim().toLowerCase();
       const email = normalizedLogin.includes('@')
         ? normalizedLogin
-        : `${normalizedLogin}@accounts.nfc-platform.invalid`;
+        : normalizedLogin + '@accounts.nfc-platform.invalid';
       const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
 
       if (authError) {
@@ -142,57 +143,47 @@ export function AuthPage() {
   };
 
   return (
-    <div className="nexo-auth min-h-screen grid lg:grid-cols-2">
-      <div className="nexo-auth-panel relative hidden lg:flex flex-col justify-between bg-ink-950 text-white p-12 overflow-hidden">
-        <div className="absolute -top-32 -left-32 size-96 rounded-full bg-primary-600/30 blur-3xl" />
-        <div className="absolute bottom-0 right-0 size-80 rounded-full bg-emerald-400/15 blur-3xl" />
-
-        <div className="relative"><BrandLogo to="/advertising"/></div>
-
-        <div className="relative space-y-8">
-          <h1 className="text-4xl font-extrabold leading-tight tracking-tight">
-            Постоянная ссылка
-            <br />
-            <span className="text-primary-400">на вашей NFC-карте</span>
-          </h1>
-          <div className="space-y-6 max-w-md">
+    <main className="nexo-auth nexo-auth-grid">
+      <section className="nexo-auth-story">
+        <div><BrandLogo to="/advertising" /></div>
+        <div className="space-y-8">
+          <div>
+            <p className="nexo-eyebrow">Рабочее пространство</p>
+            <h1 className="mt-5">Карта остаётся. Содержимое меняется.</h1>
+          </div>
+          <div className="space-y-6">
             {PERKS.map(({ icon: Icon, title, text }) => (
               <div key={title} className="flex gap-4">
-                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10">
-                  <Icon size={18} className="text-primary-300" />
+                <div className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 text-[#abff84]">
+                  <Icon size={18} strokeWidth={1.6} />
                 </div>
                 <div>
-                  <p className="font-semibold">{title}</p>
-                  <p className="text-sm text-white/60 mt-0.5 leading-relaxed">{text}</p>
+                  <p className="font-medium">{title}</p>
+                  <p className="mt-1 text-sm leading-relaxed">{text}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
+        <p className="text-sm">Для владельцев, управляющих и партнёров NEXO</p>
+      </section>
 
-        <p className="relative text-sm text-white/40">Для кафе, ресторанов, салонов красоты и барбершопов</p>
-      </div>
+      <section className="nexo-auth-form-side">
+        <div className="nexo-auth-form">
+          <div className="mb-10 lg:hidden"><BrandLogo to="/advertising" /></div>
+          <p className="nexo-eyebrow">Личный кабинет</p>
+          <h2 className="mt-5">Вход в NEXO</h2>
+          <p className="mt-3 text-sm text-[#a7a695]">Введите выданные вам логин и пароль</p>
 
-      <div className="flex items-center justify-center p-6 sm:p-12 bg-ink-50">
-        <div className="w-full max-w-sm">
-          <div className="lg:hidden mb-8"><BrandLogo to="/advertising" dark={false}/></div>
-
-          <h2 className="text-2xl font-extrabold tracking-tight">
-            {'Вход в кабинет'}
-          </h2>
-          <p className="text-sm text-ink-500 mt-1.5">
-            {'Управляйте страницами заведений из любого места'}
-          </p>
-
-          <form onSubmit={submit} className="mt-7 space-y-4">
+          <form onSubmit={submit} className="mt-8 space-y-5">
             <Field label="Логин или e-mail">
               <div className="relative">
-                <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-300" />
+                <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7c7c6f]" />
                 <TextInput
                   type="text"
                   value={login}
                   onChange={(e) => setLogin(e.target.value)}
-                  placeholder="Ваш логин или e-mail"
+                  placeholder="Логин или e-mail"
                   className="pl-10"
                   autoComplete="username"
                 />
@@ -200,12 +191,12 @@ export function AuthPage() {
             </Field>
             <Field label="Пароль">
               <div className="relative">
-                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-300" />
+                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7c7c6f]" />
                 <TextInput
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Ваш пароль"
+                  placeholder="Пароль"
                   className="pl-10"
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 />
@@ -213,41 +204,28 @@ export function AuthPage() {
             </Field>
 
             {error && (
-              <p className="flex items-start gap-2 rounded-xl bg-rose-50 border border-rose-100 px-3.5 py-2.5 text-sm text-rose-600" role="alert">
-                <AlertCircle size={16} className="shrink-0 mt-0.5" />
+              <p className="flex items-start gap-2 rounded-lg border border-[#cb272f]/30 bg-[#cb272f]/10 px-3.5 py-2.5 text-sm text-[#ffaaa9]" role="alert">
+                <AlertCircle size={16} className="mt-0.5 shrink-0" />
                 {error}
               </p>
             )}
 
-            <button
-              type="submit"
-              disabled={busy}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-ink-900 px-4 py-3 text-sm font-semibold text-white
-              transition-all hover:bg-ink-800 active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-ink-900/10
-              disabled:opacity-60 disabled:active:scale-100"
-            >
+            <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 disabled:opacity-60">
               {busy && <LoaderCircle size={16} className="animate-spin" />}
               Войти
               {!busy && <ArrowRight size={16} />}
             </button>
-            {mode === 'login' && (
-              <button
-                type="button"
-                onClick={resetPassword}
-                disabled={resetBusy}
-                className="w-full text-sm font-semibold text-primary-600 hover:text-primary-700 disabled:opacity-60"
-              >
-                {resetBusy ? 'Отправляем письмо…' : 'Забыли пароль? Отправить ссылку для сброса'}
-              </button>
-            )}
-            {notice && <p className="rounded-xl border border-emerald-100 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700" role="status">{notice}</p>}
+            <button type="button" onClick={resetPassword} disabled={resetBusy} className="w-full text-center text-sm disabled:opacity-60">
+              {resetBusy ? 'Отправляем письмо…' : 'Забыли пароль? Отправить ссылку для сброса'}
+            </button>
+            {notice && <p className="rounded-lg border border-[#abff84]/20 bg-[#abff84]/[.06] px-3.5 py-2.5 text-sm text-[#abff84]" role="status">{notice}</p>}
           </form>
 
-          <p className="mt-6 text-center text-sm text-ink-500">
-            Доступ выдаёт главный администратор платформы.
+          <p className="mt-7 border-t border-white/10 pt-5 text-sm text-[#7c7c6f]">
+            Доступ выдаёт администратор платформы.
           </p>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
