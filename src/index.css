@@ -362,3 +362,61 @@
   .nexo-showcase-section { padding-block: 48px; }
   .nexo-auth-form-side { padding: 32px 22px; }
 }
+
+
+/* Fix light-on-light controls in the dark NEXO editor and account links. */
+.nexo-demo .nexo-demo-view-toggle button,
+.nexo-demo .nexo-demo-tabs button,
+.nexo-demo .nexo-demo-editor button,
+.nexo-demo .nexo-demo-toolbar button {
+  color: var(--color-surface-cream);
+}
+.nexo-demo .nexo-demo-view-toggle button.bg-emerald-300,
+.nexo-demo .nexo-demo-view-toggle button.bg-white,
+.nexo-demo .nexo-demo-tabs button.bg-ink-900,
+.nexo-demo .nexo-demo-editor button.bg-ink-900 {
+  background: var(--color-light-green) !important;
+  border-color: var(--color-light-green) !important;
+  color: var(--color-just-black) !important;
+}
+.nexo-demo .nexo-demo-view-toggle button:not(.bg-emerald-300):not(.bg-white),
+.nexo-demo .nexo-demo-tabs button:not(.bg-ink-900) {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: #c2c0b1 !important;
+}
+.nexo-demo .nexo-demo-view-toggle button:not(.bg-emerald-300):not(.bg-white):hover,
+.nexo-demo .nexo-demo-tabs button:not(.bg-ink-900):hover {
+  background: rgba(255,252,225,.07) !important;
+  color: var(--color-surface-cream) !important;
+}
+.nexo-demo .nexo-demo-editor button[class*="bg-"],
+.nexo-demo .nexo-demo-editor button[class*="text-"] {
+  text-shadow: none;
+}
+.nexo-demo .nexo-demo-editor button[class~="bg-ink-900"],
+.nexo-demo .nexo-demo-editor button[class~="bg-white"] {
+  background: var(--color-light-green) !important;
+  color: var(--color-just-black) !important;
+}
+.nexo-demo .nexo-demo-editor button[class~="bg-ink-900"] svg,
+.nexo-demo .nexo-demo-editor button[class~="bg-white"] svg {
+  color: var(--color-just-black) !important;
+}
+.nexo-account .nexo-shareable button {
+  background: transparent !important;
+  border: 1px solid var(--color-surface-cream) !important;
+  color: var(--color-surface-cream) !important;
+}
+.nexo-account .nexo-shareable button:hover {
+  background: var(--color-surface-cream) !important;
+  color: var(--color-just-black) !important;
+}
+.nexo-account .nexo-account-link {
+  background: transparent !important;
+  color: var(--color-surface-cream) !important;
+}
+.nexo-account .nexo-account-link:hover {
+  background: rgba(255,252,225,.045) !important;
+  color: var(--color-light-green) !important;
+}
