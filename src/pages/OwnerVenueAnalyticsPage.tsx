@@ -132,7 +132,7 @@ export function OwnerVenueAnalyticsPage({ onSignOut, onMenu }: OwnerVenueAnalyti
                 </div>
 
                 <div className="mt-7 flex h-44 items-end gap-1 border-b border-white/10 pb-0">
-                  {analytics.daily.map((day, index) => {
+                  {analytics.daily.map((day) => {
                     const height = day.visits === 0 ? 2 : Math.max(4, (day.visits / maxVisits) * 100);
                     return (
                       <div
