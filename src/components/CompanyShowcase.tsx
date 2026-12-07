@@ -1,105 +1,148 @@
 import { useState } from 'react';
-import { TrendingUp, CalendarCheck, CheckCircle2, MousePointer2, Nfc, Palette, QrCode, ShieldCheck, Smartphone, Star, Wifi } from 'lucide-react';
+import { CalendarCheck, CheckCircle2, MousePointer2, Nfc, Palette, QrCode, ShieldCheck, Smartphone, Star, TrendingUp, Wifi } from 'lucide-react';
+
+const benefits = [
+  { icon: Smartphone, title: 'Гостю проще сориентироваться', text: 'После касания открывается цифровая страница с нужной информацией и действиями.' },
+  { icon: Star, title: 'Прямой путь к отзыву', text: 'Разместите ссылку на форму отзыва, чтобы гостю не приходилось искать её самостоятельно.' },
+  { icon: TrendingUp, title: 'Маркетинг ближе к точке', text: 'Направляйте посетителя к записи, бронированию, заказу или повторному обращению.' },
+  { icon: Wifi, title: 'Меньше повторяющихся вопросов', text: 'На странице можно разместить Wi-Fi, график работы, адрес и контакты.' },
+  { icon: CalendarCheck, title: 'Полезные действия в одном месте', text: 'Добавьте телефон, запись, мессенджеры и ссылки на используемые сервисы.' },
+  { icon: Palette, title: 'Страница в стиле компании', text: 'Настройте оформление, подписи и состав блоков под задачи вашей точки.' },
+];
+
+const flow = [
+  ['01', 'Разместите карту', 'На стойке, столе, ресепшене или в другом удобном месте.'],
+  ['02', 'Гость касается смартфоном', 'Совместимый смартфон считывает NFC-метку.'],
+  ['03', 'Открывается страница', 'Гость видит информацию и действия, которые вы подготовили.'],
+  ['04', 'Обновляйте содержимое', 'Меняйте информацию в системе, не переписывая карту, пока её ссылка остаётся прежней.'],
+];
+
+const capabilities = [
+  'Меню и прайс-лист', 'Услуги и запись', 'Отзывы', 'Wi-Fi',
+  'Акции', 'Мессенджеры', 'Чаевые', 'Контакты', 'Дополнительные ссылки',
+];
 
 export function CompanyShowcase() {
-  const [rotateY, setRotateY] = useState(-22);
-  const [rotateX, setRotateX] = useState(8);
+  const [rotateY, setRotateY] = useState(-18);
+  const [rotateX, setRotateX] = useState(6);
   const [flipped, setFlipped] = useState(false);
 
   return (
-    <div className="nexo-showcase space-y-8 text-ink-900">
-      <section className="rounded-3xl border border-white/10 bg-[#101713] p-6 shadow-card sm:p-8">
-        <div className="max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">Для владельцев и команд заведений</span>
-          <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">Не просто NFC-карта, а удобная точка входа в ваш сервис</h2>
-          <p className="mt-3 leading-relaxed text-white/65">Карта помогает гостю быстро открыть цифровую страницу вашей компании. На ней собраны нужные действия и информация — без поиска по соцсетям, сайтам и мессенджерам.</p>
+    <div className="nexo-showcase">
+      <section className="nexo-showcase-hero">
+        <div>
+          <p className="nexo-eyebrow">Для владельцев, управляющих и маркетологов</p>
+          <h2>Путь гостя от карты до нужного действия</h2>
+          <p>
+            NFC-карта помогает быстро открыть цифровую страницу компании. На ней можно собрать важную информацию,
+            полезные ссылки и действия, к которым вы хотите направить гостя.
+          </p>
+          <p className="mt-4 text-sm text-[#7c7c6f]">
+            Ниже — интерактивный макет карты. Это демонстрация идеи, а не утверждённый дизайн физического продукта.
+          </p>
         </div>
-        <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { icon: Smartphone, title: 'Гостю проще', text: 'Одно касание смартфоном — и перед человеком контакты, меню, запись и другие важные разделы.' },
-            { icon: Star, title: 'Больше отзывов', text: 'Разместите прямую кнопку отзыва, чтобы гостю было проще поделиться впечатлением.' },
-            { icon: TrendingUp, title: 'Маркетинг в одном месте', text: 'Ведите гостя к нужному действию: подписке, бронированию, заказу или повторному визиту.' },
-            { icon: Wifi, title: 'Меньше вопросов персоналу', text: 'Гость самостоятельно найдёт Wi-Fi, часы работы, адрес и ответы на частые вопросы.' },
-            { icon: CalendarCheck, title: 'Удобные обращения', text: 'Добавьте запись, телефон, мессенджеры и ссылки на ваши сервисы.' },
-            { icon: Palette, title: 'В стиле бренда', text: 'Настройте цвета, оформление и состав страницы под формат и фирменный стиль точки.' },
-          ].map(({ icon: Icon, title, text }) => (
-            <article key={title} className="rounded-2xl bg-white/[0.04] p-4">
-              <Icon size={20} className="text-emerald-300" />
-              <h3 className="mt-3 font-extrabold text-white">{title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-white/45">{text}</p>
+
+        <div>
+          <div className="nexo-showcase-card-stage">
+            <button
+              type="button"
+              onClick={() => setFlipped(value => !value)}
+              aria-label={flipped ? 'Показать лицевую сторону карты' : 'Показать обратную сторону карты'}
+              aria-pressed={flipped}
+              className="nexo-showcase-card"
+              style={{ transform: 'rotateX(' + rotateX + 'deg) rotateY(' + (rotateY + (flipped ? 180 : 0)) + 'deg)' }}
+            >
+              <span className="nexo-showcase-card-face nexo-showcase-card-front">
+                <span className="nexo-showcase-card-top"><span>NEXO / NFC</span><Nfc size={20}/></span>
+                <span className="nexo-showcase-card-mark">TAP<span>.</span></span>
+                <span className="nexo-showcase-card-bottom"><span>BUSINESS ACCESS</span><span>DEMO</span></span>
+              </span>
+              <span className="nexo-showcase-card-face nexo-showcase-card-back">
+                <QrCode />
+                <span className="mt-4 text-sm font-medium">Цифровая страница</span>
+                <span className="mt-1 text-xs text-[#7c7c6f]">Обратная сторона макета</span>
+              </span>
+            </button>
+          </div>
+          <p className="mt-3 text-center text-xs text-[#7c7c6f]">Нажмите на карту, чтобы перевернуть</p>
+        </div>
+      </section>
+
+      <section className="nexo-showcase-section">
+        <p className="nexo-eyebrow">Что получает компания</p>
+        <h3 className="mt-5">Полезные сценарии вместо ещё одной визитки</h3>
+        <div className="nexo-showcase-benefits">
+          {benefits.map(({ icon: Icon, title, text }) => (
+            <article key={title} className="nexo-showcase-benefit">
+              <Icon strokeWidth={1.6} />
+              <div>
+                <h4>{title}</h4>
+                <p>{text}</p>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="grid items-center gap-6 rounded-3xl bg-ink-950 p-6 text-white sm:p-8 lg:grid-cols-[1fr_0.9fr]">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-primary-200">Как это работает</span>
-          <h2 className="mt-2 text-2xl font-extrabold">От касания до нужного действия — несколько секунд</h2>
-          <ol className="mt-5 space-y-4">
-            {[
-              ['01', 'Разместите NFC-карту', 'На стойке, столе, ресепшене или в другом удобном месте.'],
-              ['02', 'Гость касается картой телефоном', 'Совместимый смартфон считывает NFC-метку.'],
-              ['03', 'Открывается страница компании', 'Гость видит меню, услуги, отзывы, контакты и полезные кнопки.'],
-              ['04', 'Вы управляете содержимым', 'Обновляйте информацию в системе — физическую карту менять не требуется, если ссылка остаётся прежней.'],
-            ].map(([number, title, text]) => (
-              <li key={number} className="flex gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/10 text-xs font-extrabold text-primary-200">{number}</span>
-                <span><strong className="block text-sm">{title}</strong><span className="mt-1 block text-sm leading-relaxed text-white/60">{text}</span></span>
-              </li>
+      <section className="nexo-showcase-section">
+        <p className="nexo-eyebrow">Как это работает</p>
+        <h3 className="mt-5">Четыре понятных шага</h3>
+        <div className="nexo-showcase-flow">
+          {flow.map(([number, title, text]) => (
+            <article key={number} className="nexo-showcase-step">
+              <span>{number}</span>
+              <h4>{title}</h4>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="nexo-showcase-section">
+        <div className="grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr]">
+          <div>
+            <p className="nexo-eyebrow">Состав цифровой страницы</p>
+            <h3 className="mt-5">Оставьте только то, что нужно гостю</h3>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#a7a695]">
+              Набор блоков зависит от формата компании. Кафе может вынести меню и Wi-Fi, салон — услуги и запись,
+              отель — полезную информацию и контакты.
+            </p>
+          </div>
+          <div className="nexo-showcase-capabilities">
+            {capabilities.map(item => (
+              <span key={item}><CheckCircle2 className="mr-2 inline-block h-4 w-4 text-[#abff84]" strokeWidth={1.7}/>{item}</span>
             ))}
-          </ol>
-        </div>
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-          <div className="mx-auto grid max-w-xs place-items-center rounded-2xl bg-[#0b100d] p-6 text-center text-white">
-            <div className="grid size-16 place-items-center rounded-2xl bg-ink-950 text-white"><Nfc size={34}/></div>
-            <p className="mt-4 text-lg font-extrabold">ВАША КОМПАНИЯ</p>
-            <p className="mt-1 text-xs text-white/45">Меню · Запись · Отзывы · Контакты</p>
-            <div className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 text-sm font-bold text-white"><MousePointer2 size={16}/>Открыть страницу</div>
           </div>
-          <p className="mt-3 text-center text-xs text-white/45">Условная схема цифровой страницы</p>
         </div>
       </section>
 
-      <section className="rounded-3xl border border-white/10 bg-[#101713] p-6 shadow-card sm:p-8">
-        <div className="max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-300">Интерактивная модель</span>
-          <h2 className="mt-2 text-2xl font-extrabold text-white">Посмотрите на NFC-карту в 3D</h2>
-          <p className="mt-2 text-sm leading-relaxed text-white/45">Пока здесь демонстрационный макет. Поворачивайте его ползунками и переворачивайте, чтобы оценить формат. Когда вы пришлёте финальный дизайн карты, заменим этот макет на вашу модель.</p>
-        </div>
-        <div className="mt-7 grid items-center gap-8 lg:grid-cols-[1fr_1fr]">
-          <div className="flex min-h-64 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#18241e] to-[#090d0b] p-8 [perspective:1000px]">
-            <button type="button" onClick={() => setFlipped(value => !value)} aria-label="Перевернуть демонстрационную NFC-карту" className="relative h-52 w-80 max-w-full rounded-2xl text-left shadow-2xl transition-transform duration-500 [transform-style:preserve-3d]" style={{ transform: `rotateX(${rotateX}deg) rotateY(${rotateY + (flipped ? 180 : 0)}deg)` }}>
-              <span className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-2xl border border-white/20 bg-gradient-to-br from-[#15382a] via-[#0b2118] to-[#050907] p-5 text-white [backface-visibility:hidden]">
-                <span className="flex items-center justify-between"><Nfc size={25}/><span className="text-[10px] font-bold tracking-[0.25em] text-white/60">NEXO</span></span>
-                <span><span className="block text-2xl font-black tracking-wide">TAP.</span><span className="mt-1 block text-xs text-white/65">Всё нужное — в одном касании</span></span>
-                <span className="flex items-center justify-between text-[10px] font-semibold tracking-widest text-white/50"><span>DEMO CARD</span><span>01 / 01</span></span>
-              </span>
-              <span className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-white/20 bg-gradient-to-br from-[#17221c] to-[#0b100d] p-5 text-center text-white [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                <span className="grid size-20 place-items-center rounded-xl border-2 border-dashed border-white/20"><QrCode size={48}/></span>
-                <span className="mt-3 text-xs font-extrabold tracking-widest">NFC · DIGITAL PROFILE</span>
-                <span className="mt-1 text-[10px] text-white/45">Обратная сторона макета</span>
-              </span>
-            </button>
+      <section className="nexo-showcase-section">
+        <div className="grid items-start gap-8 lg:grid-cols-[.9fr_1.1fr]">
+          <div>
+            <p className="nexo-eyebrow">Попробуйте управление</p>
+            <h3 className="mt-5">Измените угол обзора карты</h3>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#a7a695]">
+              Модель интерактивна: её можно вращать и переворачивать. Финальный материал, размеры, печать и
+              расположение NFC будут зависеть от утверждённого дизайна и характеристик карты.
+            </p>
           </div>
-          <div className="space-y-5">
-            <div><label className="mb-2 flex justify-between text-sm font-semibold text-white/80"><span>Поворот по горизонтали</span><span>{rotateY}°</span></label><input aria-label="Поворот карты по горизонтали" className="w-full accent-emerald-400" type="range" min="-60" max="60" value={rotateY} onChange={event => setRotateY(Number(event.target.value))}/></div>
-            <div><label className="mb-2 flex justify-between text-sm font-semibold text-white/80"><span>Наклон</span><span>{rotateX}°</span></label><input aria-label="Наклон карты" className="w-full accent-emerald-400" type="range" min="-35" max="35" value={rotateX} onChange={event => setRotateX(Number(event.target.value))}/></div>
-            <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => setFlipped(value => !value)} className="rounded-xl bg-emerald-300 px-4 py-2.5 text-sm font-semibold text-[#07100b]">Перевернуть карту</button>
-              <button type="button" onClick={() => { setRotateY(-22); setRotateX(8); setFlipped(false); }} className="rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-white/80">Сбросить вид</button>
+          <div className="nexo-showcase-controls">
+            <div className="nexo-showcase-control">
+              <label htmlFor="nexo-card-rotate-y"><span>Поворот по горизонтали</span><span>{rotateY}°</span></label>
+              <input id="nexo-card-rotate-y" type="range" min="-60" max="60" value={rotateY} onChange={event => setRotateY(Number(event.target.value))}/>
             </div>
-            <p className="flex items-start gap-2 rounded-xl bg-emerald-300/10 p-3 text-xs leading-relaxed text-emerald-100"><ShieldCheck size={16} className="mt-0.5 shrink-0"/>Это визуальный макет, а не техническая модель конкретной карты. Материал, размеры, печать и расположение NFC уточним после получения вашего дизайна и характеристик.</p>
+            <div className="nexo-showcase-control">
+              <label htmlFor="nexo-card-rotate-x"><span>Наклон</span><span>{rotateX}°</span></label>
+              <input id="nexo-card-rotate-x" type="range" min="-35" max="35" value={rotateX} onChange={event => setRotateX(Number(event.target.value))}/>
+            </div>
+            <div className="nexo-showcase-buttons">
+              <button type="button" onClick={() => setFlipped(value => !value)}>Перевернуть карту</button>
+              <button type="button" onClick={() => { setRotateY(-18); setRotateX(6); setFlipped(false); }}>Сбросить вид</button>
+            </div>
+            <p className="nexo-showcase-note"><ShieldCheck className="mr-2 inline h-4 w-4 text-[#abff84]"/>Демонстрационная модель. Она не задаёт технические параметры реальной карты.</p>
+            <p className="nexo-showcase-note"><MousePointer2 className="mr-2 inline h-4 w-4"/>Редактор ниже работает локально: изменения не сохраняются и не создают реальных заведений или NFC-ссылок.</p>
           </div>
         </div>
-      </section>
-
-      <section className="rounded-3xl border border-white/10 bg-[#101713] p-6 shadow-card sm:p-8">
-        <h2 className="text-2xl font-extrabold text-white">Что можно разместить на странице компании</h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {['Меню и прайс-лист','Услуги и запись','Отзывы и рейтинг','Wi-Fi и контакты','Акции и предложения','Мессенджеры и соцсети','Чаевые','Дополнительные ссылки','Фирменное оформление'].map(item => <div key={item} className="flex items-center gap-2 rounded-xl bg-white/[0.04] p-3 text-sm font-semibold text-white/80"><CheckCircle2 size={16} className="shrink-0 text-emerald-300"/>{item}</div>)}
-        </div>
-        <p className="mt-5 text-sm leading-relaxed text-white/45">Состав страницы зависит от задач конкретной точки. Кафе может вынести на первый план меню и Wi-Fi, салон — услуги и запись, отель — полезную информацию и контакты, магазин — каталог и акции.</p>
       </section>
     </div>
   );
