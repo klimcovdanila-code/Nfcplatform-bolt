@@ -420,3 +420,56 @@
   background: rgba(255,252,225,.045) !important;
   color: var(--color-light-green) !important;
 }
+
+
+/* Contrast correction v2: utility color overrides above were forcing cream text
+   onto cream active buttons. Keep all selected controls explicitly high-contrast. */
+.nexo-demo button[class~="bg-emerald-300"],
+.nexo-demo button[class~="bg-white"],
+.nexo-demo button[class~="bg-ink-900"],
+.nexo-demo button[class~="bg-primary-500"],
+.nexo-demo button[class~="bg-primary-600"],
+.nexo-app button[class~="bg-ink-900"],
+.nexo-app button[class~="bg-white"],
+.nexo-app button[class~="bg-primary-500"],
+.nexo-app button[class~="bg-primary-600"],
+.nexo-app button[aria-pressed="true"],
+.nexo-app button[aria-selected="true"] {
+  background: var(--color-light-green) !important;
+  border-color: var(--color-light-green) !important;
+  color: #0e100f !important;
+}
+.nexo-demo button[class~="bg-emerald-300"] *,
+.nexo-demo button[class~="bg-white"] *,
+.nexo-demo button[class~="bg-ink-900"] *,
+.nexo-demo button[class~="bg-primary-500"] *,
+.nexo-demo button[class~="bg-primary-600"] *,
+.nexo-app button[class~="bg-ink-900"] *,
+.nexo-app button[class~="bg-white"] *,
+.nexo-app button[class~="bg-primary-500"] *,
+.nexo-app button[class~="bg-primary-600"] *,
+.nexo-app button[aria-pressed="true"] *,
+.nexo-app button[aria-selected="true"] * {
+  color: #0e100f !important;
+}
+.nexo-demo .nexo-demo-tabs button:not([class~="bg-ink-900"]),
+.nexo-demo .nexo-demo-view-toggle button:not([class~="bg-emerald-300"]):not([class~="bg-white"]),
+.nexo-demo .nexo-demo-editor button:not([class~="bg-ink-900"]):not([class~="bg-white"]):not([class~="bg-primary-500"]):not([class~="bg-primary-600"]) {
+  background-color: transparent !important;
+  color: var(--color-surface-cream) !important;
+}
+.nexo-demo .nexo-demo-editor button[class~="bg-ink-100"] {
+  background: #191919 !important;
+  color: #fffce1 !important;
+  border: 1px solid var(--line) !important;
+}
+.nexo-demo .nexo-demo-editor button[class~="bg-ink-100"] * {
+  color: #fffce1 !important;
+}
+.nexo-demo .nexo-demo-view-toggle button[class~="bg-white"] {
+  background: var(--color-light-green) !important;
+  color: #0e100f !important;
+}
+.nexo-demo .nexo-demo-view-toggle button[class~="bg-white"] * {
+  color: #0e100f !important;
+}
