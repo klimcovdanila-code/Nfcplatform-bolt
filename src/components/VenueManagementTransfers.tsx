@@ -38,7 +38,7 @@ export function TransferVenueButton({ venueId, venueName, onCreated }: TransferV
   const submit = async () => {
     const normalizedLogin = login.trim().toLowerCase();
     if (!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(normalizedLogin) || busy) {
-      setError('Введите логин: 3–24 символа, латинские буквы, цифры, точка, дефис или подчёркивание.');
+      setError('Введите логин: 3–24 символа, латинские буквы (в любом регистре), цифры, точка, дефис или подчёркивание.');
       return;
     }
     setBusy(true);
@@ -79,17 +79,17 @@ export function TransferVenueButton({ venueId, venueName, onCreated }: TransferV
               autoCapitalize="none"
               spellCheck={false}
               value={login}
-              onChange={(e) => setLogin(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 24))}
+              onChange={(e) => setLogin(e.target.value.replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 24))}
               onKeyDown={(e) => { if (e.key === 'Enter' && !busy) void submit(); }}
-              placeholder="например, partner_01"
+              placeholder="например, Partner_01"
               className="mt-2 w-full rounded-xl border border-ink-200 bg-white px-3 py-3 text-sm outline-none transition focus:border-primary-500"
             />
-            <p className="mt-2 text-xs text-ink-400">3–24 символа: латиница, цифры, точка, дефис и подчёркивание</p>
+            <p className="mt-2 text-xs text-ink-400">3–24 символа: латиница в любом регистре, цифры, точка, дефис и подчёркивание</p>
             {error && <p role="alert" className="mt-3 rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
             {success && <p role="status" className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-700">{success}</p>}
             <div className="mt-5 flex gap-2">
               <button type="button" onClick={() => setOpen(false)} className="flex-1 rounded-xl border border-ink-200 px-3 py-2.5 text-sm font-semibold text-ink-700">Закрыть</button>
-              {!success && <button type="button" onClick={() => void submit()} disabled={!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(login.trim().toLowerCase()) || busy} className="flex-1 rounded-xl bg-ink-900 px-3 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{busy ? 'Отправляем…' : 'Отправить запрос'}</button>}
+              {!success && <button type="button" onClick={() => void submit()} disabled={!/^[a-z0-9][a-z0-9._-]{2,23}$/i.test(login.trim()) || busy} className="flex-1 rounded-xl bg-ink-900 px-3 py-2.5 text-sm font-semibold text-white disabled:opacity-50">{busy ? 'Отправляем…' : 'Отправить запрос'}</button>}
             </div>
           </section>
         </div>
