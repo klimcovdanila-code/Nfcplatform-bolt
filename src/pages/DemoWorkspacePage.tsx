@@ -70,9 +70,9 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
   const title = isPartnerMode ? 'Демо-стенд для компаний' : 'Попробуйте редактор NFC-страницы';
 
   return (
-    <main className="nexo-demo min-h-screen bg-white text-ink-900">
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#163300]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+    <main className="nexo-demo min-h-screen bg-[#0e100f] text-[#fffce1]">
+      <header className="nexo-demo-header sticky top-0 z-30 border-b backdrop-blur">
+        <div className="nexo-demo-inner mx-auto flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-4"><BrandLogo to={headerLink}/><Link to={headerLink} className="text-sm font-semibold text-white/55 hover:text-white">
             <ArrowLeft size={16} className="mr-1 inline" />{headerLabel}
           </Link></div>
@@ -88,12 +88,12 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:py-9">
+      <div className="nexo-demo-inner mx-auto space-y-7 px-4 py-6 sm:px-6 lg:py-10">
         <ShareableUrl path={isPartnerMode ? '/partner-demo' : '/advertising'} title={isPartnerMode ? 'Ссылка на демо-стенд для компаний' : 'Ссылка на рекламную площадку'} description={isPartnerMode ? 'Закрытый информационный стенд для владельцев, управляющих и маркетологов компаний. Требуется активный аккаунт.' : 'Публичная ссылка для потенциальных партнёров и оптовых покупателей карт.'}/>
-        <section className="overflow-hidden rounded-3xl border border-emerald-300/15 bg-gradient-to-br from-[#14251c] to-[#090d0b] p-6 text-white sm:p-8">
+        <section className="nexo-demo-intro overflow-hidden p-6 text-[#fffce1] sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-emerald-200">
+              <div className="inline-flex items-center gap-2 text-sm text-[#abff84]">
                 <MonitorSmartphone size={15} />{isPartnerMode ? 'Информация для владельцев и команд компаний' : 'Открытая демо-площадка для партнёров'}
               </div>
               <h1 className="mt-3 text-2xl font-extrabold sm:text-3xl">{title}</h1>
@@ -101,7 +101,7 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
                 {isPartnerMode ? 'Узнайте, как NFC-карта помогает работе с гостями и маркетингу компании. Изучите возможности системы, покрутите демонстрационную карту в 3D и попробуйте редактор цифровой страницы. Здесь нет оптовых цен, реальных заведений и публикаций.' : 'Покажите клиенту, как выглядит цифровая страница и какие задачи решает NFC-карта. Меняйте демонстрационные данные и оформление. Все изменения остаются только в этом окне: реальные заведения, аккаунты, NFC-ссылки и публикации не создаются.'}
               </p>
             </div>
-            <button type="button" onClick={reset} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/15">
+            <button type="button" onClick={reset} className="nexo-outline-cta inline-flex shrink-0 items-center justify-center gap-2">
               <RotateCcw size={15} />Сбросить демо
             </button>
           </div>
@@ -109,8 +109,8 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
 
         {isPartnerMode && <CompanyShowcase />}
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl bg-white/10 p-1">
+        <div className="nexo-demo-toolbar flex flex-wrap items-center justify-between gap-3">
+          <div className="nexo-demo-view-toggle inline-flex gap-2">
             <button onClick={() => setView('editor')} className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition ${view === 'editor' ? 'bg-emerald-300 text-[#06100c] shadow-card' : 'text-ink-500'}`}><Pencil size={15}/>Редактор</button>
             <button onClick={() => setView('preview')} className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition ${view === 'preview' ? 'bg-white text-ink-900 shadow-card' : 'text-ink-500'}`}><Eye size={15}/>Предпросмотр</button>
           </div>
@@ -119,8 +119,8 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
 
         {view === 'editor' ? (
           <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
-            <section className="min-w-0 overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card">
-              <div className="flex flex-wrap gap-1 border-b border-ink-100 bg-ink-50/70 p-2">
+            <section className="nexo-demo-editor min-w-0 overflow-hidden">
+              <div className="nexo-demo-tabs flex flex-wrap gap-1">
                 {([
                   ['basic', 'Основное', Store],
                   ['blocks', 'Блоки', LayoutGrid],
@@ -133,7 +133,7 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
                 ))}
               </div>
 
-              <div className="space-y-5 p-4 sm:p-6">
+              <div className="space-y-6 p-4 sm:p-6 lg:p-7">
                 {editorTab === 'basic' && (
                   <div className="space-y-4">
                     <div><h2 className="font-extrabold">Информация о заведении</h2><p className="mt-1 text-xs text-ink-400">Это демонстрационные данные, а не реальная карточка заведения.</p></div>
@@ -211,17 +211,17 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
               </div>
             </section>
 
-            <aside className="space-y-3 xl:sticky xl:top-24">
+            <aside className="nexo-demo-preview space-y-3 xl:sticky xl:top-24">
               <div className="rounded-2xl border border-ink-100 bg-white p-3 shadow-card">
                 <div className="mb-3 flex items-center justify-between gap-2"><p className="text-sm font-extrabold">Как увидит гость</p><span className="text-[10px] font-bold uppercase tracking-wide text-ink-400">Preview</span></div>
-                <div className="max-h-[720px] overflow-y-auto rounded-xl border border-ink-100"><PublicPage venue={venue}/></div>
+                <div className="nexo-demo-preview-frame max-h-[720px] overflow-y-auto rounded-xl"><PublicPage venue={venue}/></div>
                 <button onClick={() => setView('preview')} className="mt-3 w-full rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white"><Eye size={15} className="mr-1 inline"/>Полный предпросмотр</button>
               </div>
             </aside>
           </div>
         ) : (
-          <div className="mx-auto max-w-md overflow-hidden rounded-2xl border border-ink-100 bg-white shadow-card">
-            <div className="border-b border-ink-100 p-3 text-center text-xs font-bold text-ink-400">ДЕМО-ПРЕДПРОСМОТР · {venue.branding.name}</div>
+          <div className="nexo-demo-full-preview mx-auto max-w-md overflow-hidden rounded-xl border border-ink-100 bg-white">
+            <div className="border-b border-ink-100 p-3 text-center text-xs text-ink-400">ДЕМО-ПРЕДПРОСМОТР · {venue.branding.name}</div>
             <PublicPage venue={venue}/>
             <div className="border-t border-ink-100 bg-ink-50 p-3 text-center text-xs text-ink-500">Это предпросмотр. Публичная NFC-ссылка не создавалась.</div>
           </div>

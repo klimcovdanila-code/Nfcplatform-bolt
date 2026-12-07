@@ -76,7 +76,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
 
   return (
     <div
-      className={`min-h-full ${dark ? 'bg-ink-950' : ''}`}
+      className={`nexo-guest-page min-h-full ${dark ? 'bg-ink-950' : ''}`}
       style={dark ? undefined : { background: `linear-gradient(180deg, ${b.primaryColor}0f, transparent 340px), #fafafa` }}
     >
       <div className="mx-auto w-full max-w-md px-4 py-8">

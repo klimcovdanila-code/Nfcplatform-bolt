@@ -10,8 +10,8 @@ interface TopHeaderProps {
 
 export function TopHeader({ title, onMenu, onSignOut, action }: TopHeaderProps) {
   return (
-    <div className="sticky top-0 z-40 border-b border-white/10 bg-[#080c0a]/95 text-white backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-4 sm:px-6 lg:px-10 py-3.5">
+    <div className="nexo-topbar sticky top-0 z-40 border-b backdrop-blur-xl">
+      <div className="mx-auto flex w-full max-w-[1280px] items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <button
           onClick={onMenu}
           className="lg:hidden grid size-10 shrink-0 place-items-center rounded-xl border border-white/15 text-white/80 transition-colors hover:bg-white/5"
@@ -21,7 +21,7 @@ export function TopHeader({ title, onMenu, onSignOut, action }: TopHeaderProps) 
         </button>
         <div className="flex shrink-0 items-center gap-2">
           <BrandLogo to="/" compact dark />
-          <span className="hidden sm:inline text-sm font-extrabold tracking-[0.22em] text-white">NEXO</span>
+          <span className="hidden sm:inline text-sm font-semibold tracking-[0.18em] text-[#fffce1]">NEXO</span>
         </div>
         <h1 className="flex-1 truncate text-sm sm:text-base font-extrabold tracking-tight text-white/90">{title}</h1>
         {action}

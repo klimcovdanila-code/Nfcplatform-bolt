@@ -99,7 +99,7 @@ function AppContent() {
   if (!isSupabaseConfigured) return <ConfigErrorScreen />;
 
   if (session === undefined) {
-    return <div className="min-h-screen grid place-items-center bg-[#080c0a] text-white"><div className="flex flex-col items-center gap-3 text-white/55" role="status" aria-live="polite"><div className="size-10 rounded-full border-4 border-white/10 border-t-emerald-400 animate-spin"/><p className="text-sm">Подключаемся к аккаунту…</p></div></div>;
+    return <div className="min-h-screen grid place-items-center bg-[#0e100f] text-[#fffce1]"><div className="flex flex-col items-center gap-3 text-[#7c7c6f]" role="status" aria-live="polite"><div className="size-8 rounded-full border border-white/15 border-t-[#abff84] animate-spin"/><p className="text-sm">Подключаемся к аккаунту…</p></div></div>;
   }
 
   if (passwordRecovery) return <PasswordRecoveryPage />;
@@ -117,7 +117,7 @@ function AppContent() {
 
   if (pathname === '/partner-demo') {
     if (!accountType || accountType === 'Определяем тип кабинета…') {
-      return <div className="min-h-screen grid place-items-center bg-ink-50"><p className="text-sm text-ink-500">Проверяем доступ к демо-стенду…</p></div>;
+      return <div className="min-h-screen grid place-items-center bg-[#0e100f] text-[#fffce1]"><p className="text-sm text-[#7c7c6f]">Проверяем доступ к демо-стенду…</p></div>;
     }
     if (['Главный администратор', 'Партнёр', 'Владелец'].includes(accountType)) {
       return <DemoWorkspacePage mode="partner" />;
@@ -141,7 +141,7 @@ function Shell({ user, onSignOut }: {
   return (
     <div className="nexo-app min-h-screen">
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} user={user}/>
-      <div className="lg:pl-72">
+      <div className="lg:pl-64">
         <Routes>
           <Route path="/account" element={<AccountPage user={user} onSignOut={onSignOut}/>}/>
           <Route path="/faq" element={<FaqPage onMenu={onMenu} onSignOut={onSignOut} accountType={user.accountType}/>}/>

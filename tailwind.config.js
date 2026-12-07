@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        display: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter Tight', 'Mori', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Inter Tight', 'Mori', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
         primary: {
@@ -41,11 +41,11 @@ export default {
       },
       keyframes: {
         fadeIn: { from: { opacity: '0' }, to: { opacity: '1' } },
-        slideUp: { from: { opacity: '0', transform: 'translateY(12px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        slideUp: { from: { opacity: '0', transform: 'translateY(8px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
       },
       animation: {
-        fadeIn: 'fadeIn .25s ease-out',
-        slideUp: 'slideUp .35s cubic-bezier(.16,1,.3,1)',
+        fadeIn: 'fadeIn .2s cubic-bezier(.22,1,.36,1)',
+        slideUp: 'slideUp .32s cubic-bezier(.22,1,.36,1)',
       },
     },
   },
