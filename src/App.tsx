@@ -149,7 +149,7 @@ function Shell({ user, onSignOut }: {
           <Route path="/faq" element={<FaqPage onMenu={onMenu} onSignOut={onSignOut} accountType={user.accountType}/>}/>
           <Route path="/" element={<DashboardPage user={user} onSignOut={onSignOut} onMenu={onMenu}/>}/>
           {user.accountType === 'Главный администратор' && <Route path="/users" element={<UsersPage onMenu={onMenu} onSignOut={onSignOut}/>}/>}
-          <Route path="/venues" element={<VenuesPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
+          <Route path="/venues" element={<VenuesPage onMenu={onMenu} onSignOut={onSignOut} accountType={user.accountType}/>}/>
           <Route path="/venues/new" element={<NewVenuePage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           <Route path="/venues/:id/edit" element={<EditorPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
           <Route path="/venues/:id/preview" element={<PreviewPage onMenu={onMenu} onSignOut={onSignOut}/>}/>
