@@ -10,6 +10,8 @@ metadata:
 
 # Unslop
 
+For this NEXO repository, also read [NEXO-CONTEXT.md](NEXO-CONTEXT.md) before proposing or changing visual design. It preserves the supplied brand direction and product constraints.
+
 unslop was created by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), who started the Unslopping series on X. It is licensed under CC BY 4.0, so keep this credit in any copy or adaptation.
 
 Vibecoded UI fails in the same predictable ways. Every surface glows, every label has an emoji, spacing is whatever the model typed that day, and the copy shouts. Unslopping fixes the craft and keeps the product. The features, content and order of sections stay. What changes is that every size, color, word and image becomes deliberate.
