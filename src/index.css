@@ -301,6 +301,30 @@
 .nexo-auth input.pl-10 { padding-left: 40px; }
 .nexo-auth-recovery button:hover { background: var(--color-surface-cream); color: var(--color-just-black); }
 
+
+/* Final app-wide redline: remove leftover glow treatment and normalize legacy utilities. */
+.nexo-app [class~="text-white"] { color: var(--color-surface-cream) !important; }
+.nexo-app [class*="text-emerald-"] { color: var(--color-light-green) !important; }
+.nexo-app [class*="bg-emerald-"] { background-color: rgba(171,255,132,.08) !important; }
+.nexo-app [class*="border-emerald-"] { border-color: var(--line) !important; }
+.nexo-app [class~="blur-3xl"], .nexo-app [class~="blur-2xl"] { display: none !important; }
+.nexo-app [class~="rounded-3xl"] { border-radius: 16px !important; }
+.nexo-app [class~="rounded-2xl"] { border-radius: 12px !important; }
+.nexo-app [class~="rounded-xl"] { border-radius: 8px !important; }
+.nexo-app .font-extrabold, .nexo-app .font-black, .nexo-app .font-bold { font-weight: 500 !important; }
+.nexo-app h1, .nexo-app h2, .nexo-app h3 { letter-spacing: -.025em; }
+.nexo-demo [class~="text-white"] { color: var(--color-surface-cream) !important; }
+.nexo-demo [class*="text-emerald-"] { color: var(--color-light-green) !important; }
+.nexo-demo [class*="bg-emerald-"] { background-color: rgba(171,255,132,.08) !important; }
+.nexo-demo [class*="border-emerald-"] { border-color: var(--line) !important; }
+.nexo-demo [class~="rounded-3xl"] { border-radius: 16px !important; }
+.nexo-demo [class~="rounded-2xl"] { border-radius: 12px !important; }
+.nexo-demo [class~="rounded-xl"] { border-radius: 8px !important; }
+.nexo-showcase-card { transform-style: preserve-3d; }
+.nexo-showcase-card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.nexo-showcase-card-back { transform: rotateY(180deg); }
+.nexo-showcase-card-stage { isolation: isolate; }
+
 /* Keep motion quiet and consistent. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
