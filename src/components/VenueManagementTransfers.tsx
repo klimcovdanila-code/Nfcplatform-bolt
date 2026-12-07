@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeftRight, Check, Clock3, X } from 'lucide-react';
+import { ArrowLeftRight, Check, ChevronDown, ChevronUp, Clock3, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
 interface TransferTarget {
@@ -112,6 +112,7 @@ export function VenueTransferInbox() {
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState('');
   const [error, setError] = useState('');
+  const [historyOpen, setHistoryOpen] = useState(true);
 
   const reload = useCallback(async () => {
     setLoading(true);
@@ -171,14 +172,28 @@ export function VenueTransferInbox() {
         </div>
       ))}
       {recent.length > 0 && (
-        <div className="mt-3 space-y-2 border-t border-ink-100 pt-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Недавние передачи</p>
-          {recent.map((item) => (
-            <div key={item.id} className="flex items-center justify-between gap-3 text-xs">
-              <span className="truncate text-ink-600">{item.venue_name} · {item.counterpart_name}</span>
-              <span className="shrink-0 text-ink-400">{item.status === 'accepted' ? 'Принята' : item.status === 'expired' ? 'Истекла' : 'Отменена'}</span>
+        <div className="mt-3 border-t border-ink-100 pt-2">
+          <button
+            type="button"
+            onClick={() => setHistoryOpen((value) => !value)}
+            aria-expanded={historyOpen}
+            aria-label={historyOpen ? 'Скрыть историю передачи управления' : 'Показать историю передачи управления'}
+            title={historyOpen ? 'Скрыть историю' : 'Показать историю'}
+            className="mx-auto flex h-8 w-10 items-center justify-center rounded-full text-ink-400 transition-colors hover:bg-ink-50 hover:text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          >
+            {historyOpen ? <ChevronUp size={18} strokeWidth={2.2} /> : <ChevronDown size={18} strokeWidth={2.2} />}
+          </button>
+          {historyOpen && (
+            <div className="space-y-2 pt-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-ink-400">Недавние передачи</p>
+              {recent.map((item) => (
+                <div key={item.id} className="flex items-center justify-between gap-3 text-xs">
+                  <span className="truncate text-ink-600">{item.venue_name} · {item.counterpart_name}</span>
+                  <span className="shrink-0 text-ink-400">{item.status === 'accepted' ? 'Принята' : item.status === 'expired' ? 'Истекла' : 'Отменена'}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          )}
         </div>
       )}
       <button type="button" onClick={() => void reload()} className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-primary-700"><Clock3 size={13} /> Обновить запросы</button>
