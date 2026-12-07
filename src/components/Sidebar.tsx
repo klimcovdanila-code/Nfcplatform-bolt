@@ -1,8 +1,8 @@
 import { BrandLogo } from '@/components/BrandLogo';
 import { Building2, LayoutDashboard, Nfc, Plus, Search, Megaphone, Palette, CloudOff, Users, CircleHelp, UserRound } from 'lucide-react';
-import { isSupabaseConfigured } from '@/lib/supabase';
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { isSupabaseConfigured } from '@/lib/supabase';
 
 const NAV = [
   { to: '/', label: 'Панель управления', icon: LayoutDashboard },
@@ -33,42 +33,43 @@ export function Sidebar({ open, onClose, user }: SidebarProps) {
   });
 
   const nav = (
-    <div className="flex h-full flex-col bg-[#163300] text-white">
-      <div className="px-6 pt-7 pb-6">
+    <div className="nexo-sidebar flex h-full flex-col">
+      <div className="px-5 pb-6 pt-7">
         <BrandLogo to="/" dark />
-        <p className="mt-3 pl-1 text-[11px] tracking-wide text-white/35">ПЛАТФОРМА УПРАВЛЕНИЯ</p>
+        <p className="mt-4 pl-1 text-[12px] text-[#7c7c6f]">Платформа управления</p>
       </div>
-      <nav className="flex-1 space-y-1 px-3 overflow-y-auto scrollbar-thin">
+      <nav className="flex-1 space-y-1 px-3 overflow-y-auto scrollbar-thin" aria-label="Основная навигация">
         {visibleNav.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}
             to={to}
             onClick={onClose}
+            aria-current={isActive(to) ? 'page' : undefined}
             className={
-              'flex items-center gap-3 rounded-xl border px-3.5 py-3 text-sm font-semibold transition-all ' +
+              'flex items-center gap-3 border border-transparent text-sm transition-colors ' +
               (isActive(to)
-                ? 'border-emerald-300/15 bg-emerald-300/10 text-white shadow-[inset_3px_0_0_0_#9fe870]'
-                : 'border-transparent text-white/55 hover:border-white/5 hover:bg-white/5 hover:text-white')
+                ? 'text-[#fffce1]'
+                : 'text-[#a7a695] hover:text-[#fffce1]')
             }
           >
-            <Icon size={18} className={isActive(to) ? 'text-emerald-300' : 'text-white/40'} />
-            {label}
+            <Icon size={17} strokeWidth={1.6} className="shrink-0" />
+            <span>{label}</span>
           </Link>
         ))}
       </nav>
       <div className="border-t border-white/10 p-4">
-        <div className="flex items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.04] p-3">
-          <div className="grid size-9 shrink-0 place-items-center rounded-full bg-emerald-300/10 text-emerald-200 font-bold text-sm">
+        <Link to="/account" className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#191919] p-3 hover:border-white/20" onClick={onClose}>
+          <div className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 text-sm font-medium text-[#abff84]">
             {user.name.charAt(0)}
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white">{user.name}</p>
-            <p className="truncate text-xs text-white/40">{user.email}</p>
-            <span className="mt-1 inline-flex rounded-full bg-emerald-300/10 px-2 py-0.5 text-[10px] font-bold text-emerald-200">{user.accountType || 'Тип не определён'}</span>
+            <p className="truncate text-sm font-medium text-[#fffce1]">{user.name}</p>
+            <p className="truncate text-xs text-[#7c7c6f]">{user.email}</p>
+            <span className="mt-1 block truncate text-xs text-[#abff84]">{user.accountType || 'Тип не определён'}</span>
           </div>
-        </div>
-        <p className="mt-3 px-1 text-[11px] leading-relaxed text-white/30 flex items-start gap-1.5">
-          <CloudOff size={13} className="shrink-0 mt-0.5" />
+        </Link>
+        <p className="mt-3 flex items-start gap-2 px-1 text-xs leading-relaxed text-[#7c7c6f]">
+          <CloudOff size={13} className="mt-0.5 shrink-0" />
           {isSupabaseConfigured
             ? 'Подключено к вашей базе данных'
             : 'Демо-режим: данные не сохраняются'}
@@ -79,13 +80,15 @@ export function Sidebar({ open, onClose, user }: SidebarProps) {
 
   return (
     <>
-      <aside className="hidden lg:flex fixed inset-y-0 left-0 z-30 w-72 flex-col border-r border-white/10 bg-[#163300]">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/10 lg:flex">
         {nav}
       </aside>
       {open && (
-        <div className="lg:hidden fixed inset-0 z-50">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-fadeIn" onClick={onClose} />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-[#163300] shadow-pop animate-slideUp">{nav}</aside>
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button className="absolute inset-0 bg-black/70" onClick={onClose} aria-label="Закрыть меню" />
+          <aside className="absolute inset-y-0 left-0 w-64 border-r border-white/10 shadow-2xl">
+            {nav}
+          </aside>
         </div>
       )}
     </>
@@ -94,18 +97,18 @@ export function Sidebar({ open, onClose, user }: SidebarProps) {
 
 export function Topbar({ onMenu, title }: { onMenu: () => void; title?: string }) {
   return (
-    <header className="lg:hidden sticky top-0 z-40 flex items-center gap-3 border-b border-white/10 bg-[#163300]/95 backdrop-blur px-4 py-3 text-white">
-      <button onClick={onMenu} className="grid size-10 place-items-center rounded-xl border border-white/15 text-white/80" aria-label="Меню">
+    <header className="nexo-topbar sticky top-0 z-40 flex items-center gap-3 border-b px-4 py-3 lg:hidden">
+      <button onClick={onMenu} className="grid size-9 place-items-center rounded-lg border border-white/15 text-[#fffce1]" aria-label="Меню">
         <Search size={18} className="hidden" />
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
-      <span className="font-extrabold tracking-tight">{title ?? 'NEXO'}</span>
+      <span className="font-medium tracking-tight">{title ?? 'NEXO'}</span>
     </header>
   );
 }
 
 export function PageShell({ children }: { children: ReactNode }) {
-  return <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10 py-6 lg:py-10">{children}</div>;
+  return <div className="mx-auto w-full max-w-[1280px] px-4 py-6 sm:px-6 lg:px-8 lg:py-9">{children}</div>;
 }
