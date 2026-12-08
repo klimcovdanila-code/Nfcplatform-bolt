@@ -93,8 +93,8 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
   const b = venue.branding;
   const dark = b.style === 'dark';
   const card = dark
-    ? 'rounded-3xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur'
-    : 'rounded-3xl border border-ink-100 bg-white p-5 shadow-card';
+    ? 'nexo-template-card rounded-3xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur'
+    : 'nexo-template-card rounded-3xl border border-ink-100 bg-white p-5 shadow-card';
   const muted = dark ? 'text-white/60' : 'text-ink-500';
   const heading = dark ? 'text-white' : 'text-ink-900';
   const chipBg = dark ? 'rgba(255,255,255,0.07)' : '#f7f7f8';
@@ -128,6 +128,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
       className={`nexo-guest-page min-h-full relative overflow-hidden ${dark ? 'bg-ink-950' : ''} ${templateClass} ${backgroundTheme === 'snow' ? 'nexo-snow-theme' : ''}`}
       style={backgroundStyle}
     >
+      <style>{`.nexo-template-noir .nexo-template-card{border-radius:1rem!important;background:rgba(15,15,20,.94)!important;border-color:rgba(255,255,255,.13)!important}.nexo-template-blossom .nexo-template-card{border-radius:2rem!important;box-shadow:0 12px 35px rgba(190,24,93,.07)!important}.nexo-template-marine .nexo-template-card{border-radius:1.15rem!important;background:rgba(9,24,48,.94)!important;border-color:rgba(96,165,250,.22)!important}.nexo-template-terrace .nexo-template-card{border-radius:1.35rem!important;box-shadow:0 10px 28px rgba(194,65,12,.08)!important}.nexo-template-aurora .nexo-template-card{border-radius:1.7rem!important}`}</style>
       {backgroundTheme === 'snow' && <><style>{`@keyframes nexo-snow-fall { 0% { transform: translate3d(0,-12vh,0) rotate(0deg); opacity:0 } 12% { opacity:.8 } 100% { transform: translate3d(24px,110vh,0) rotate(240deg); opacity:.15 } } .nexo-snowflake { position:absolute; top:-20px; color:#8eb7df; pointer-events:none; animation-name:nexo-snow-fall; animation-timing-function:linear; animation-iteration-count:infinite; z-index:0; }`}</style>{Array.from({length:24},(_,i)=><span key={i} aria-hidden="true" className="nexo-snowflake" style={{left:`${(i*37)%100}%`,fontSize:`${8+(i%4)*4}px`,animationDuration:`${7+(i%7)}s`,animationDelay:`-${(i*1.7)%12}s`}}>❄</span>)}</>}
       <div className="relative z-10 mx-auto w-full max-w-md px-4 py-8">
         {preview && (
