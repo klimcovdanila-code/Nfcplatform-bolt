@@ -8,7 +8,6 @@ import {
 import { BrandLogo } from '@/components/BrandLogo';
 import { PublicPage } from '@/components/PublicPage';
 import { CompanyShowcase } from '@/components/CompanyShowcase';
-import { ShareableUrl } from '@/components/ShareableUrl';
 import { demoVenues } from '@/demo';
 import type { Venue, BlockType, MenuItem, PromoItem } from '@/types';
 
@@ -89,7 +88,6 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
       </header>
 
       <div className="nexo-demo-inner mx-auto space-y-7 px-4 py-6 sm:px-6 lg:py-10">
-        <ShareableUrl path={isPartnerMode ? '/partner-demo' : '/advertising'} title={isPartnerMode ? 'Ссылка на демо-стенд для компаний' : 'Ссылка на рекламную площадку'} description={isPartnerMode ? 'Закрытый информационный стенд для владельцев, управляющих и маркетологов компаний. Требуется активный аккаунт.' : 'Публичная ссылка для потенциальных партнёров и оптовых покупателей карт.'}/>
         <section className="nexo-demo-intro overflow-hidden p-6 text-[#fffce1] sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-3xl">
@@ -205,7 +203,23 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
                     <div><label className={labelClass}>Буква или знак логотипа</label><input className={inputClass} maxLength={3} value={venue.branding.logoText} onChange={e => updateBranding({ logoText: e.target.value })}/></div>
                     <div className="grid gap-3 sm:grid-cols-2"><label className="flex items-center justify-between rounded-xl border border-ink-100 p-3 text-sm font-semibold">Основной цвет<input type="color" value={venue.branding.primaryColor} onChange={e => updateBranding({ primaryColor: e.target.value })} className="size-9 cursor-pointer rounded-lg border-0 bg-transparent"/></label><label className="flex items-center justify-between rounded-xl border border-ink-100 p-3 text-sm font-semibold">Акцентный цвет<input type="color" value={venue.branding.accentColor} onChange={e => updateBranding({ accentColor: e.target.value })} className="size-9 cursor-pointer rounded-lg border-0 bg-transparent"/></label></div>
                     <label className="block"><span className={labelClass}>Тон страницы</span><select className={inputClass} value={venue.branding.style} onChange={e => updateBranding({ style: e.target.value as 'light' | 'dark' })}><option value="light">Светлый</option><option value="dark">Тёмный</option></select></label>
-                    <label className="block"><span className={labelClass}>Шаблон</span><select className={inputClass} value={venue.template} onChange={e => updateVenue({ template: e.target.value })}><option value="graphite">Graphite</option><option value="noir">Noir</option><option value="blossom">Blossom</option></select></label>
+                    <div className="space-y-3">
+                      <div><h3 className="text-sm font-bold text-ink-800">Дизайн мини-сайта</h3><p className="mt-1 text-xs text-ink-400">Выберите готовую композицию. Фон настраивается отдельно ниже.</p></div>
+                      <div className="grid grid-cols-2 gap-2">
+                        {[
+                          {id:'aurora',name:'Aurora',preview:'bg-gradient-to-br from-emerald-100 via-white to-amber-100'},
+                          {id:'noir',name:'Noir',preview:'bg-gradient-to-br from-zinc-800 via-zinc-950 to-black'},
+                          {id:'terrace',name:'Terrace',preview:'bg-gradient-to-br from-orange-100 via-white to-teal-100'},
+                          {id:'blossom',name:'Blossom',preview:'bg-gradient-to-br from-pink-100 via-white to-violet-100'},
+                          {id:'marine',name:'Marine',preview:'bg-gradient-to-br from-slate-800 via-blue-950 to-cyan-950'},
+                          {id:'graphite',name:'Graphite',preview:'bg-gradient-to-br from-stone-200 via-white to-stone-300'},
+                        ].map(item=><button type="button" key={item.id} onClick={()=>updateVenue({template:item.id,branding:{...venue.branding,style:item.id==='noir'||item.id==='marine'?'dark':'light',primaryColor:({aurora:'#10b981',noir:'#f5c518',terrace:'#ea580c',blossom:'#db2777',marine:'#2563eb',graphite:'#181920'} as Record<string,string>)[item.id]}})} className={'rounded-xl border p-2 text-left '+(venue.template===item.id?'border-emerald-500 ring-2 ring-emerald-500/15':'border-ink-100')}>
+                          <span className={'block h-16 rounded-lg '+item.preview}/><span className="mt-2 block text-xs font-bold text-ink-800">{item.name}</span>
+                        </button>)}
+                      </div>
+                    </div>
+                    <label className="block"><span className={labelClass}>Фон страницы — отдельно от дизайна</span><select className={inputClass} value={venue.branding.backgroundTheme ?? 'plain'} onChange={e => updateBranding({backgroundTheme:e.target.value as 'plain'|'aurora'|'sunset'|'snow'})}><option value="plain">Чистый / базовый</option><option value="aurora">Северное сияние</option><option value="sunset">Тёплый закат</option><option value="snow">Новый год — падающий снег</option></select></label>
+                    <p className="rounded-xl bg-primary-50 p-3 text-xs leading-relaxed text-primary-800">Дизайн меняет визуальный характер мини-сайта, а фон можно переключать независимо. Снег анимирован и отображается в предпросмотре.</p>
                   </div>
                 )}
               </div>

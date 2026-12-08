@@ -71,6 +71,7 @@ export function rowToVenue(row: VenueRow): Venue {
       primaryColor: typeof b.primaryColor === 'string' ? b.primaryColor : base.branding.primaryColor,
       accentColor: typeof b.accentColor === 'string' ? b.accentColor : base.branding.accentColor,
       style: b.style === 'dark' ? 'dark' : 'light',
+      backgroundTheme: b.backgroundTheme === 'aurora' || b.backgroundTheme === 'sunset' || b.backgroundTheme === 'snow' ? b.backgroundTheme : 'plain',
     },
     blocks: { ...base.blocks, ...asRecord(row.blocks) } as Venue['blocks'],
     reviews: {
