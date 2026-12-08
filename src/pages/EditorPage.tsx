@@ -9,11 +9,12 @@ import { TopHeader } from '@/components/TopHeader';
 import { Field, TextInput, TextArea } from '@/components/ui/Field';
 import { Modal } from '@/components/ui/Modal';
 import { PublicPage } from '@/components/PublicPage';
+import { LogoPicker } from '@/components/LogoPicker';
+import { TemplateGallery } from '@/components/TemplateGallery';
 import { demoVenues } from '@/demo';
 import { generateVenueSlug, loadVenueById, venueToPayload, type VenueRow } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
 import { getPublicVenueUrl } from '@/lib/publicUrl';
-import { imageFileToDataUrl } from '@/lib/logoImage';
 import type { Venue, BlockType, MenuItem, PromoItem, LinkItem, ReviewsConfig, ReviewServiceKey } from '@/types';
 
 interface EditorPageProps {
@@ -386,12 +387,15 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
         <Field label="Описание под названием">
           <TextArea value={b.tagline} onChange={(e) => setB({ tagline: e.target.value })} />
         </Field>
-        <div className="space-y-3 rounded-2xl border border-ink-100 p-4">
-          <Field label="Логотип компании" hint="Фото автоматически обрезается по центру и отображается круглым">
-            <input type="file" accept="image/*" className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm" onChange={async (e) => { const input=e.currentTarget; const file=input.files?.[0]; if(!file)return; try { setB({logoImage:await imageFileToDataUrl(file)}); } catch(error) { window.alert(error instanceof Error ? error.message : 'Не удалось загрузить логотип.'); } input.value=''; }} />
-          </Field>
-          {b.logoImage ? <div className="flex items-center gap-3"><img src={b.logoImage} alt="Предпросмотр логотипа" className="rounded-full object-cover" style={{width:b.logoSize??88,height:b.logoSize??88}}/><button type="button" onClick={()=>setB({logoImage:undefined})} className="text-sm font-semibold text-rose-600">Удалить фото</button></div> : <Field label="Или буква / символ вместо фото"><TextInput maxLength={3} value={b.logoText} onChange={(e)=>setB({logoText:e.target.value})}/></Field>}
-          <div><label className="text-sm font-semibold text-ink-800">Размер логотипа: {b.logoSize??88} px</label><input type="range" min="56" max="144" step="4" value={b.logoSize??88} onChange={(e)=>setB({logoSize:Number(e.target.value)})} className="mt-2 w-full accent-emerald-500"/></div>
+        <div className="space-y-3">
+          <LogoPicker image={b.logoImage} onChange={(logoImage) => setB({ logoImage })} onRemove={() => setB({ logoImage: undefined })} />
+          {!b.logoImage && <Field label="Или оставить букву / символ">
+            <TextInput maxLength={3} value={b.logoText} onChange={(e) => setB({ logoText: e.target.value })} />
+          </Field>}
+          <div>
+            <div className="flex items-center justify-between text-sm"><label className="font-semibold text-ink-800">Размер логотипа</label><span className="font-mono text-xs text-ink-500">{b.logoScale ?? 80} px</span></div>
+            <input aria-label="Размер логотипа" type="range" min="56" max="140" step="2" value={b.logoScale ?? 80} onChange={e => setB({ logoScale:Number(e.target.value) })} className="mt-2 w-full accent-emerald-500"/>
+          </div>
         </div>
 
         <div>
@@ -441,18 +445,7 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
         <div>
           <p className="text-sm font-semibold text-ink-800">Дизайн мини-сайта</p>
           <p className="mt-1 text-xs text-ink-400">Готовая композиция страницы. Выбор фона ниже независимый.</p>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {[
-              {id:'aurora',name:'Aurora',preview:'bg-gradient-to-br from-emerald-100 via-white to-amber-100'},
-              {id:'noir',name:'Noir',preview:'bg-gradient-to-br from-zinc-800 via-zinc-950 to-black'},
-              {id:'terrace',name:'Terrace',preview:'bg-gradient-to-br from-orange-100 via-white to-teal-100'},
-              {id:'blossom',name:'Blossom',preview:'bg-gradient-to-br from-pink-100 via-white to-violet-100'},
-              {id:'marine',name:'Marine',preview:'bg-gradient-to-br from-slate-800 via-blue-950 to-cyan-950'},
-              {id:'graphite',name:'Graphite',preview:'bg-gradient-to-br from-stone-200 via-white to-stone-300'},
-            ].map(item=><button type="button" key={item.id} onClick={()=>update({template:item.id,branding:{...b,style:item.id==='noir'||item.id==='marine'?'dark':'light',primaryColor:({aurora:'#10b981',noir:'#f5c518',terrace:'#ea580c',blossom:'#db2777',marine:'#2563eb',graphite:'#181920'} as Record<string,string>)[item.id]}})} className={'rounded-xl border p-2 text-left '+(venue.template===item.id?'border-primary-500 ring-2 ring-primary-500/15':'border-ink-100')}>
-              <span className={'block h-20 overflow-hidden rounded-lg '+item.preview}><span className="block p-2"><span className="block h-1.5 w-8 rounded-full bg-white/80"/><span className="mt-2 block h-2 w-3/4 rounded-full bg-white/70"/><span className="mt-2 flex gap-1"><span className="h-7 w-7 rounded-full bg-white/70"/><span className="h-7 flex-1 rounded-md bg-white/45"/></span></span></span><span className="mt-2 block text-xs font-bold text-ink-800">{item.name}</span>
-            </button>)}
-          </div>
+          <TemplateGallery selected={venue.template} onSelect={template => update({ template:template.id, branding:{...b, style:template.style, primaryColor:template.primaryColor, accentColor:template.accentColor} })}/>
         </div>
 
         <div>
