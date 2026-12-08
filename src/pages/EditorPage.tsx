@@ -388,7 +388,7 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
         </Field>
         <div className="space-y-3 rounded-2xl border border-ink-100 p-4">
           <Field label="Логотип компании" hint="Фото автоматически обрезается по центру и отображается круглым">
-            <input type="file" accept="image/*" className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm" onChange={async (e) => { const file=e.target.files?.[0]; if(!file)return; try { setB({logoImage:await imageFileToDataUrl(file)}); } catch(error) { window.alert(error instanceof Error ? error.message : 'Не удалось загрузить логотип.'); } e.currentTarget.value=''; }} />
+            <input type="file" accept="image/*" className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm" onChange={async (e) => { const input=e.currentTarget; const file=input.files?.[0]; if(!file)return; try { setB({logoImage:await imageFileToDataUrl(file)}); } catch(error) { window.alert(error instanceof Error ? error.message : 'Не удалось загрузить логотип.'); } input.value=''; }} />
           </Field>
           {b.logoImage ? <div className="flex items-center gap-3"><img src={b.logoImage} alt="Предпросмотр логотипа" className="rounded-full object-cover" style={{width:b.logoSize??88,height:b.logoSize??88}}/><button type="button" onClick={()=>setB({logoImage:undefined})} className="text-sm font-semibold text-rose-600">Удалить фото</button></div> : <Field label="Или буква / символ вместо фото"><TextInput maxLength={3} value={b.logoText} onChange={(e)=>setB({logoText:e.target.value})}/></Field>}
           <div><label className="text-sm font-semibold text-ink-800">Размер логотипа: {b.logoSize??88} px</label><input type="range" min="56" max="144" step="4" value={b.logoSize??88} onChange={(e)=>setB({logoSize:Number(e.target.value)})} className="mt-2 w-full accent-emerald-500"/></div>
@@ -450,7 +450,7 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
               {id:'marine',name:'Marine',preview:'bg-gradient-to-br from-slate-800 via-blue-950 to-cyan-950'},
               {id:'graphite',name:'Graphite',preview:'bg-gradient-to-br from-stone-200 via-white to-stone-300'},
             ].map(item=><button type="button" key={item.id} onClick={()=>update({template:item.id,branding:{...b,style:item.id==='noir'||item.id==='marine'?'dark':'light',primaryColor:({aurora:'#10b981',noir:'#f5c518',terrace:'#ea580c',blossom:'#db2777',marine:'#2563eb',graphite:'#181920'} as Record<string,string>)[item.id]}})} className={'rounded-xl border p-2 text-left '+(venue.template===item.id?'border-primary-500 ring-2 ring-primary-500/15':'border-ink-100')}>
-              <span className={'block h-16 rounded-lg '+item.preview}/><span className="mt-2 block text-xs font-bold text-ink-800">{item.name}</span>
+              <span className={'block h-20 overflow-hidden rounded-lg '+item.preview}><span className="block p-2"><span className="block h-1.5 w-8 rounded-full bg-white/80"/><span className="mt-2 block h-2 w-3/4 rounded-full bg-white/70"/><span className="mt-2 flex gap-1"><span className="h-7 w-7 rounded-full bg-white/70"/><span className="h-7 flex-1 rounded-md bg-white/45"/></span></span></span><span className="mt-2 block text-xs font-bold text-ink-800">{item.name}</span>
             </button>)}
           </div>
         </div>
