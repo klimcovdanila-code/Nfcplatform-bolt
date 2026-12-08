@@ -85,8 +85,6 @@ export function AuthPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [resetBusy, setResetBusy] = useState(false);
-  const [notice, setNotice] = useState('');
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,7 +95,6 @@ export function AuthPage() {
 
     setBusy(true);
     setError('');
-    setNotice('');
 
     try {
       const normalizedLogin = login.trim().toLowerCase();
@@ -120,28 +117,7 @@ export function AuthPage() {
     }
   };
 
-  const resetPassword = async () => {
-    if (!login.includes('@')) {
-      setError('Сброс по почте доступен главному аккаунту. Введите его e-mail.');
-      return;
-    }
-    setResetBusy(true);
-    setError('');
-    setNotice('');
-    try {
-      const { error: resetError } = await supabase.auth.resetPasswordForEmail(login.trim().toLowerCase());
-      if (resetError) {
-        setError(authErrorText(resetError.message));
-      } else {
-        setNotice('Если аккаунт с таким e-mail существует, письмо для сброса пароля отправлено. Проверьте входящие и папку «Спам».');
-      }
-    } catch (resetError) {
-      const message = resetError instanceof Error ? resetError.message : 'Не удалось отправить письмо.';
-      setError(authErrorText(message));
-    } finally {
-      setResetBusy(false);
-    }
-  };
+
 
   return (
     <main className="nexo-auth nexo-auth-grid">
@@ -172,7 +148,7 @@ export function AuthPage() {
       <section className="nexo-auth-form-side">
         <div className="nexo-auth-form">
           <div className="mb-10 lg:hidden"><BrandLogo to="/advertising" /></div>
-          <p className="nexo-eyebrow">Личный кабинет</p>
+          <p className="nexo-auth-label">Личный кабинет</p>
           <h2 className="mt-5">Вход в NEXO</h2>
           <p className="mt-3 text-sm text-[#a7a695]">Введите выданные вам логин и пароль</p>
 
@@ -219,10 +195,6 @@ export function AuthPage() {
               Войти
               {!busy && <ArrowRight size={16} />}
             </button>
-            <button type="button" onClick={resetPassword} disabled={resetBusy} className="w-full text-center text-sm disabled:opacity-60">
-              {resetBusy ? 'Отправляем письмо…' : 'Забыли пароль? Отправить ссылку для сброса'}
-            </button>
-            {notice && <p className="rounded-lg border border-[#abff84]/20 bg-[#abff84]/[.06] px-3.5 py-2.5 text-sm text-[#abff84]" role="status">{notice}</p>}
           </form>
 
           <div className="mt-7 border-t border-white/10 pt-5">
