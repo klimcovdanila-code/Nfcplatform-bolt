@@ -30,27 +30,6 @@ export function TransferVenueButton({ venueId, venueName, onCreated, canSell = f
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  const [visualViewport, setVisualViewport] = useState({ height: 0, offsetTop: 0 });
-
-  useEffect(() => {
-    if (!open) return;
-    const updateViewport = () => {
-      const viewport = window.visualViewport;
-      setVisualViewport({
-        height: viewport?.height ?? window.innerHeight,
-        offsetTop: viewport?.offsetTop ?? 0,
-      });
-    };
-    updateViewport();
-    window.visualViewport?.addEventListener('resize', updateViewport);
-    window.visualViewport?.addEventListener('scroll', updateViewport);
-    window.addEventListener('resize', updateViewport);
-    return () => {
-      window.visualViewport?.removeEventListener('resize', updateViewport);
-      window.visualViewport?.removeEventListener('scroll', updateViewport);
-      window.removeEventListener('resize', updateViewport);
-    };
-  }, [open]);
 
   const openDialog = () => {
     setOpen(true);
@@ -93,8 +72,7 @@ export function TransferVenueButton({ venueId, venueName, onCreated, canSell = f
       </button>
       {open && (
         <div
-          className="fixed inset-x-0 z-[70] flex items-center justify-center overflow-y-auto bg-ink-950/60 px-3 py-3 sm:inset-0 sm:p-4"
-          style={visualViewport.height ? { top: visualViewport.offsetTop, height: visualViewport.height } : { insetBlock: 0 }}
+          className="fixed inset-0 z-[70] flex items-end justify-center overflow-hidden bg-ink-950/70 px-2 pt-[max(8px,env(safe-area-inset-top))] pb-[max(8px,env(safe-area-inset-bottom))] sm:items-center sm:px-4 sm:py-4"
           role="presentation"
           onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
         >
@@ -102,10 +80,10 @@ export function TransferVenueButton({ venueId, venueName, onCreated, canSell = f
             role="dialog"
             aria-modal="true"
             aria-labelledby={`transfer-title-${venueId}`}
-            className="flex w-full max-w-md flex-col overflow-hidden rounded-2xl border border-[#343a32] bg-[#0e100f] text-[#fffce1] shadow-2xl sm:max-h-[90dvh]"
-            style={visualViewport.height ? { maxHeight: Math.max(220, visualViewport.height - 24) } : { maxHeight: 'calc(100dvh - 24px)' }}
+            className="flex min-h-0 w-full max-w-md flex-col overflow-hidden rounded-2xl border border-[#343a32] bg-[#0e100f] text-[#fffce1] shadow-2xl"
+            style={{ maxHeight: 'calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)))' }}
           >
-            <div className="min-h-0 overflow-y-auto overscroll-contain px-5 pt-5 pb-3 [-webkit-overflow-scrolling:touch]">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-3 [-webkit-overflow-scrolling:touch] sm:px-5 sm:pt-5">
               <h2 id={`transfer-title-${venueId}`} className="text-lg font-extrabold">{isSale ? "Продажа заведения" : "Передать управление"}</h2>
               <p className="mt-1 text-sm text-[#aaa99d]">{venueName}</p>
               {canSell && (
@@ -136,7 +114,7 @@ export function TransferVenueButton({ venueId, venueName, onCreated, canSell = f
               {error && <p role="alert" className="mt-3 rounded-xl border border-rose-900/60 bg-rose-950/40 p-3 text-sm text-rose-200">{error}</p>}
               {success && <p role="status" className="mt-3 rounded-xl border border-emerald-900/60 bg-emerald-950/40 p-3 text-sm text-emerald-200">{success}</p>}
             </div>
-            <div className="flex shrink-0 gap-2 border-t border-[#343a32] bg-[#0e100f] px-5 py-4">
+            <div className="flex shrink-0 gap-2 border-t border-[#343a32] bg-[#0e100f] px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] sm:px-5 sm:py-4">
               <button type="button" onClick={() => setOpen(false)} className="min-h-11 flex-1 rounded-xl border border-[#343a32] px-3 py-2.5 text-sm font-semibold text-[#fffce1]">Закрыть</button>
               {!success && (
                 <button type="button" onClick={() => void submit()} disabled={!/^[a-z0-9][a-z0-9._-]{2,23}$/i.test(login.trim()) || busy} className="min-h-11 flex-1 rounded-xl bg-[#0ae448] px-3 py-2.5 text-sm font-semibold text-[#0e100f] disabled:cursor-not-allowed disabled:opacity-40">
