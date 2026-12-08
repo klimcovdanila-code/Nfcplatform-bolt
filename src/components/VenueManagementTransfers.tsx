@@ -76,10 +76,23 @@ export function TransferVenueButton({ venueId, venueName, onCreated, canSell = f
             <h2 id={`transfer-title-${venueId}`} className="text-lg font-extrabold">{isSale ? "Продажа заведения" : "Передать управление"}</h2>
             <p className="mt-1 text-sm text-ink-500">{venueName}</p>
             {canSell && (
-              <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-ink-50 p-1">
-                <button type="button" onClick={() => setIsSale(false)} className={`rounded-lg px-3 py-2 text-sm font-semibold ${!isSale ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500'}`}>Передача</button>
-                <button type="button" onClick={() => setIsSale(true)} className={`rounded-lg px-3 py-2 text-sm font-semibold ${isSale ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500'}`}>Продажа</button>
-              </div>
+              <label className="mt-4 flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-ink-200 bg-ink-50/60 px-3 py-3">
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-ink-800">Отметить как продажу</span>
+                  <span className="mt-0.5 block text-xs text-ink-500">Добавить сделку в метрики партнёра</span>
+                </span>
+                <span className="relative inline-flex shrink-0 items-center">
+                  <input
+                    type="checkbox"
+                    checked={isSale}
+                    onChange={(e) => setIsSale(e.target.checked)}
+                    className="peer sr-only"
+                    aria-label="Отметить передачу как продажу"
+                  />
+                  <span className="h-6 w-11 rounded-full bg-ink-200 transition-colors peer-checked:bg-primary-500 peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500 peer-focus-visible:ring-offset-2" />
+                  <span className="pointer-events-none absolute left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-5" />
+                </span>
+              </label>
             )}
             <p className="mt-3 text-sm text-ink-600">{isSale ? 'Это будет отмечено как коммерческая продажа. После подтверждения получателем вы сможете внести количество карточек, сумму сделки и заметки в разделе «Метрики партнёра».' : 'Введите логин существующего аккаунта NEXO. Получатель должен подтвердить запрос, прежде чем права изменятся.'}</p>
             <label htmlFor={`transfer-login-${venueId}`} className="mt-4 block text-xs font-semibold text-ink-600">Логин получателя</label>
