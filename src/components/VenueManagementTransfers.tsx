@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowLeftRight, Check, ChevronDown, ChevronUp, Clock3, X } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
@@ -70,9 +71,9 @@ export function TransferVenueButton({ venueId, venueName, onCreated, canSell = f
       >
         <ArrowLeftRight size={14} /> Передать управление
       </button>
-      {open && (
+      {open && createPortal((
         <div
-          className="fixed inset-0 z-[70] flex items-end justify-center overflow-hidden bg-ink-950/70 px-2 pt-[max(8px,env(safe-area-inset-top))] pb-[max(56px,env(safe-area-inset-bottom))] sm:items-center sm:px-4 sm:py-4"
+          className="fixed inset-0 z-[70] flex items-end justify-center overflow-hidden bg-ink-950/70 px-2 pt-[max(8px,env(safe-area-inset-top))] pb-[max(8px,env(safe-area-inset-bottom))] sm:items-center sm:px-4 sm:py-4"
           role="presentation"
           onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
         >
@@ -126,7 +127,7 @@ export function TransferVenueButton({ venueId, venueName, onCreated, canSell = f
             </div>
           </section>
         </div>
-      )}
+      ), document.body)}
     </>
   );
 }
