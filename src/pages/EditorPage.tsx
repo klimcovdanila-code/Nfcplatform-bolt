@@ -434,6 +434,38 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
         </div>
 
         <div>
+          <p className="text-sm font-semibold text-ink-800">Дизайн мини-сайта</p>
+          <p className="mt-1 text-xs text-ink-400">Готовая композиция страницы. Выбор фона ниже независимый.</p>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {[
+              {id:'aurora',name:'Aurora',preview:'bg-gradient-to-br from-emerald-100 via-white to-amber-100'},
+              {id:'noir',name:'Noir',preview:'bg-gradient-to-br from-zinc-800 via-zinc-950 to-black'},
+              {id:'terrace',name:'Terrace',preview:'bg-gradient-to-br from-orange-100 via-white to-teal-100'},
+              {id:'blossom',name:'Blossom',preview:'bg-gradient-to-br from-pink-100 via-white to-violet-100'},
+              {id:'marine',name:'Marine',preview:'bg-gradient-to-br from-slate-800 via-blue-950 to-cyan-950'},
+              {id:'graphite',name:'Graphite',preview:'bg-gradient-to-br from-stone-200 via-white to-stone-300'},
+            ].map(item=><button type="button" key={item.id} onClick={()=>update({template:item.id})} className={'rounded-xl border p-2 text-left '+(venue.template===item.id?'border-primary-500 ring-2 ring-primary-500/15':'border-ink-100')}>
+              <span className={'block h-16 rounded-lg '+item.preview}/><span className="mt-2 block text-xs font-bold text-ink-800">{item.name}</span>
+            </button>)}
+          </div>
+        </div>
+
+        <div>
+          <p className="text-sm font-semibold text-ink-800">Фон мини-сайта</p>
+          <p className="mt-1 text-xs text-ink-400">Меняется отдельно и не сбрасывает выбранный дизайн.</p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            {[
+              {id:'plain',name:'Базовый',preview:'bg-gradient-to-b from-white to-stone-100'},
+              {id:'aurora',name:'Северное сияние',preview:'bg-gradient-to-br from-emerald-100 via-sky-50 to-white'},
+              {id:'sunset',name:'Тёплый закат',preview:'bg-gradient-to-br from-orange-100 via-pink-50 to-white'},
+              {id:'snow',name:'Новый год · снег',preview:'bg-gradient-to-b from-sky-100 to-blue-50'},
+            ].map(item=><button type="button" key={item.id} onClick={()=>setB({backgroundTheme:item.id as 'plain'|'aurora'|'sunset'|'snow'})} className={'rounded-xl border p-2 text-left '+((b.backgroundTheme??'plain')===item.id?'border-primary-500 ring-2 ring-primary-500/15':'border-ink-100')}>
+              <span className={'block h-12 rounded-lg '+item.preview}/><span className="mt-2 block text-xs font-semibold text-ink-700">{item.name}</span>
+            </button>)}
+          </div>
+        </div>
+
+        <div>
           <p className="text-sm font-semibold text-ink-800">Тема</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {(['light', 'dark'] as const).map((s) => (
