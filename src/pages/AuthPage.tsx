@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Mail, Lock, ArrowRight, QrCode, MousePointerClick, Palette, LoaderCircle, AlertCircle } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, ArrowRight, QrCode, MousePointerClick, Palette, LoaderCircle, AlertCircle } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { Field, TextInput } from '@/components/ui/Field';
 import { supabase } from '@/lib/supabase';
@@ -82,6 +82,7 @@ export function AuthPage() {
   const [mode] = useState<'login'>('login');
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [resetBusy, setResetBusy] = useState(false);
@@ -193,13 +194,16 @@ export function AuthPage() {
               <div className="relative">
                 <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7c7c6f]" />
                 <TextInput
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Пароль"
-                  className="pl-10"
+                  className="pl-10 pr-11"
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 />
+                <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7c7c6f] hover:text-[#fffce1]" aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"} title={showPassword ? "Скрыть пароль" : "Показать пароль"}>
+                  {showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}
+                </button>
               </div>
             </Field>
 
@@ -221,9 +225,10 @@ export function AuthPage() {
             {notice && <p className="rounded-lg border border-[#abff84]/20 bg-[#abff84]/[.06] px-3.5 py-2.5 text-sm text-[#abff84]" role="status">{notice}</p>}
           </form>
 
-          <p className="mt-7 border-t border-white/10 pt-5 text-sm text-[#7c7c6f]">
-            Доступ выдаёт администратор платформы.
-          </p>
+          <div className="mt-7 border-t border-white/10 pt-5">
+            <p className="text-sm text-[#7c7c6f]">Доступ выдаёт администратор платформы.</p>
+            <button type="button" onClick={() => navigate("/guest/choose")} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3.5 text-sm font-medium text-[#fffce1] transition hover:border-[#abff84]/50 hover:text-[#abff84]">Войти без авторизации <ArrowRight size={16}/></button>
+          </div>
         </div>
       </section>
     </main>
