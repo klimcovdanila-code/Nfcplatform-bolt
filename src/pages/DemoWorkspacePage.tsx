@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { PublicPage } from '@/components/PublicPage';
+import { BlockEditor } from '@/pages/EditorPage';
 import { CompanyShowcase } from '@/components/CompanyShowcase';
 import { demoVenues } from '@/demo';
 import type { Venue, BlockType, MenuItem, PromoItem } from '@/types';
@@ -26,14 +27,15 @@ const BLOCKS: Record<BlockType, { label: string; description: string; icon: type
   links: { label: 'Дополнительные ссылки', description: 'Любые полезные кнопки', icon: Link2 },
 };
 
-const inputClass = 'w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm text-ink-800 outline-none transition focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10';
-const labelClass = 'mb-1.5 block text-xs font-semibold text-ink-500';
+const inputClass = 'nexo-demo-input w-full rounded-xl border border-[#343a34] bg-[#141715] px-3 py-2.5 text-sm text-[#fffce1] placeholder:text-white/35 outline-none transition focus:border-[#abff84] focus:ring-4 focus:ring-[#abff84]/10';
+const labelClass = 'mb-1.5 block text-xs font-semibold text-white/55';
 
 export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
   const [venue, setVenue] = useState<Venue>(() => structuredClone(demoVenues[0]));
   const [editorTab, setEditorTab] = useState<EditorTab>('basic');
   const [contentTab, setContentTab] = useState<BlockType>('wifi');
   const [view, setView] = useState<'editor' | 'preview'>('editor');
+  const [openBlock, setOpenBlock] = useState<BlockType | null>(null);
   const isPartnerMode = mode === 'partner';
 
   const updateVenue = (patch: Partial<Venue>) => setVenue(current => ({ ...current, ...patch }));
@@ -150,11 +152,11 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
                     <div><h2 className="font-extrabold">Блоки страницы</h2><p className="mt-1 text-xs text-ink-400">Включайте и отключайте разделы, чтобы увидеть, как изменится страница гостя.</p></div>
                     {(Object.entries(BLOCKS) as [BlockType, typeof BLOCKS[BlockType]][]).map(([key, item]) => {
                       const Icon = item.icon;
-                      return <label key={key} className="flex cursor-pointer items-center gap-3 rounded-xl border border-ink-100 p-3 hover:bg-ink-50">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-50 text-primary-700"><Icon size={18}/></span>
-                        <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-ink-800">{item.label}</span><span className="mt-0.5 block text-xs text-ink-400">{item.description}</span></span>
-                        <input type="checkbox" checked={Boolean(venue.blocks[key])} onChange={e => setBlock(key, e.target.checked)} className="size-4 accent-primary-600"/>
-                      </label>;
+                      return <div key={key} className={`flex items-center gap-3 rounded-xl border p-3 transition-colors ${venue.blocks[key] ? 'border-[#abff84]/45 bg-[#abff84]/[.07]' : 'border-[#303630] bg-[#171a18]'}`}>
+                        <button type="button" onClick={() => setOpenBlock(key)} className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#abff84]/10 text-[#abff84]" aria-label={`Настроить: ${item.label}`}><Icon size={18}/></button>
+                        <button type="button" onClick={() => setOpenBlock(key)} className="min-w-0 flex-1 text-left"><span className="block text-sm font-bold text-[#fffce1]">{item.label}</span><span className="mt-0.5 block text-xs text-white/50">{item.description}</span><span className="mt-1 block text-[11px] font-semibold text-[#abff84]">Настроить содержимое →</span></button>
+                        <button type="button" role="switch" aria-checked={Boolean(venue.blocks[key])} onClick={() => setBlock(key,!venue.blocks[key])} className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${venue.blocks[key] ? 'bg-[#abff84]' : 'bg-[#3a403b]'}`}><span className={`absolute top-1 size-5 rounded-full bg-[#0e100f] shadow transition-all ${venue.blocks[key] ? 'left-6' : 'left-1'}`}/></button>
+                      </div>;
                     })}
                   </div>
                 )}
@@ -241,8 +243,9 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
           </div>
         )}
 
-        <p className="text-center text-xs leading-relaxed text-ink-400">Данные этой песочницы хранятся только в состоянии открытой страницы и сбрасываются при перезагрузке. Здесь нет сохранения, создания заведений, публикации или генерации NFC-ссылок.</p>
+        <p className="text-center text-xs leading-relaxed text-white/40">Данные этой песочницы хранятся только в состоянии открытой страницы и сбрасываются при перезагрузке. Здесь нет сохранения, создания заведений, публикации или генерации NFC-ссылок.</p>
       </div>
+      <BlockEditor venue={venue} block={openBlock} onClose={() => setOpenBlock(null)} update={updateVenue}/>
     </main>
   );
 }
