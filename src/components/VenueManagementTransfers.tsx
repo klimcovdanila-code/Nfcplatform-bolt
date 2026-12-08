@@ -83,9 +83,11 @@ export function TransferVenueButton({ venueId, venueName, onCreated, canSell = f
             className="flex min-h-0 w-full max-w-md flex-col overflow-hidden rounded-2xl border border-[#343a32] bg-[#0e100f] text-[#fffce1] shadow-2xl"
             style={{ maxHeight: 'calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)))' }}
           >
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-3 [-webkit-overflow-scrolling:touch] sm:px-5 sm:pt-5">
-              <h2 id={`transfer-title-${venueId}`} className="text-lg font-extrabold">{isSale ? "Продажа заведения" : "Передать управление"}</h2>
+            <div className="shrink-0 border-b border-[#343a32] px-4 pt-4 pb-3 sm:px-5 sm:pt-5">
+              <h2 id={`transfer-title-${venueId}`} className="text-lg font-extrabold">Передать управление</h2>
               <p className="mt-1 text-sm text-[#aaa99d]">{venueName}</p>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-3 pb-3 [-webkit-overflow-scrolling:touch] sm:px-5">
               {canSell && (
                 <label className="mt-3 inline-flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2" style={{ backgroundColor: '#151815', borderColor: '#343a32', color: '#fffce1' }}>
                   <span className="text-sm font-semibold">Продажа</span>
