@@ -128,7 +128,21 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
       className={`nexo-guest-page min-h-full relative overflow-hidden ${dark ? 'bg-ink-950' : ''} ${templateClass} ${backgroundTheme === 'snow' ? 'nexo-snow-theme' : ''}`}
       style={backgroundStyle}
     >
-      <style>{`.nexo-template-noir .nexo-template-card{border-radius:1rem!important;background:rgba(15,15,20,.94)!important;border-color:rgba(255,255,255,.13)!important}.nexo-template-blossom .nexo-template-card{border-radius:2rem!important;box-shadow:0 12px 35px rgba(190,24,93,.07)!important}.nexo-template-marine .nexo-template-card{border-radius:1.15rem!important;background:rgba(9,24,48,.94)!important;border-color:rgba(96,165,250,.22)!important}.nexo-template-terrace .nexo-template-card{border-radius:1.35rem!important;box-shadow:0 10px 28px rgba(194,65,12,.08)!important}.nexo-template-aurora .nexo-template-card{border-radius:1.7rem!important}`}</style>
+      <style>{`
+        .nexo-template-aurora .nexo-template-card{border-radius:1.7rem!important;border-color:rgba(16,185,129,.14)!important;box-shadow:0 14px 36px rgba(16,185,129,.07)!important}
+        .nexo-template-noir .nexo-template-card{border-radius:1rem!important;background:linear-gradient(145deg,rgba(30,30,36,.98),rgba(12,12,16,.98))!important;border-color:rgba(245,197,24,.2)!important;box-shadow:0 16px 38px rgba(0,0,0,.24)!important}
+        .nexo-template-noir header h1{letter-spacing:.08em;text-transform:uppercase}
+        .nexo-template-terrace .nexo-template-card{border-radius:1.35rem!important;box-shadow:0 10px 28px rgba(194,65,12,.08)!important;border-top:3px solid rgba(234,88,12,.2)!important}
+        .nexo-template-terrace header h1{font-family:Georgia,serif;letter-spacing:-.03em}
+        .nexo-template-blossom .nexo-template-card{border-radius:2rem!important;box-shadow:0 12px 35px rgba(190,24,93,.09)!important;border-color:rgba(219,39,119,.15)!important}
+        .nexo-template-blossom header h1{font-family:Georgia,serif;font-weight:600}
+        .nexo-template-marine .nexo-template-card{border-radius:1.15rem!important;background:linear-gradient(145deg,rgba(9,30,58,.97),rgba(5,18,37,.98))!important;border-color:rgba(96,165,250,.25)!important;box-shadow:0 14px 32px rgba(3,18,40,.24)!important}
+        .nexo-template-marine header h1{letter-spacing:.04em;text-transform:uppercase}
+        .nexo-template-graphite .nexo-template-card{border-radius:.8rem!important;box-shadow:none!important;border-color:rgba(24,25,32,.14)!important}
+        .nexo-template-graphite header h1{letter-spacing:-.045em}
+        .nexo-site-logo{display:grid;place-items:center;overflow:hidden;flex:none}
+        .nexo-site-logo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+      `}</style>
       {backgroundTheme === 'snow' && <><style>{`@keyframes nexo-snow-fall { 0% { transform: translate3d(0,-12vh,0) rotate(0deg); opacity:0 } 12% { opacity:.8 } 100% { transform: translate3d(24px,110vh,0) rotate(240deg); opacity:.15 } } .nexo-snowflake { position:absolute; top:-20px; color:#8eb7df; pointer-events:none; animation-name:nexo-snow-fall; animation-timing-function:linear; animation-iteration-count:infinite; z-index:0; }`}</style>{Array.from({length:24},(_,i)=><span key={i} aria-hidden="true" className="nexo-snowflake" style={{left:`${(i*37)%100}%`,fontSize:`${8+(i%4)*4}px`,animationDuration:`${7+(i%7)}s`,animationDelay:`-${(i*1.7)%12}s`}}>❄</span>)}</>}
       <div className="relative z-10 mx-auto w-full max-w-md px-4 py-8">
         {preview && (
@@ -140,10 +154,10 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
 
         <header className="text-center">
           <div
-            className="mx-auto grid size-20 place-items-center rounded-3xl text-3xl font-extrabold text-white shadow-lg"
-            style={{ backgroundColor: b.primaryColor }}
+            className={`nexo-site-logo mx-auto ${b.logoImage ? 'rounded-full ring-4 ring-white/70 shadow-xl' : 'rounded-3xl text-3xl font-extrabold text-white shadow-lg'}`}
+            style={{ width: b.logoScale ?? 80, height: b.logoScale ?? 80, backgroundColor: b.logoImage ? 'transparent' : b.primaryColor }}
           >
-            {b.logoText}
+            {b.logoImage ? <img src={b.logoImage} alt={`Логотип ${b.name}`} /> : b.logoText}
           </div>
           <h1 className={`mt-4 text-2xl font-extrabold tracking-tight leading-tight ${heading}`}>{b.name}</h1>
           <p className={`mt-1.5 text-sm leading-relaxed ${muted}`}>{b.tagline}</p>
