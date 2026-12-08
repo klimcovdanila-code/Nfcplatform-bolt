@@ -113,12 +113,23 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
   ].filter((item) => (venue.reviews.enabled?.[item.key] ?? Boolean(item.url)) && safeExternalUrl(item.url));
   const customLinks = venue.links.items.filter((item) => safeExternalUrl(item.url));
 
+  const backgroundTheme = b.backgroundTheme ?? 'plain';
+  const backgroundStyle: React.CSSProperties = backgroundTheme === 'aurora'
+    ? { background: 'radial-gradient(ellipse at 10% 0%, rgba(16,185,129,.22), transparent 42%), radial-gradient(ellipse at 100% 20%, rgba(59,130,246,.13), transparent 38%), #f7faf8' }
+    : backgroundTheme === 'sunset'
+      ? { background: 'radial-gradient(ellipse at 100% 0%, rgba(249,115,22,.22), transparent 42%), radial-gradient(ellipse at 0% 40%, rgba(236,72,153,.13), transparent 40%), #fff9f5' }
+      : backgroundTheme === 'snow'
+        ? { background: 'radial-gradient(ellipse at 50% 0%, rgba(147,197,253,.28), transparent 48%), linear-gradient(180deg,#f7fbff,#eaf2fb 70%,#f8fbff)' }
+        : dark ? { background: '#090d0b' } : { background: `linear-gradient(180deg, ${b.primaryColor}0f, transparent 340px), #fafafa` };
+  const templateClass = venue.template === 'noir' ? 'nexo-template-noir' : venue.template === 'blossom' ? 'nexo-template-blossom' : venue.template === 'marine' ? 'nexo-template-marine' : venue.template === 'terrace' ? 'nexo-template-terrace' : 'nexo-template-aurora';
+
   return (
     <div
-      className={`nexo-guest-page min-h-full ${dark ? 'bg-ink-950' : ''}`}
-      style={dark ? undefined : { background: `linear-gradient(180deg, ${b.primaryColor}0f, transparent 340px), #fafafa` }}
+      className={`nexo-guest-page min-h-full relative overflow-hidden ${dark ? 'bg-ink-950' : ''} ${templateClass} ${backgroundTheme === 'snow' ? 'nexo-snow-theme' : ''}`}
+      style={backgroundStyle}
     >
-      <div className="mx-auto w-full max-w-md px-4 py-8">
+      {backgroundTheme === 'snow' && <><style>{`@keyframes nexo-snow-fall { 0% { transform: translate3d(0,-12vh,0) rotate(0deg); opacity:0 } 12% { opacity:.8 } 100% { transform: translate3d(24px,110vh,0) rotate(240deg); opacity:.15 } } .nexo-snowflake { position:absolute; top:-20px; color:#8eb7df; pointer-events:none; animation-name:nexo-snow-fall; animation-timing-function:linear; animation-iteration-count:infinite; z-index:0; }`}</style>{Array.from({length:24},(_,i)=><span key={i} aria-hidden="true" className="nexo-snowflake" style={{left:`${(i*37)%100}%`,fontSize:`${8+(i%4)*4}px`,animationDuration:`${7+(i%7)}s`,animationDelay:`-${(i*1.7)%12}s`}}>❄</span>)}</>}
+      <div className="relative z-10 mx-auto w-full max-w-md px-4 py-8">
         {preview && (
           <div className="mb-4 flex items-center justify-center gap-2 rounded-full bg-ink-900 px-4 py-1.5 text-xs font-semibold text-white">
             <Smartphone size={13} />
