@@ -72,6 +72,8 @@ export function rowToVenue(row: VenueRow): Venue {
       accentColor: typeof b.accentColor === 'string' ? b.accentColor : base.branding.accentColor,
       style: b.style === 'dark' ? 'dark' : 'light',
       backgroundTheme: b.backgroundTheme === 'aurora' || b.backgroundTheme === 'sunset' || b.backgroundTheme === 'snow' ? b.backgroundTheme : 'plain',
+      logoImage: typeof b.logoImage === 'string' && b.logoImage.startsWith('data:image/') ? b.logoImage : undefined,
+      logoSize: typeof b.logoSize === 'number' ? Math.min(144, Math.max(56, b.logoSize)) : 88,
     },
     blocks: { ...base.blocks, ...asRecord(row.blocks) } as Venue['blocks'],
     reviews: {
