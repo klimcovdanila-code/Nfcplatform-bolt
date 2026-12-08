@@ -127,6 +127,7 @@
 }
 .nexo-section { border-top: 1px solid var(--line); padding-block: 80px; }
 .nexo-eyebrow { color: var(--color-surface-50); font-size: 15px; line-height: 1.3; }
+.nexo-auth-label { color: var(--color-surface-50); font-size: 15px; line-height: 1.3; }
 .nexo-eyebrow::before { content: '{ '; color: var(--color-light-green); }
 .nexo-eyebrow::after { content: ' }'; color: var(--color-light-green); }
 .nexo-display { color: var(--color-surface-cream); font-size: clamp(48px, 7.3vw, 104px); font-weight: 600; line-height: .94; letter-spacing: -.055em; }
