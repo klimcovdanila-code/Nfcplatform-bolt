@@ -13,6 +13,7 @@ import { demoVenues } from '@/demo';
 import { generateVenueSlug, loadVenueById, venueToPayload, type VenueRow } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
 import { getPublicVenueUrl } from '@/lib/publicUrl';
+import { imageFileToDataUrl } from '@/lib/logoImage';
 import type { Venue, BlockType, MenuItem, PromoItem, LinkItem, ReviewsConfig, ReviewServiceKey } from '@/types';
 
 interface EditorPageProps {
@@ -385,9 +386,13 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
         <Field label="Описание под названием">
           <TextArea value={b.tagline} onChange={(e) => setB({ tagline: e.target.value })} />
         </Field>
-        <Field label="Логотип — буква или символ" hint="Загрузку изображения добавим при подключении базы">
-          <TextInput maxLength={2} value={b.logoText} onChange={(e) => setB({ logoText: e.target.value })} />
-        </Field>
+        <div className="space-y-3 rounded-2xl border border-ink-100 p-4">
+          <Field label="Логотип компании" hint="Фото автоматически обрезается по центру и отображается круглым">
+            <input type="file" accept="image/*" className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2.5 text-sm" onChange={async (e) => { const file=e.target.files?.[0]; if(!file)return; try { setB({logoImage:await imageFileToDataUrl(file)}); } catch(error) { window.alert(error instanceof Error ? error.message : 'Не удалось загрузить логотип.'); } e.currentTarget.value=''; }} />
+          </Field>
+          {b.logoImage ? <div className="flex items-center gap-3"><img src={b.logoImage} alt="Предпросмотр логотипа" className="rounded-full object-cover" style={{width:b.logoSize??88,height:b.logoSize??88}}/><button type="button" onClick={()=>setB({logoImage:undefined})} className="text-sm font-semibold text-rose-600">Удалить фото</button></div> : <Field label="Или буква / символ вместо фото"><TextInput maxLength={3} value={b.logoText} onChange={(e)=>setB({logoText:e.target.value})}/></Field>}
+          <div><label className="text-sm font-semibold text-ink-800">Размер логотипа: {b.logoSize??88} px</label><input type="range" min="56" max="144" step="4" value={b.logoSize??88} onChange={(e)=>setB({logoSize:Number(e.target.value)})} className="mt-2 w-full accent-emerald-500"/></div>
+        </div>
 
         <div>
           <p className="text-sm font-semibold text-ink-800">Основной цвет</p>
