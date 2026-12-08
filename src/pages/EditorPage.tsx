@@ -444,7 +444,7 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
               {id:'blossom',name:'Blossom',preview:'bg-gradient-to-br from-pink-100 via-white to-violet-100'},
               {id:'marine',name:'Marine',preview:'bg-gradient-to-br from-slate-800 via-blue-950 to-cyan-950'},
               {id:'graphite',name:'Graphite',preview:'bg-gradient-to-br from-stone-200 via-white to-stone-300'},
-            ].map(item=><button type="button" key={item.id} onClick={()=>update({template:item.id})} className={'rounded-xl border p-2 text-left '+(venue.template===item.id?'border-primary-500 ring-2 ring-primary-500/15':'border-ink-100')}>
+            ].map(item=><button type="button" key={item.id} onClick={()=>update({template:item.id,branding:{...b,style:item.id==='noir'||item.id==='marine'?'dark':'light',primaryColor:({aurora:'#10b981',noir:'#f5c518',terrace:'#ea580c',blossom:'#db2777',marine:'#2563eb',graphite:'#181920'} as Record<string,string>)[item.id]}})} className={'rounded-xl border p-2 text-left '+(venue.template===item.id?'border-primary-500 ring-2 ring-primary-500/15':'border-ink-100')}>
               <span className={'block h-16 rounded-lg '+item.preview}/><span className="mt-2 block text-xs font-bold text-ink-800">{item.name}</span>
             </button>)}
           </div>
