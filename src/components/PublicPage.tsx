@@ -130,6 +130,16 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
     >
       <style>{`
         .nexo-template-aurora .nexo-template-card{border-radius:1.7rem!important;border-color:rgba(16,185,129,.14)!important;box-shadow:0 14px 36px rgba(16,185,129,.07)!important}
+        .nexo-template-noir header{margin:0 0 1.25rem;padding:1.5rem 1rem;border:1px solid rgba(245,197,24,.2);border-radius:1.5rem;background:linear-gradient(145deg,#222127,#09090c)}
+        .nexo-template-noir .nexo-site-logo{border-radius:1rem!important;border:1px solid rgba(245,197,24,.3)}
+        .nexo-template-terrace header{margin:0 0 1.25rem;padding:1.5rem 1rem;border-radius:1.5rem;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,247,237,.82));border:1px solid rgba(234,88,12,.16)}
+        .nexo-template-terrace .nexo-site-logo{border-radius:1.4rem!important}
+        .nexo-template-blossom header{margin:0 0 1.25rem;padding:1.5rem 1rem;border-radius:2rem;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(253,242,248,.9));border:1px solid rgba(219,39,119,.14)}
+        .nexo-template-blossom .nexo-site-logo{border-radius:999px!important}
+        .nexo-template-marine header{margin:0 0 1.25rem;padding:1.5rem 1rem;border-radius:1.25rem;background:linear-gradient(145deg,#102a4b,#061426);border:1px solid rgba(96,165,250,.25)}
+        .nexo-template-marine .nexo-site-logo{border-radius:.85rem!important;border:1px solid rgba(96,165,250,.3)}
+        .nexo-template-graphite header{margin:0 0 1.25rem;padding:1.5rem 1rem;border-bottom:1px solid rgba(24,25,32,.14)}
+        .nexo-template-graphite .nexo-site-logo{border-radius:.65rem!important;box-shadow:none!important}
         .nexo-template-noir .nexo-template-card{border-radius:1rem!important;background:linear-gradient(145deg,rgba(30,30,36,.98),rgba(12,12,16,.98))!important;border-color:rgba(245,197,24,.2)!important;box-shadow:0 16px 38px rgba(0,0,0,.24)!important}
         .nexo-template-noir header h1{letter-spacing:.08em;text-transform:uppercase}
         .nexo-template-terrace .nexo-template-card{border-radius:1.35rem!important;box-shadow:0 10px 28px rgba(194,65,12,.08)!important;border-top:3px solid rgba(234,88,12,.2)!important}
