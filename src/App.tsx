@@ -22,6 +22,7 @@ import { DemoWorkspacePage } from '@/pages/DemoWorkspacePage';
 import { AccountPage } from '@/pages/AccountPage';
 import { OwnerVenueAnalyticsPage } from '@/pages/OwnerVenueAnalyticsPage';
 import { PartnerSalesPage } from '@/pages/PartnerSalesPage';
+import { GuestAudienceChoicePage, GuestAudiencePage } from '@/pages/GuestAudiencePage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -108,8 +109,11 @@ function AppContent() {
 
   if (!session) {
     return <Routes>
-      <Route path="/" element={<PublicHomePage />} />
+      <Route path="/" element={<AuthPage />} />
       <Route path="/account" element={<AuthPage />} />
+      <Route path="/guest/choose" element={<GuestAudienceChoicePage />} />
+      <Route path="/guest/owner" element={<GuestAudiencePage audience="owner" />} />
+      <Route path="/guest/partner" element={<GuestAudiencePage audience="partner" />} />
       <Route path="/partner-demo" element={<Navigate to="/account" replace />} />
       <Route path="/faq" element={<Navigate to="/advertising/faq" replace />} />
       <Route path="/demo" element={<Navigate to="/advertising/demo" replace />} />
