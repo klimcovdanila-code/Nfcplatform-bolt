@@ -9,6 +9,9 @@ import { TopHeader } from '@/components/TopHeader';
 import { Field, TextInput, TextArea } from '@/components/ui/Field';
 import { Modal } from '@/components/ui/Modal';
 import { PublicPage } from '@/components/PublicPage';
+import { LogoPicker } from '@/components/LogoPicker';
+import { TemplateGallery } from '@/components/TemplateGallery';
+import { TEMPLATES } from '@/demo';
 import { demoVenues } from '@/demo';
 import { generateVenueSlug, loadVenueById, venueToPayload, type VenueRow } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
@@ -385,9 +388,16 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
         <Field label="Описание под названием">
           <TextArea value={b.tagline} onChange={(e) => setB({ tagline: e.target.value })} />
         </Field>
-        <Field label="Логотип — буква или символ" hint="Загрузку изображения добавим при подключении базы">
-          <TextInput maxLength={2} value={b.logoText} onChange={(e) => setB({ logoText: e.target.value })} />
-        </Field>
+        <div className="space-y-3">
+          <LogoPicker image={b.logoImage} onChange={(logoImage) => setB({ logoImage })} onRemove={() => setB({ logoImage: undefined })} />
+          {!b.logoImage && <Field label="Или оставить букву / символ">
+            <TextInput maxLength={3} value={b.logoText} onChange={(e) => setB({ logoText: e.target.value })} />
+          </Field>}
+          <div>
+            <div className="flex items-center justify-between text-sm"><label className="font-semibold text-ink-800">Размер логотипа</label><span className="font-mono text-xs text-ink-500">{b.logoScale ?? 80} px</span></div>
+            <input aria-label="Размер логотипа" type="range" min="56" max="140" step="2" value={b.logoScale ?? 80} onChange={e => setB({ logoScale:Number(e.target.value) })} className="mt-2 w-full accent-emerald-500"/>
+          </div>
+        </div>
 
         <div>
           <p className="text-sm font-semibold text-ink-800">Основной цвет</p>
@@ -436,18 +446,7 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
         <div>
           <p className="text-sm font-semibold text-ink-800">Дизайн мини-сайта</p>
           <p className="mt-1 text-xs text-ink-400">Готовая композиция страницы. Выбор фона ниже независимый.</p>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {[
-              {id:'aurora',name:'Aurora',preview:'bg-gradient-to-br from-emerald-100 via-white to-amber-100'},
-              {id:'noir',name:'Noir',preview:'bg-gradient-to-br from-zinc-800 via-zinc-950 to-black'},
-              {id:'terrace',name:'Terrace',preview:'bg-gradient-to-br from-orange-100 via-white to-teal-100'},
-              {id:'blossom',name:'Blossom',preview:'bg-gradient-to-br from-pink-100 via-white to-violet-100'},
-              {id:'marine',name:'Marine',preview:'bg-gradient-to-br from-slate-800 via-blue-950 to-cyan-950'},
-              {id:'graphite',name:'Graphite',preview:'bg-gradient-to-br from-stone-200 via-white to-stone-300'},
-            ].map(item=><button type="button" key={item.id} onClick={()=>update({template:item.id,branding:{...b,style:item.id==='noir'||item.id==='marine'?'dark':'light',primaryColor:({aurora:'#10b981',noir:'#f5c518',terrace:'#ea580c',blossom:'#db2777',marine:'#2563eb',graphite:'#181920'} as Record<string,string>)[item.id]}})} className={'rounded-xl border p-2 text-left '+(venue.template===item.id?'border-primary-500 ring-2 ring-primary-500/15':'border-ink-100')}>
-              <span className={'block h-16 rounded-lg '+item.preview}/><span className="mt-2 block text-xs font-bold text-ink-800">{item.name}</span>
-            </button>)}
-          </div>
+          <TemplateGallery selected={venue.template} onSelect={template => update({ template:template.id, branding:{...b, style:template.style, primaryColor:template.primaryColor, accentColor:template.accentColor} })}/>
         </div>
 
         <div>
