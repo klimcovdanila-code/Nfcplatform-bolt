@@ -89,6 +89,8 @@ export interface Branding {
   name: string;
   tagline: string;
   logoText: string;
+  logoImage?: string;
+  logoScale?: number;
   primaryColor: string;
   accentColor: string;
   style: 'light' | 'dark';
