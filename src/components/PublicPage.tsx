@@ -121,7 +121,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
       : backgroundTheme === 'snow'
         ? { background: 'radial-gradient(ellipse at 50% 0%, rgba(147,197,253,.28), transparent 48%), linear-gradient(180deg,#f7fbff,#eaf2fb 70%,#f8fbff)' }
         : dark ? { background: '#090d0b' } : { background: `linear-gradient(180deg, ${b.primaryColor}0f, transparent 340px), #fafafa` };
-  const templateClass = venue.template === 'noir' ? 'nexo-template-noir' : venue.template === 'blossom' ? 'nexo-template-blossom' : venue.template === 'marine' ? 'nexo-template-marine' : venue.template === 'terrace' ? 'nexo-template-terrace' : 'nexo-template-aurora';
+  const templateClass = venue.template === 'noir' ? 'nexo-template-noir' : venue.template === 'blossom' ? 'nexo-template-blossom' : venue.template === 'marine' ? 'nexo-template-marine' : venue.template === 'terrace' ? 'nexo-template-terrace' : venue.template === 'graphite' ? 'nexo-template-graphite' : 'nexo-template-aurora';
 
   return (
     <div
