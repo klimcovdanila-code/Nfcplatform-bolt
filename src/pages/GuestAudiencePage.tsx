@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BadgeCheck, Building2, CreditCard, Handshake, Layers3, MessageCircle, Nfc, Sparkles, Check } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Building2, CreditCard, Handshake, Layers3, Nfc, Sparkles, Check } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 
 type Audience = 'owner' | 'partner';
