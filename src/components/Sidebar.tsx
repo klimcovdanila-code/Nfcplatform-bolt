@@ -11,7 +11,7 @@ const NAV = [
   { to: '/users', label: 'Аккаунты', icon: Users },
   { to: '/templates', label: 'Шаблоны', icon: Palette },
   { to: '/nfc', label: 'NFC-метки', icon: Nfc },
-  { to: '/partner-metrics', label: 'Метрики партнёра', icon: BarChart3 },
+  { to: '/partner-metrics', label: 'Мои продажи', icon: BarChart3 },
   { to: '/landing', label: 'Промо-сайт', icon: Megaphone },
   { to: '/faq', label: 'FAQ и помощь', icon: CircleHelp },
   { to: '/account', label: 'Личный кабинет', icon: UserRound },

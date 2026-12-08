@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BadgeEuro, CreditCard, RefreshCw, Save, ShoppingBag, Clock3 } from 'lucide-react';
+import { Banknote, CreditCard, RefreshCw, Save, ShoppingBag, Clock3, Pencil, X } from 'lucide-react';
 import { PageShell } from '@/components/Sidebar';
 import { TopHeader } from '@/components/TopHeader';
 import { supabase } from '@/lib/supabase';
@@ -42,6 +42,8 @@ function SaleCard({ sale, onSaved }: { sale: SaleRecord; onSaved: () => void }) 
   const [quantity, setQuantity] = useState(String(sale.card_quantity));
   const [amount, setAmount] = useState(String(sale.sale_amount));
   const [notes, setNotes] = useState(sale.notes ?? '');
+  const [currency, setCurrency] = useState(sale.currency || 'RUB');
+  const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -58,7 +60,7 @@ function SaleCard({ sale, onSaved }: { sale: SaleRecord; onSaved: () => void }) 
       p_sale_id: sale.id,
       p_card_quantity: cardCount,
       p_sale_amount: total,
-      p_currency: 'EUR',
+      p_currency: currency,
       p_notes: notes,
     });
     setBusy(false);
@@ -67,6 +69,7 @@ function SaleCard({ sale, onSaved }: { sale: SaleRecord; onSaved: () => void }) 
       return;
     }
     setMessage('Данные продажи сохранены.');
+    setEditing(false);
     onSaved();
   };
 
@@ -83,14 +86,29 @@ function SaleCard({ sale, onSaved }: { sale: SaleRecord; onSaved: () => void }) 
         <span className={`rounded-full border px-3 py-1 text-xs ${sale.status === 'completed' ? 'border-[#0ae448]/30 text-[#abff84]' : sale.status === 'pending' ? 'border-[#ff8709]/30 text-[#ffb36b]' : 'border-white/10 text-[#a7a695]'}`}>{statusLabel}</span>
       </div>
       {sale.status === 'completed' ? (
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5">
+          {!editing ? (
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-white/10 bg-white/[.025] p-3"><p className="text-xs text-[#a7a695]">Карточек продано</p><p className="mt-1 text-lg font-semibold text-[#fffce1]">{sale.card_quantity.toLocaleString('ru-RU')}</p></div>
+                <div className="rounded-xl border border-white/10 bg-white/[.025] p-3"><p className="text-xs text-[#a7a695]">Сумма сделки</p><p className="mt-1 text-lg font-semibold text-[#fffce1]">{money(sale.sale_amount, sale.currency)}</p></div>
+              </div>
+              {sale.notes && <p className="whitespace-pre-wrap text-sm text-[#a7a695]">{sale.notes}</p>}
+              <button type="button" onClick={() => { setMessage(''); setEditing(true); }} className="inline-flex items-center gap-2 rounded-full border border-[#0ae448]/40 px-4 py-2 text-sm font-semibold text-[#abff84] hover:bg-[#0ae448]/10"><Pencil size={14}/>Редактировать продажу</button>
+            </div>
+          ) : (
+          <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-sm text-[#a7a695]">
             Продано карточек
             <input type="number" min="0" max="100000" step="1" value={quantity} onChange={(e) => setQuantity(e.target.value)} className="mt-2 w-full rounded-xl border border-white/15 bg-[#0e100f] px-3 py-3 text-base text-[#fffce1] outline-none focus:border-[#0ae448]" />
           </label>
           <label className="block text-sm text-[#a7a695]">
-            Сумма продажи (€)
+            Сумма продажи
             <input type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} className="mt-2 w-full rounded-xl border border-white/15 bg-[#0e100f] px-3 py-3 text-base text-[#fffce1] outline-none focus:border-[#0ae448]" />
+          </label>
+          <label className="block text-sm text-[#a7a695]">
+            Валюта
+            <select value={currency} onChange={(e) => setCurrency(e.target.value)} className="mt-2 w-full rounded-xl border border-white/15 bg-[#0e100f] px-3 py-3 text-base text-[#fffce1] outline-none focus:border-[#0ae448]"><option value="RUB">Российский рубль (₽)</option><option value="EUR">Евро (€) — старая запись</option></select>
           </label>
           <label className="block text-sm text-[#a7a695] sm:col-span-2">
             Заметки по сделке
@@ -98,10 +116,13 @@ function SaleCard({ sale, onSaved }: { sale: SaleRecord; onSaved: () => void }) 
           </label>
           <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
             <p className="text-sm text-[#a7a695]">Сумма сейчас: <strong className="text-[#fffce1]">{money(sale.sale_amount, sale.currency)}</strong></p>
-            <button type="button" onClick={() => void save()} disabled={busy} className="inline-flex items-center gap-2 rounded-full bg-[#abff84] px-5 py-2.5 text-sm font-semibold text-[#0e100f] disabled:opacity-50">
-              <Save size={15}/>{busy ? 'Сохраняем…' : 'Сохранить продажу'}
-            </button>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => { setQuantity(String(sale.card_quantity)); setAmount(String(sale.sale_amount)); setNotes(sale.notes ?? ''); setCurrency(sale.currency || 'RUB'); setEditing(false); setMessage(''); }} disabled={busy} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-sm text-[#fffce1]"><X size={14}/>Отмена</button>
+              <button type="button" onClick={() => void save()} disabled={busy} className="inline-flex items-center gap-2 rounded-full bg-[#abff84] px-5 py-2.5 text-sm font-semibold text-[#0e100f] disabled:opacity-50"><Save size={15}/>{busy ? 'Сохраняем…' : 'Сохранить'}</button>
+            </div>
           </div>
+          </div>
+          )}
         </div>
       ) : (
         <p className="mt-4 rounded-xl border border-white/10 bg-white/[.025] p-3 text-sm leading-relaxed text-[#a7a695]">
@@ -142,14 +163,14 @@ export function PartnerSalesPage({ onMenu, onSignOut }: { onMenu: () => void; on
 
   return (
     <>
-      <TopHeader title="Метрики партнёра" onMenu={onMenu} onSignOut={onSignOut}/>
+      <TopHeader title="Мои продажи" onMenu={onMenu} onSignOut={onSignOut}/>
       <PageShell>
         <div className="nexo-app animate-fadeIn space-y-7">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="nexo-eyebrow">ПАРТНЁРСКАЯ СТАТИСТИКА</p>
-              <h1 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">Продажи и сделки</h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#a7a695]">Здесь учитываются продажи заведений, оформленные через режим «Продажа» при передаче управления.</p>
+              <p className="nexo-eyebrow">МОИ ПРОДАЖИ</p>
+              <h1 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">Мои продажи</h1>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#a7a695]">Учитывайте проданные карточки, выручку и заметки по каждой завершённой сделке. Историю можно редактировать в любое время.</p>
             </div>
             <button type="button" onClick={() => void load()} className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-[#fffce1] hover:border-[#abff84]">
               <RefreshCw size={14}/>Обновить
@@ -161,7 +182,7 @@ export function PartnerSalesPage({ onMenu, onSignOut }: { onMenu: () => void; on
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
               { label: 'Продано карточек', value: overview.total_cards.toLocaleString('ru-RU'), icon: CreditCard },
-              { label: 'Сумма продаж', value: money(overview.total_revenue), icon: BadgeEuro },
+              { label: 'Выручка в рублях', value: money(overview.total_revenue, 'RUB'), icon: Banknote },
               { label: 'Завершённых сделок', value: String(overview.completed_sales), icon: ShoppingBag },
               { label: 'Ожидают подтверждения', value: String(overview.pending_sales), icon: Clock3 },
             ].map(({ label, value, icon: Icon }) => (
