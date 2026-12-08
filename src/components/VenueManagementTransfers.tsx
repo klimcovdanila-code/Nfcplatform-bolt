@@ -76,11 +76,11 @@ export function TransferVenueButton({ venueId, venueName, onCreated, canSell = f
             <h2 id={`transfer-title-${venueId}`} className="text-lg font-extrabold">{isSale ? "Продажа заведения" : "Передать управление"}</h2>
             <p className="mt-1 text-sm text-ink-500">{venueName}</p>
             {canSell && (
-              <label className="mt-4 flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-ink-200 bg-ink-50/60 px-3 py-3">
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-ink-800">Отметить как продажу</span>
-                  <span className="mt-0.5 block text-xs text-ink-500">Добавить сделку в метрики партнёра</span>
-                </span>
+              <label
+                className="mt-3 inline-flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2"
+                style={{ backgroundColor: '#151815', borderColor: '#343a32', color: '#fffce1' }}
+              >
+                <span className="text-sm font-semibold">Продажа</span>
                 <span className="relative inline-flex shrink-0 items-center">
                   <input
                     type="checkbox"
@@ -89,8 +89,17 @@ export function TransferVenueButton({ venueId, venueName, onCreated, canSell = f
                     className="peer sr-only"
                     aria-label="Отметить передачу как продажу"
                   />
-                  <span className="h-6 w-11 rounded-full bg-ink-200 transition-colors peer-checked:bg-primary-500 peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500 peer-focus-visible:ring-offset-2" />
-                  <span className="pointer-events-none absolute left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-5" />
+                  <span
+                    className="h-5 w-9 rounded-full transition-colors peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2"
+                    style={{ backgroundColor: isSale ? '#0ae448' : '#41483f' }}
+                  />
+                  <span
+                    className="pointer-events-none absolute left-0.5 h-4 w-4 rounded-full transition-transform"
+                    style={{
+                      backgroundColor: isSale ? '#0e100f' : '#fffce1',
+                      transform: isSale ? 'translateX(16px)' : 'translateX(0)',
+                    }}
+                  />
                 </span>
               </label>
             )}
