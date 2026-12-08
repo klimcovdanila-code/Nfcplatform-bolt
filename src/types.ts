@@ -92,6 +92,7 @@ export interface Branding {
   primaryColor: string;
   accentColor: string;
   style: 'light' | 'dark';
+  backgroundTheme?: 'plain' | 'aurora' | 'sunset' | 'snow';
 }
 
 export interface NfcTag {
