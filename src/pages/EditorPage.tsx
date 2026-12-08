@@ -11,7 +11,6 @@ import { Modal } from '@/components/ui/Modal';
 import { PublicPage } from '@/components/PublicPage';
 import { LogoPicker } from '@/components/LogoPicker';
 import { TemplateGallery } from '@/components/TemplateGallery';
-import { TEMPLATES } from '@/demo';
 import { demoVenues } from '@/demo';
 import { generateVenueSlug, loadVenueById, venueToPayload, type VenueRow } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
