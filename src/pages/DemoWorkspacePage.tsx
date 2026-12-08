@@ -9,6 +9,7 @@ import { BrandLogo } from '@/components/BrandLogo';
 import { PublicPage } from '@/components/PublicPage';
 import { CompanyShowcase } from '@/components/CompanyShowcase';
 import { demoVenues } from '@/demo';
+import { imageFileToDataUrl } from '@/lib/logoImage';
 import type { Venue, BlockType, MenuItem, PromoItem } from '@/types';
 
 type DemoMode = 'advertising' | 'partner';
@@ -200,7 +201,11 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
                   <div className="space-y-4">
                     <div><h2 className="font-extrabold">Оформление страницы</h2><p className="mt-1 text-xs text-ink-400">Подберите стиль, цвета и подпись бренда.</p></div>
                     <div><label className={labelClass}>Подпись под названием</label><input className={inputClass} value={venue.branding.tagline} onChange={e => updateBranding({ tagline: e.target.value })}/></div>
-                    <div><label className={labelClass}>Буква или знак логотипа</label><input className={inputClass} maxLength={3} value={venue.branding.logoText} onChange={e => updateBranding({ logoText: e.target.value })}/></div>
+                    <div className="space-y-3 rounded-2xl border border-ink-100 p-3">
+                      <div><label className={labelClass}>Логотип компании</label><input type="file" accept="image/*" className={inputClass} onChange={async e=>{const file=e.target.files?.[0];if(!file)return;try{updateBranding({logoImage:await imageFileToDataUrl(file)});}catch(error){alert(error instanceof Error?error.message:'Не удалось загрузить логотип.');}e.currentTarget.value='';}}/><p className="mt-1 text-[11px] text-ink-400">Изображение автоматически обрежется по центру в круг. До 8 МБ.</p></div>
+                      {venue.branding.logoImage ? <div className="flex items-center gap-3"><img src={venue.branding.logoImage} alt="Предпросмотр логотипа" className="rounded-full object-cover" style={{width:venue.branding.logoSize??88,height:venue.branding.logoSize??88}}/><button type="button" onClick={()=>updateBranding({logoImage:undefined})} className="text-sm font-semibold text-rose-600">Удалить фото</button></div> : <div><label className={labelClass}>Если фото нет — используйте букву</label><input className={inputClass} maxLength={3} value={venue.branding.logoText} onChange={e=>updateBranding({logoText:e.target.value})}/></div>}
+                      <div><label className={labelClass}>Размер логотипа: {venue.branding.logoSize??88} px</label><input type="range" min="56" max="144" step="4" value={venue.branding.logoSize??88} onChange={e=>updateBranding({logoSize:Number(e.target.value)})} className="w-full accent-emerald-500"/></div>
+                    </div>
                     <div className="grid gap-3 sm:grid-cols-2"><label className="flex items-center justify-between rounded-xl border border-ink-100 p-3 text-sm font-semibold">Основной цвет<input type="color" value={venue.branding.primaryColor} onChange={e => updateBranding({ primaryColor: e.target.value })} className="size-9 cursor-pointer rounded-lg border-0 bg-transparent"/></label><label className="flex items-center justify-between rounded-xl border border-ink-100 p-3 text-sm font-semibold">Акцентный цвет<input type="color" value={venue.branding.accentColor} onChange={e => updateBranding({ accentColor: e.target.value })} className="size-9 cursor-pointer rounded-lg border-0 bg-transparent"/></label></div>
                     <label className="block"><span className={labelClass}>Тон страницы</span><select className={inputClass} value={venue.branding.style} onChange={e => updateBranding({ style: e.target.value as 'light' | 'dark' })}><option value="light">Светлый</option><option value="dark">Тёмный</option></select></label>
                     <div className="space-y-3">
