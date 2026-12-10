@@ -404,11 +404,11 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
                   onClick={() => recordClick(`custom_link_${linkIndex + 1}`, l.title)}
                   target="_blank"
                   rel="noreferrer"
-                  className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${heading}`}
-                  style={{ borderColor: dark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)' }}
+                  className="flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:brightness-110 active:scale-[0.99]"
+                  style={{ backgroundColor: b.primaryColor, boxShadow: `0 8px 20px ${b.primaryColor}26` }}
                 >
-                  {l.title}
-                  <ExternalLink size={15} className="text-ink-300" />
+                  <span className="min-w-0 break-words">{l.title}</span>
+                  <ExternalLink size={15} className="shrink-0 text-white/80" />
                 </a>
               ))}
             </section>
