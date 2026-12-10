@@ -11,6 +11,7 @@ import { Modal } from '@/components/ui/Modal';
 import { PublicPage } from '@/components/PublicPage';
 import { LogoPicker } from '@/components/LogoPicker';
 import { TemplateGallery } from '@/components/TemplateGallery';
+import { BackgroundGallery } from '@/components/BackgroundGallery';
 import { demoVenues } from '@/demo';
 import { generateVenueSlug, loadVenueById, venueToPayload, type VenueRow } from '@/lib/venues';
 import { supabase } from '@/lib/supabase';
@@ -450,16 +451,9 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
 
         <div>
           <p className="text-sm font-semibold text-ink-800">Фон мини-сайта</p>
-          <p className="mt-1 text-xs text-ink-400">Меняется отдельно и не сбрасывает выбранный дизайн.</p>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            {[
-              {id:'plain',name:'Базовый',preview:'bg-gradient-to-b from-white to-stone-100'},
-              {id:'aurora',name:'Северное сияние',preview:'bg-gradient-to-br from-emerald-100 via-sky-50 to-white'},
-              {id:'sunset',name:'Тёплый закат',preview:'bg-gradient-to-br from-orange-100 via-pink-50 to-white'},
-              {id:'snow',name:'Новый год · снег',preview:'bg-gradient-to-b from-sky-100 to-blue-50'},
-            ].map(item=><button type="button" key={item.id} onClick={()=>setB({backgroundTheme:item.id as 'plain'|'aurora'|'sunset'|'snow'})} className={'rounded-xl border p-2 text-left '+((b.backgroundTheme??'plain')===item.id?'border-primary-500 ring-2 ring-primary-500/15':'border-ink-100')}>
-              <span className={'block h-12 rounded-lg '+item.preview}/><span className="mt-2 block text-xs font-semibold text-ink-700">{item.name}</span>
-            </button>)}
+          <p className="mt-1 text-xs text-ink-400">Выбери фон визуально. Он не меняет выбранный дизайн.</p>
+          <div className="mt-3">
+            <BackgroundGallery selected={b.backgroundTheme ?? 'plain'} onSelect={backgroundTheme => setB({backgroundTheme})}/>
           </div>
         </div>
 
@@ -795,6 +789,13 @@ function BlockEditor({
                 value={venue.tips.note}
                 onChange={(e) => update({ tips: { ...venue.tips, note: e.target.value } })}
                 placeholder="Все чаевые идут сотрудникам"
+              />
+            </Field>
+            <Field label="Ссылка для получения чаевых" hint="Например, ссылка на платёжную форму, СБП или сервис чаевых. Кнопки сумм на странице гостя будут вести по этой ссылке.">
+              <TextInput
+                value={venue.tips.paymentUrl ?? ''}
+                onChange={(e) => update({ tips: { ...venue.tips, paymentUrl: e.target.value } })}
+                placeholder="https://..."
               />
             </Field>
           </div>
