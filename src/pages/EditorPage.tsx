@@ -873,7 +873,7 @@ function BlockEditor({
         );
 
       case 'links':
-        return <LinksEditor venue={venue} onChange={(links) => update({ links })} />;
+        return <LinksEditor venue={venue} onChange={(links) => update({ links, blocks: { ...venue.blocks, links: true } })} />;
 
       default:
         return null;
