@@ -536,32 +536,26 @@
 .nexo-logo-uploader button:disabled{cursor:wait;opacity:.6}
 
 /* Full guest mini-site template skins. */
-.nexo-template-aurora{background:linear-gradient(155deg,#e1f4eb 0%,#fbfaf2 56%,#e6f2ec 100%)!important}
 .nexo-template-aurora .nexo-template-card{border:1px solid rgba(8,125,103,.13)!important;border-radius:24px!important;background:rgba(255,255,255,.92)!important;box-shadow:0 12px 30px rgba(18,77,62,.07)!important}
 .nexo-template-aurora header{padding:24px 16px 20px;border:1px solid rgba(8,125,103,.12);border-radius:26px;background:rgba(255,255,255,.55)}
 .nexo-template-aurora header h1{color:#153f35!important}
 .nexo-template-aurora header p{color:#5f786e!important}
-.nexo-template-noir{background:radial-gradient(ellipse at 50% 0%,#30271d 0%,#151518 44%,#0b0c0f 100%)!important}
 .nexo-template-noir .nexo-template-card{border:1px solid rgba(198,166,106,.28)!important;border-radius:10px!important;background:linear-gradient(145deg,#202024,#111114)!important;box-shadow:0 16px 30px rgba(0,0,0,.24)!important}
 .nexo-template-noir header{padding:26px 16px 22px;border:1px solid rgba(198,166,106,.25);border-radius:12px;background:linear-gradient(145deg,rgba(198,166,106,.1),rgba(255,255,255,.015))}
 .nexo-template-noir header h1{color:#f3e5c7!important;font-family:Georgia,serif;font-weight:500!important;letter-spacing:.015em}
 .nexo-template-noir header p{color:#b7a98f!important}
-.nexo-template-terrace{background:linear-gradient(155deg,#f7e7d4 0%,#fbf3e8 52%,#e5eee5 100%)!important}
 .nexo-template-terrace .nexo-template-card{border:1px solid rgba(169,79,50,.17)!important;border-top:3px solid rgba(169,79,50,.45)!important;border-radius:15px!important;background:rgba(255,250,242,.96)!important;box-shadow:0 10px 24px rgba(90,56,35,.07)!important}
 .nexo-template-terrace header{padding:26px 16px 22px;border:1px solid rgba(169,79,50,.16);border-radius:16px;background:rgba(255,250,242,.65)}
 .nexo-template-terrace header h1{color:#4a2d21!important;font-family:Georgia,serif;font-weight:500!important}
 .nexo-template-terrace header p{color:#806354!important}
-.nexo-template-blossom{background:linear-gradient(155deg,#fae5ee 0%,#f8eff7 56%,#eeeafa 100%)!important}
 .nexo-template-blossom .nexo-template-card{border:1px solid rgba(179,77,134,.16)!important;border-radius:25px!important;background:rgba(255,255,255,.88)!important;box-shadow:0 14px 34px rgba(112,53,99,.075)!important}
 .nexo-template-blossom header{padding:26px 16px 22px;border:1px solid rgba(179,77,134,.13);border-radius:28px;background:rgba(255,255,255,.45)}
 .nexo-template-blossom header h1{color:#512e49!important;font-family:Georgia,serif;font-weight:500!important}
 .nexo-template-blossom header p{color:#89677e!important}
-.nexo-template-marine{background:linear-gradient(155deg,#0b2744 0%,#102d48 54%,#0b3d48 100%)!important}
 .nexo-template-marine .nexo-template-card{border:1px solid rgba(56,196,192,.25)!important;border-radius:12px!important;background:linear-gradient(145deg,rgba(17,52,78,.98),rgba(9,34,53,.98))!important;box-shadow:0 14px 30px rgba(0,0,0,.2)!important}
 .nexo-template-marine header{padding:26px 16px 22px;border:1px solid rgba(56,196,192,.28);border-radius:14px;background:linear-gradient(145deg,rgba(56,196,192,.1),rgba(255,255,255,.02))}
 .nexo-template-marine header h1{color:#f0fbff!important;letter-spacing:.035em;text-transform:uppercase}
 .nexo-template-marine header p{color:#abc4d1!important}
-.nexo-template-graphite{background:linear-gradient(155deg,#f0f1ed 0%,#e7e9e4 100%)!important}
 .nexo-template-graphite .nexo-template-card{border:1px solid rgba(23,26,24,.12)!important;border-radius:6px!important;background:#fff!important;box-shadow:none!important}
 .nexo-template-graphite header{padding:24px 12px 20px;border-bottom:1px solid rgba(23,26,24,.16)}
 .nexo-template-graphite header h1{color:#171a18!important;font-weight:700!important;letter-spacing:-.045em}
