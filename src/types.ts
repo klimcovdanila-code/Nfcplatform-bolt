@@ -48,6 +48,7 @@ export interface TipsConfig {
   enabled: boolean;
   amounts: number[];
   note: string;
+  paymentUrl?: string;
 }
 
 export interface PromoItem {
