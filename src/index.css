@@ -563,3 +563,21 @@
 .nexo-site-logo.rounded-full{border-radius:50%!important}
 @media(min-width:720px){.nexo-template-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:380px){.nexo-template-gallery{gap:8px}.nexo-template-choice{padding:6px}.nexo-template-thumb{min-height:154px;padding:8px}}
+
+
+/* Reusable visual picker for independent page backgrounds. */
+.nexo-background-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nexo-background-choice{display:block;width:100%;min-width:0;padding:8px;overflow:hidden;border:1px solid rgba(255,252,225,.14);border-radius:14px;background:#191919;color:#fffce1;text-align:left;cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.nexo-background-choice:active{transform:scale(.985)}
+.nexo-background-preview{position:relative;display:flex;min-height:110px;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid rgba(0,0,0,.07);border-radius:10px;padding:10px}
+.nexo-background-preview:before{position:absolute;right:-24px;bottom:-38px;width:104px;height:104px;border:1px solid currentColor;border-radius:50%;content:"";opacity:.12;pointer-events:none}
+.nexo-background-preview-brand{display:flex;align-items:center;gap:6px;font-size:7px;font-weight:800;letter-spacing:.12em}
+.nexo-background-preview-title{position:relative;z-index:1;max-width:18ch;font-size:13px;font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.nexo-background-preview-pill{display:block;width:62px;height:6px;border-radius:99px;opacity:.85}
+.nexo-background-snow{position:absolute;right:9px;top:31px;color:#75a7d2;font-size:16px;letter-spacing:5px;animation:nexo-background-snow-drift 5s ease-in-out infinite alternate}
+@keyframes nexo-background-snow-drift{from{transform:translateY(-3px)}to{transform:translateY(8px)}}
+.nexo-background-check{position:absolute;right:7px;top:7px;display:grid;width:20px;height:20px;place-items:center;border-radius:50%;background:#abff84;color:#0e100f}
+.nexo-background-name{display:block;margin-top:8px;color:#fffce1;font-size:13px;font-weight:600}
+.nexo-background-detail{display:block;min-height:28px;margin-top:3px;color:#a7a695;font-size:10px;line-height:1.35}
+@media(min-width:720px){.nexo-background-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:380px){.nexo-background-gallery{gap:8px}.nexo-background-choice{padding:6px}.nexo-background-preview{min-height:100px;padding:8px}.nexo-background-preview-title{font-size:11px}}

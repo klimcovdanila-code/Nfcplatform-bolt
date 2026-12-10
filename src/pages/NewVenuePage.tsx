@@ -6,6 +6,7 @@ import { TopHeader } from '@/components/TopHeader';
 import { Field, TextInput, TextArea } from '@/components/ui/Field';
 import { emptyVenue } from '@/demo';
 import { TemplateGallery } from '@/components/TemplateGallery';
+import { BackgroundGallery } from '@/components/BackgroundGallery';
 import { supabase } from '@/lib/supabase';
 import { generateVenueSlug } from '@/lib/venues';
 
@@ -26,6 +27,7 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
   const [address, setAddress] = useState('');
   const [about, setAbout] = useState('');
   const [templateId, setTemplateId] = useState('graphite');
+  const [backgroundTheme, setBackgroundTheme] = useState<'plain'|'aurora'|'sunset'|'snow'>('plain');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const pickType = (t: string) => { setType(t); if (RECOMMENDED[t]) setTemplateId(RECOMMENDED[t]); };
@@ -37,7 +39,7 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
       const venue = emptyVenue(templateId);
       venue.name = name.trim();
       venue.type = type;
-      venue.branding = { ...venue.branding, name: name.trim(), tagline: about.trim() || venue.branding.tagline };
+      venue.branding = { ...venue.branding, name: name.trim(), tagline: about.trim() || venue.branding.tagline, backgroundTheme };
       venue.contacts = { ...venue.contacts, address: address.trim() };
 
       // Retry with a fresh unique slug if the database ever reports a collision.
@@ -100,6 +102,13 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
                     selected={templateId}
                     onSelect={(template) => setTemplateId(template.id)}
                   />
+                </div>
+                <div className="mt-7 border-t border-ink-100 pt-6">
+                  <p className="font-bold">Выберите фон страницы</p>
+                  <p className="mt-1 text-sm text-ink-500">Фон можно поменять позже и он не зависит от шаблона дизайна.</p>
+                  <div className="mt-4">
+                    <BackgroundGallery selected={backgroundTheme} onSelect={setBackgroundTheme}/>
+                  </div>
                 </div>
               </div>
               <div className="flex gap-3">

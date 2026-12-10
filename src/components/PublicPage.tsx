@@ -241,18 +241,35 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
                 <h2 className={`font-bold ${heading}`}>Чаевые сотрудникам</h2>
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2">
-                {venue.tips.amounts.map((a) => (
-                  <button
-                    key={a}
-                    type="button"
-                    onClick={() => recordClick(`tip_${String(a).replace(/[^a-zA-Z0-9_-]/g, '')}`, `Чаевые: ${a} ₽`)}
-                    className="rounded-2xl border py-3 text-sm font-bold transition-transform active:scale-95 hover:-translate-y-0.5"
-                    style={{ borderColor: `${b.primaryColor}55`, color: b.primaryColor }}
-                  >
-                    {a} ₽
-                  </button>
-                ))}
+                {venue.tips.amounts.map((a) => {
+                  const href = safeExternalUrl(venue.tips.paymentUrl);
+                  const label = `Чаевые: ${a} ₽`;
+                  return href ? (
+                    <a
+                      key={a}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => recordClick(`tip_${String(a).replace(/[^a-zA-Z0-9_-]/g, '')}`, label)}
+                      className="flex items-center justify-center rounded-2xl border py-3 text-sm font-bold transition-transform active:scale-95 hover:-translate-y-0.5"
+                      style={{ borderColor: `${b.primaryColor}55`, color: b.primaryColor }}
+                    >
+                      {a} ₽
+                    </a>
+                  ) : (
+                    <button
+                      key={a}
+                      type="button"
+                      onClick={() => recordClick(`tip_${String(a).replace(/[^a-zA-Z0-9_-]/g, '')}`, label)}
+                      className="rounded-2xl border py-3 text-sm font-bold transition-transform active:scale-95 hover:-translate-y-0.5"
+                      style={{ borderColor: `${b.primaryColor}55`, color: b.primaryColor }}
+                    >
+                      {a} ₽
+                    </button>
+                  );
+                })}
               </div>
+              {venue.tips.paymentUrl && safeExternalUrl(venue.tips.paymentUrl) && <p className={`mt-2 text-xs ${muted}`}>Нажмите на сумму, чтобы перейти к оплате чаевых. Сумму можно указать на странице платёжного сервиса.</p>}
               {venue.tips.note && <p className={`mt-2 text-xs ${muted}`}>{venue.tips.note}</p>}
             </section>
           )}
