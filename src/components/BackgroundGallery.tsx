@@ -52,7 +52,7 @@ export function BackgroundGallery({
               </span>
               <span className="nexo-background-preview-title">Ваше пространство</span>
               <span className="nexo-background-preview-pill" style={{ background: option.accent }}/>
-              {option.id === 'snow' && <span className="nexo-background-snow" aria-hidden="true">❄　✧　❄</span>}
+              {option.id === 'snow' && <span className="nexo-background-snow" aria-hidden="true">❄  ✧  ❄</span>}
               {active && <span className="nexo-background-check"><Check size={12}/></span>}
             </span>
             <span className="nexo-background-name">{option.name}</span>
