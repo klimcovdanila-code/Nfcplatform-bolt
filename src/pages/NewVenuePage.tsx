@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Check, Store, Coffee, Scissors, Sparkles, Utensi
 import { PageShell } from '@/components/Sidebar';
 import { TopHeader } from '@/components/TopHeader';
 import { Field, TextInput, TextArea } from '@/components/ui/Field';
-import { TEMPLATES, emptyVenue } from '@/demo';
+import { emptyVenue } from '@/demo';
+import { TemplateGallery } from '@/components/TemplateGallery';
 import { supabase } from '@/lib/supabase';
 import { generateVenueSlug } from '@/lib/venues';
 
@@ -94,8 +95,11 @@ export function NewVenuePage({ onSignOut, onMenu }: NewVenuePageProps) {
             <div className="space-y-5">
               <div className="rounded-3xl border border-ink-100 bg-white p-6 sm:p-8 shadow-card">
                 <p className="font-bold">Выберите шаблон</p><p className="mt-1 text-sm text-ink-500">Дизайн можно изменить позже.</p>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {TEMPLATES.map((t) => <button key={t.id} onClick={() => setTemplateId(t.id)} className={`relative rounded-2xl border-2 p-4 text-left ${templateId === t.id ? 'border-ink-900 shadow-card' : 'border-ink-100'}`}><div className={`h-16 rounded-xl bg-gradient-to-br ${t.gradient}`}/><p className="mt-3 font-bold">{t.name}</p><p className="mt-0.5 text-xs text-ink-400">{t.description}</p></button>)}
+                <div className="mt-5">
+                  <TemplateGallery
+                    selected={templateId}
+                    onSelect={(template) => setTemplateId(template.id)}
+                  />
                 </div>
               </div>
               <div className="flex gap-3">
