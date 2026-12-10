@@ -506,3 +506,60 @@
   border-color: #dfffd1 !important;
   color: var(--color-just-black) !important;
 }
+
+
+/* Isolated mini-site templates: keep their previews outside app-wide palette overrides. */
+.nexo-template-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nexo-template-choice{display:block;width:100%;min-width:0;padding:8px;overflow:hidden;border-radius:14px;color:#fffce1;text-align:left;cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+.nexo-template-choice:active{transform:scale(.985)}
+.nexo-template-thumb{position:relative;display:flex;min-height:166px;flex-direction:column;justify-content:space-between;overflow:hidden;padding:10px}
+.nexo-template-thumb:after{position:absolute;right:-24px;bottom:-36px;width:92px;height:92px;border:1px solid currentColor;border-radius:50%;content:"";opacity:.08;pointer-events:none}
+.nexo-template-thumb-top{display:grid;gap:8px}
+.nexo-template-thumb-brand{display:flex;align-items:center;gap:7px}
+.nexo-template-thumb-logo{display:grid;width:25px;height:25px;flex:none;place-items:center;font-size:11px;font-weight:800}
+.nexo-template-thumb-brand b{display:block;font-size:8px;line-height:1.15;letter-spacing:.11em}
+.nexo-template-thumb-brand small{display:block;margin-top:2px;font-size:6px;line-height:1;letter-spacing:.13em}
+.nexo-template-thumb-eyebrow{display:block;overflow:hidden;font-size:6px;line-height:1.15;letter-spacing:.09em;text-overflow:ellipsis;white-space:nowrap}
+.nexo-template-thumb-copy{position:relative;z-index:1;margin-top:8px}
+.nexo-template-thumb-title{max-width:21ch;font-size:12px;font-weight:700;line-height:1.12;letter-spacing:-.025em}
+.nexo-template-thumb-subtitle{display:-webkit-box;overflow:hidden;margin-top:4px;font-size:7px;line-height:1.25;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.nexo-template-thumb-button{display:inline-flex;min-height:22px;align-items:center;margin-top:7px;padding:0 9px;font-size:7px;font-weight:700}
+.nexo-template-thumb-panels{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.nexo-template-thumb-panels span{display:block;min-height:21px;border:1px solid}
+.nexo-template-thumb-check{position:absolute;top:8px;right:8px;display:grid;width:21px;height:21px;place-items:center;border-radius:50%;background:#abff84;color:#0e100f}
+.nexo-template-choice-name{display:block;margin-top:9px;color:#fffce1;font-size:13px;font-weight:600}
+.nexo-template-choice-description{display:block;min-height:31px;margin-top:3px;color:#a7a695;font-size:10px;line-height:1.35}
+.nexo-logo-uploader{border-color:rgba(255,252,225,.14)!important;background:#191919!important;color:#fffce1}
+.nexo-logo-uploader p:first-child{color:#fffce1!important}
+.nexo-logo-uploader p:nth-child(2){color:#aaa99b!important}
+.nexo-logo-uploader>div>div:first-child{border-color:rgba(255,252,225,.2)!important;background:#101210!important}
+.nexo-logo-uploader button:disabled{cursor:wait;opacity:.6}
+
+/* Full guest mini-site template skins. */
+.nexo-template-aurora .nexo-template-card{border:1px solid rgba(8,125,103,.13)!important;border-radius:24px!important;background:rgba(255,255,255,.92)!important;box-shadow:0 12px 30px rgba(18,77,62,.07)!important}
+.nexo-template-aurora header{padding:24px 16px 20px;border:1px solid rgba(8,125,103,.12);border-radius:26px;background:rgba(255,255,255,.55)}
+.nexo-template-aurora header h1{color:#153f35!important}
+.nexo-template-aurora header p{color:#5f786e!important}
+.nexo-template-noir .nexo-template-card{border:1px solid rgba(198,166,106,.28)!important;border-radius:10px!important;background:linear-gradient(145deg,#202024,#111114)!important;box-shadow:0 16px 30px rgba(0,0,0,.24)!important}
+.nexo-template-noir header{padding:26px 16px 22px;border:1px solid rgba(198,166,106,.25);border-radius:12px;background:linear-gradient(145deg,rgba(198,166,106,.1),rgba(255,255,255,.015))}
+.nexo-template-noir header h1{color:#f3e5c7!important;font-family:Georgia,serif;font-weight:500!important;letter-spacing:.015em}
+.nexo-template-noir header p{color:#b7a98f!important}
+.nexo-template-terrace .nexo-template-card{border:1px solid rgba(169,79,50,.17)!important;border-top:3px solid rgba(169,79,50,.45)!important;border-radius:15px!important;background:rgba(255,250,242,.96)!important;box-shadow:0 10px 24px rgba(90,56,35,.07)!important}
+.nexo-template-terrace header{padding:26px 16px 22px;border:1px solid rgba(169,79,50,.16);border-radius:16px;background:rgba(255,250,242,.65)}
+.nexo-template-terrace header h1{color:#4a2d21!important;font-family:Georgia,serif;font-weight:500!important}
+.nexo-template-terrace header p{color:#806354!important}
+.nexo-template-blossom .nexo-template-card{border:1px solid rgba(179,77,134,.16)!important;border-radius:25px!important;background:rgba(255,255,255,.88)!important;box-shadow:0 14px 34px rgba(112,53,99,.075)!important}
+.nexo-template-blossom header{padding:26px 16px 22px;border:1px solid rgba(179,77,134,.13);border-radius:28px;background:rgba(255,255,255,.45)}
+.nexo-template-blossom header h1{color:#512e49!important;font-family:Georgia,serif;font-weight:500!important}
+.nexo-template-blossom header p{color:#89677e!important}
+.nexo-template-marine .nexo-template-card{border:1px solid rgba(56,196,192,.25)!important;border-radius:12px!important;background:linear-gradient(145deg,rgba(17,52,78,.98),rgba(9,34,53,.98))!important;box-shadow:0 14px 30px rgba(0,0,0,.2)!important}
+.nexo-template-marine header{padding:26px 16px 22px;border:1px solid rgba(56,196,192,.28);border-radius:14px;background:linear-gradient(145deg,rgba(56,196,192,.1),rgba(255,255,255,.02))}
+.nexo-template-marine header h1{color:#f0fbff!important;letter-spacing:.035em;text-transform:uppercase}
+.nexo-template-marine header p{color:#abc4d1!important}
+.nexo-template-graphite .nexo-template-card{border:1px solid rgba(23,26,24,.12)!important;border-radius:6px!important;background:#fff!important;box-shadow:none!important}
+.nexo-template-graphite header{padding:24px 12px 20px;border-bottom:1px solid rgba(23,26,24,.16)}
+.nexo-template-graphite header h1{color:#171a18!important;font-weight:700!important;letter-spacing:-.045em}
+.nexo-template-graphite header p{color:#686e69!important}
+.nexo-site-logo.rounded-full{border-radius:50%!important}
+@media(min-width:720px){.nexo-template-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:380px){.nexo-template-gallery{gap:8px}.nexo-template-choice{padding:6px}.nexo-template-thumb{min-height:154px;padding:8px}}

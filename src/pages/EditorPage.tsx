@@ -393,8 +393,8 @@ function DesignTab({ venue, update }: { venue: Venue; update: (p: Partial<Venue>
             <TextInput maxLength={3} value={b.logoText} onChange={(e) => setB({ logoText: e.target.value })} />
           </Field>}
           <div>
-            <div className="flex items-center justify-between text-sm"><label className="font-semibold text-ink-800">Размер логотипа</label><span className="font-mono text-xs text-ink-500">{b.logoScale ?? 80} px</span></div>
-            <input aria-label="Размер логотипа" type="range" min="56" max="140" step="2" value={b.logoScale ?? 80} onChange={e => setB({ logoScale:Number(e.target.value) })} className="mt-2 w-full accent-emerald-500"/>
+            <div className="flex items-center justify-between text-sm"><label className="font-semibold text-ink-800">Размер логотипа</label><span className="font-mono text-xs text-ink-500">{b.logoSize ?? 80} px</span></div>
+            <input aria-label="Размер логотипа" type="range" min="56" max="140" step="2" value={b.logoSize ?? 80} onChange={e => setB({ logoSize:Number(e.target.value) })} className="mt-2 w-full accent-emerald-500"/>
           </div>
         </div>
 

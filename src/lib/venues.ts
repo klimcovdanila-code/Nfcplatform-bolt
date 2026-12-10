@@ -69,7 +69,7 @@ export function rowToVenue(row: VenueRow): Venue {
       tagline: typeof b.tagline === 'string' ? b.tagline : base.branding.tagline,
       logoText: typeof b.logoText === 'string' && b.logoText ? b.logoText : name.charAt(0).toUpperCase() || 'Н',
       logoImage: typeof b.logoImage === 'string' && b.logoImage.startsWith('data:image/') ? b.logoImage : undefined,
-      logoScale: Number.isFinite(Number(b.logoScale)) ? Math.min(140, Math.max(56, Number(b.logoScale))) : 80,
+      logoSize: Number.isFinite(Number(b.logoSize)) ? Math.min(140, Math.max(56, Number(b.logoSize))) : 80,
       primaryColor: typeof b.primaryColor === 'string' ? b.primaryColor : base.branding.primaryColor,
       accentColor: typeof b.accentColor === 'string' ? b.accentColor : base.branding.accentColor,
       style: b.style === 'dark' ? 'dark' : 'light',
