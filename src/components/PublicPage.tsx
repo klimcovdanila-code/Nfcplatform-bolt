@@ -152,7 +152,7 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
         <header className="text-center">
           <div
             className={`nexo-site-logo mx-auto ${b.logoImage ? 'rounded-full ring-4 ring-white/70 shadow-xl' : 'rounded-3xl text-3xl font-extrabold text-white shadow-lg'}`}
-            style={{ width: b.logoScale ?? 80, height: b.logoScale ?? 80, backgroundColor: b.logoImage ? 'transparent' : b.primaryColor }}
+            style={{ width: b.logoSize ?? 80, height: b.logoSize ?? 80, backgroundColor: b.logoImage ? 'transparent' : b.primaryColor }}
           >
             {b.logoImage ? <img src={b.logoImage} alt={`Логотип ${b.name}`} /> : b.logoText}
           </div>
