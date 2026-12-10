@@ -791,13 +791,25 @@ function BlockEditor({
                 placeholder="Все чаевые идут сотрудникам"
               />
             </Field>
-            <Field label="Ссылка для получения чаевых" hint="Например, ссылка на платёжную форму, СБП или сервис чаевых. Кнопки сумм на странице гостя будут вести по этой ссылке.">
-              <TextInput
-                value={venue.tips.paymentUrl ?? ''}
-                onChange={(e) => update({ tips: { ...venue.tips, paymentUrl: e.target.value } })}
-                placeholder="https://..."
-              />
-            </Field>
+            <div className="space-y-2 rounded-2xl border border-ink-100 bg-ink-50/60 p-4">
+              <div className="flex items-center gap-2">
+                <div className="grid size-9 place-items-center rounded-xl bg-white text-ink-900"><Star size={17}/></div>
+                <div>
+                  <p className="text-sm font-semibold text-ink-900">Подключение Нетмонет</p>
+                  <p className="text-xs text-ink-500">Для владельца или партнёра заведения</p>
+                </div>
+              </div>
+              <p className="text-xs leading-relaxed text-ink-500">Вставьте групповую ссылку из Нетмонет — гости смогут перейти к списку сотрудников и выбрать, кого отблагодарить.</p>
+              <Field label="Групповая ссылка Нетмонет">
+                <TextInput
+                  value={venue.tips.paymentUrl ?? ''}
+                  onChange={(e) => update({ tips: { ...venue.tips, paymentUrl: e.target.value } })}
+                  placeholder="https://netmonet.co/tip/group/012487?o=4"
+                />
+              </Field>
+              <a href="https://netmonet.co/ru/tips-and-reviews" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 underline underline-offset-2">Как подключить Нетмонет <Link2 size={12}/></a>
+              <p className="text-[11px] leading-relaxed text-ink-400">После сохранения ссылка появится на странице заведения. Сумму и сотрудника гость подтверждает на стороне Нетмонет.</p>
+            </div>
           </div>
         );
 
