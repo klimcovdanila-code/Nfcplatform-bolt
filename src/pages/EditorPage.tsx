@@ -745,11 +745,18 @@ export function BlockEditor({
       case 'booking':
         return (
           <div className="space-y-4">
-            <Field label="Телефон для записи" hint="Гость нажимает кнопку и звонит или пишет">
+            <Field label="Телефон для записи" hint="Если ссылка не указана, кнопка предложит позвонить по этому номеру">
               <TextInput
                 value={venue.booking.phone}
                 onChange={(e) => update({ booking: { ...venue.booking, phone: e.target.value, enabled: true } })}
                 placeholder="+7 (900) 000-00-00"
+              />
+            </Field>
+            <Field label="Ссылка на онлайн-запись" hint="Например, Yclients, Dikidi или ваша форма записи. Если заполнена, кнопка откроет ссылку вместо звонка.">
+              <TextInput
+                value={venue.booking.url ?? ''}
+                onChange={(e) => update({ booking: { ...venue.booking, url: e.target.value, enabled: true } })}
+                placeholder="https://..."
               />
             </Field>
             <Field label="Подпись под кнопкой">
