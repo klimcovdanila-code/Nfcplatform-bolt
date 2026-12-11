@@ -240,7 +240,7 @@ export function EditorPage({ onSignOut, onMenu }: EditorPageProps) {
               </span>
             )}
             <button
-              onClick={() => navigate(`/venues/${venue.id}/preview`)}
+              onClick={() => navigate(`/venues/${venue.id}/preview`, { state: { draft: venue } })}
               className="flex items-center gap-2 rounded-xl border border-ink-200 px-3 py-2 text-sm font-semibold text-ink-600 transition-colors hover:border-ink-300 hover:text-ink-900"
             >
               <Eye size={15} />
