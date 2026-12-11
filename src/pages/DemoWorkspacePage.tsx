@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { PublicPage } from '@/components/PublicPage';
+import { BlockEditor } from '@/pages/EditorPage';
 import { LogoPicker } from '@/components/LogoPicker';
 import { TemplateGallery } from '@/components/TemplateGallery';
 import { BackgroundGallery } from '@/components/BackgroundGallery';
@@ -37,6 +38,7 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
   const [editorTab, setEditorTab] = useState<EditorTab>('basic');
   const [contentTab, setContentTab] = useState<BlockType>('wifi');
   const [view, setView] = useState<'editor' | 'preview'>('editor');
+  const [openBlock, setOpenBlock] = useState<BlockType | null>(null);
   const isPartnerMode = mode === 'partner';
 
   const updateVenue = (patch: Partial<Venue>) => setVenue(current => ({ ...current, ...patch }));
@@ -153,11 +155,28 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
                     <div><h2 className="font-extrabold">Блоки страницы</h2><p className="mt-1 text-xs text-ink-400">Включайте и отключайте разделы, чтобы увидеть, как изменится страница гостя.</p></div>
                     {(Object.entries(BLOCKS) as [BlockType, typeof BLOCKS[BlockType]][]).map(([key, item]) => {
                       const Icon = item.icon;
-                      return <label key={key} className="flex cursor-pointer items-center gap-3 rounded-xl border border-ink-100 p-3 hover:bg-ink-50">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-50 text-primary-700"><Icon size={18}/></span>
-                        <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-ink-800">{item.label}</span><span className="mt-0.5 block text-xs text-ink-400">{item.description}</span></span>
-                        <input type="checkbox" checked={Boolean(venue.blocks[key])} onChange={e => setBlock(key, e.target.checked)} className="size-4 accent-primary-600"/>
-                      </label>;
+                      const enabled = Boolean(venue.blocks[key]);
+                      return (
+                        <div key={key} className="flex items-center gap-3 rounded-xl border border-white/10 p-2.5">
+                          <button
+                            type="button"
+                            disabled={!enabled}
+                            onClick={() => setOpenBlock(key)}
+                            aria-label={enabled ? `Настроить блок: ${item.label}` : `Сначала включите блок: ${item.label}`}
+                            className="nexo-demo-block-edit-button flex min-w-0 flex-1 items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45"
+                          >
+                            <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-[#abff84]"><Icon size={18}/></span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-sm font-semibold text-[#fffce1]">{item.label}</span>
+                              <span className="mt-0.5 block text-xs text-[#aaa99d]">{item.description}</span>
+                            </span>
+                            <span className="shrink-0 text-[11px] font-semibold text-[#abff84]">{enabled ? 'Настроить' : 'Выключено'}</span>
+                          </button>
+                          <label className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg" aria-label={`Включить блок: ${item.label}`}>
+                            <input type="checkbox" checked={enabled} onChange={e => setBlock(key, e.target.checked)} className="size-4 accent-primary-600"/>
+                          </label>
+                        </div>
+                      );
                     })}
                   </div>
                 )}
@@ -224,7 +243,8 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
             <aside className="nexo-demo-preview space-y-3 xl:sticky xl:top-24">
               <div className="rounded-2xl border border-ink-100 bg-white p-3 shadow-card">
                 <div className="mb-3 flex items-center justify-between gap-2"><p className="text-sm font-extrabold">Как увидит гость</p><span className="text-[10px] font-bold uppercase tracking-wide text-ink-400">Preview</span></div>
-                <div className="nexo-demo-preview-frame max-h-[720px] overflow-y-auto rounded-xl"><PublicPage venue={venue}/></div>
+                <div className="nexo-demo-preview-frame pointer-events-none max-h-[720px] overflow-y-auto rounded-xl"><PublicPage venue={venue}/></div>
+                <p className="mt-2 text-xs leading-relaxed text-[#aaa99d]">Чтобы изменить телефон, ссылку или другую кнопку, откройте вкладку «Блоки» и нажмите «Настроить» у нужного раздела.</p>
                 <button onClick={() => setView('preview')} className="mt-3 w-full rounded-xl bg-ink-900 px-4 py-2.5 text-sm font-semibold text-white"><Eye size={15} className="mr-1 inline"/>Полный предпросмотр</button>
               </div>
             </aside>
@@ -239,6 +259,12 @@ export function DemoWorkspacePage({ mode }: { mode: DemoMode }) {
 
         <p className="text-center text-xs leading-relaxed text-ink-400">Данные этой песочницы хранятся только в состоянии открытой страницы и сбрасываются при перезагрузке. Здесь нет сохранения, создания заведений, публикации или генерации NFC-ссылок.</p>
       </div>
+      <BlockEditor
+        venue={venue}
+        block={openBlock}
+        onClose={() => setOpenBlock(null)}
+        update={updateVenue}
+      />
     </main>
   );
 }

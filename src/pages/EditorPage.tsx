@@ -695,7 +695,7 @@ function ServiceLinksEditor({
   );
 }
 
-function BlockEditor({
+export function BlockEditor({
   venue, block, onClose, update,
 }: {
   venue: Venue;

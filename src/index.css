@@ -476,6 +476,21 @@
 }
 
 
+/* Demo block settings: keep touch, hover and active feedback dark instead of flashing white. */
+.nexo-demo .nexo-demo-block-edit-button,
+.nexo-demo .nexo-demo-block-edit-button:hover,
+.nexo-demo .nexo-demo-block-edit-button:active,
+.nexo-demo .nexo-demo-block-edit-button:focus {
+  background: transparent !important;
+  color: var(--color-surface-cream) !important;
+  -webkit-tap-highlight-color: transparent;
+}
+.nexo-demo .nexo-demo-block-edit-button:hover,
+.nexo-demo .nexo-demo-block-edit-button:active,
+.nexo-demo .nexo-demo-block-edit-button:focus-visible {
+  background: rgba(255,252,225,.06) !important;
+}
+
 /* Primary actions in the authenticated app are links as well as buttons.
    Keep the same NEXO lime/dark contrast for both element types. */
 .nexo-app a[class~="bg-ink-900"],
