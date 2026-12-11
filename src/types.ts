@@ -41,6 +41,7 @@ export interface MenuConfig {
 export interface BookingConfig {
   enabled: boolean;
   phone: string;
+  url?: string;
   note: string;
 }
 
