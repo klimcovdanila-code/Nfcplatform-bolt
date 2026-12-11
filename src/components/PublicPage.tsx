@@ -220,7 +220,19 @@ export function PublicPage({ venue, preview }: { venue: Venue; preview?: boolean
             <section className={card}>
               <h2 className={`font-bold ${heading}`}>Онлайн-запись</h2>
               {venue.booking.note && <p className={`mt-1 text-sm leading-relaxed ${muted}`}>{venue.booking.note}</p>}
-              {venue.booking.phone && (
+              {safeExternalUrl(venue.booking.url) ? (
+                <a
+                  href={safeExternalUrl(venue.booking.url)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => recordClick('booking_link', 'Записаться онлайн')}
+                  className="mt-3 flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold text-white"
+                  style={{ backgroundColor: b.accentColor }}
+                >
+                  <ExternalLink size={16} />
+                  Записаться онлайн
+                </a>
+              ) : venue.booking.phone && (
                 <a
                   href={`tel:${venue.booking.phone}`}
                   onClick={() => recordClick('booking_phone', 'Записаться по телефону')}
