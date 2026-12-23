@@ -113,7 +113,7 @@ export function FaqPage({ onSignOut, onMenu, accountType }: Props) {
                 <div className="grid size-9 place-items-center rounded-xl bg-primary-50 text-primary-700">
                   <Icon size={18} />
                 </div>
-                <h3 className="text-base font-extrabold tracking-tight">{title}</h3>
+                <h3 className="text-base font-extrabold tracking-tight text-ink-900">{title}</h3>
               </div>
               <div className="divide-y divide-ink-100">
                 {items.map(({ question, answer }) => (
