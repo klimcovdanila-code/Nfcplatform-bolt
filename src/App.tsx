@@ -123,6 +123,13 @@ function AppContent() {
 
   if (!isSupabaseConfigured) return <ConfigErrorScreen />;
 
+  // Show the sign-in screen immediately on the public root route. Session
+  // restoration runs in the background and must not blank the first visit
+  // when the auth service is slow or unreachable on mobile networks.
+  if (session === undefined && (pathname === '/' || pathname === '/account')) {
+    return <AuthPage />;
+  }
+
   if (session === undefined) {
     return <div className="min-h-screen grid place-items-center bg-[#0e100f] text-[#fffce1]"><div className="flex flex-col items-center gap-3 text-[#7c7c6f]" role="status" aria-live="polite"><div className="size-8 rounded-full border border-white/15 border-t-[#abff84] animate-spin"/><p className="text-sm">Подключаемся к аккаунту…</p></div></div>;
   }
