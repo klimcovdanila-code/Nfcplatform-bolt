@@ -2,26 +2,27 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import type { User } from '@supabase/supabase-js';
 
-import { Sidebar } from '@/components/Sidebar';
-import { ConfigErrorScreen } from '@/components/ConfigErrorScreen';
-import { AuthPage, PasswordRecoveryPage } from '@/pages/AuthPage';
-import { DashboardPage } from '@/pages/DashboardPage';
-import { VenuesPage } from '@/pages/VenuesPage';
-import { NewVenuePage } from '@/pages/NewVenuePage';
-import { TemplatesPage } from '@/pages/TemplatesPage';
-import { NfcPage } from '@/pages/NfcPage';
-import { LandingPage } from '@/pages/LandingPage';
-import { EditorPage } from '@/pages/EditorPage';
-import { PreviewPage } from '@/pages/PreviewPage';
-import { UsersPage } from '@/pages/UsersPage';
+const Sidebar = lazy(() => import('@/components/Sidebar').then(m => ({ default: m.Sidebar })));
+const ConfigErrorScreen = lazy(() => import('@/components/ConfigErrorScreen').then(m => ({ default: m.ConfigErrorScreen })));
+const AuthPage = lazy(() => import('@/pages/AuthPage').then(m => ({ default: m.AuthPage })));
+const PasswordRecoveryPage = lazy(() => import('@/pages/AuthPage').then(m => ({ default: m.PasswordRecoveryPage })));
+const DashboardPage = lazy(() => import('@/pages/DashboardPage').then(m => ({ default: m.DashboardPage })));
+const VenuesPage = lazy(() => import('@/pages/VenuesPage').then(m => ({ default: m.VenuesPage })));
+const NewVenuePage = lazy(() => import('@/pages/NewVenuePage').then(m => ({ default: m.NewVenuePage })));
+const TemplatesPage = lazy(() => import('@/pages/TemplatesPage').then(m => ({ default: m.TemplatesPage })));
+const NfcPage = lazy(() => import('@/pages/NfcPage').then(m => ({ default: m.NfcPage })));
+const LandingPage = lazy(() => import('@/pages/LandingPage').then(m => ({ default: m.LandingPage })));
+const EditorPage = lazy(() => import('@/pages/EditorPage').then(m => ({ default: m.EditorPage })));
+const PreviewPage = lazy(() => import('@/pages/PreviewPage').then(m => ({ default: m.PreviewPage })));
+const UsersPage = lazy(() => import('@/pages/UsersPage').then(m => ({ default: m.UsersPage })));
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
-import { PublicVenuePage } from '@/pages/PublicVenuePage';
-import { FaqPage } from '@/pages/FaqPage';
-import { PublicHomePage } from '@/pages/PublicHomePage';
-import { DemoWorkspacePage } from '@/pages/DemoWorkspacePage';
-import { AccountPage } from '@/pages/AccountPage';
-import { OwnerVenueAnalyticsPage } from '@/pages/OwnerVenueAnalyticsPage';
-import { PartnerSalesPage } from '@/pages/PartnerSalesPage';
+const PublicVenuePage = lazy(() => import('@/pages/PublicVenuePage').then(m => ({ default: m.PublicVenuePage })));
+const FaqPage = lazy(() => import('@/pages/FaqPage').then(m => ({ default: m.FaqPage })));
+const PublicHomePage = lazy(() => import('@/pages/PublicHomePage').then(m => ({ default: m.PublicHomePage })));
+const DemoWorkspacePage = lazy(() => import('@/pages/DemoWorkspacePage').then(m => ({ default: m.DemoWorkspacePage })));
+const AccountPage = lazy(() => import('@/pages/AccountPage').then(m => ({ default: m.AccountPage })));
+const OwnerVenueAnalyticsPage = lazy(() => import('@/pages/OwnerVenueAnalyticsPage').then(m => ({ default: m.OwnerVenueAnalyticsPage })));
+const PartnerSalesPage = lazy(() => import('@/pages/PartnerSalesPage').then(m => ({ default: m.PartnerSalesPage })));
 const GuestAudienceChoicePage = lazy(() => import('@/pages/GuestAudiencePage').then(module => ({ default: module.GuestAudienceChoicePage })));
 const GuestAudiencePage = lazy(() => import('@/pages/GuestAudiencePage').then(module => ({ default: module.GuestAudiencePage })));
 
@@ -40,7 +41,7 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  return <BrowserRouter><ScrollToTop /><AppContent /></BrowserRouter>;
+  return <BrowserRouter><ScrollToTop /><Suspense fallback={<GuestPageFallback />}><AppContent /></Suspense></BrowserRouter>;
 }
 
 function AppContent() {
