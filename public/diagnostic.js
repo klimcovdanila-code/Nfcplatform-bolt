@@ -13,6 +13,12 @@
     const node = document.querySelector('#errors pre');
     if (node) node.textContent = errors.length ? errors.join('\n') : 'Ошибок JavaScript/CSP не зарегистрировано.';
   };
+  const collectMatches = (source, expression) => {
+    const matches = [];
+    let match;
+    while ((match = expression.exec(source)) !== null) matches.push(match);
+    return matches;
+  };
   const timeoutFetch = async (url, timeoutMs) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -66,8 +72,8 @@
       return;
     }
 
-    const scriptTags = Array.from(html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi));
-    const styleTags = Array.from(html.matchAll(/<link\b[^>]*\brel=["']stylesheet["'][^>]*\bhref=["']([^"']+)["'][^>]*>/gi));
+    const scriptTags = collectMatches(html, /<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi);
+    const styleTags = collectMatches(html, /<link\b[^>]*\brel=["']stylesheet["'][^>]*\bhref=["']([^"']+)["'][^>]*>/gi);
     const assets = scriptTags.map(match => match[1]).filter(src => /\.m?js(?:\?|$)/i.test(src));
     const styles = styleTags.map(match => match[1]).filter(Boolean);
     const checks = [];
