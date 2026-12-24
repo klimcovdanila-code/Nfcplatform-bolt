@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Building2, CreditCard, Handshake, Layers3, Nfc, Sparkles, Check } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
+import InteractiveNexoCard from '@/components/InteractiveNexoCard';
 
 type Audience = 'owner' | 'partner';
 
@@ -42,14 +43,9 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
               <a href="#advantages" className="inline-flex items-center rounded-full border border-white/15 px-6 py-3.5 text-sm text-[#fffce1] hover:border-white/35">Почему NEXO</a>
             </div>
           </div>
-          <div className="relative rounded-[28px] border border-white/10 bg-[#151815] p-8 sm:p-10">
-            <div className="flex items-center justify-between text-xs uppercase tracking-[.18em] text-[#77786e]"><span>NEXO / NFC</span><Nfc size={20} className="text-[#abff84]"/></div>
-            <div className="my-12 flex aspect-[1.55] flex-col justify-between rounded-2xl border border-white/15 bg-gradient-to-br from-[#292d28] to-[#101210] p-6 shadow-[0_30px_90px_rgba(0,0,0,.35)]">
-              <span className="text-xs tracking-[.2em] text-[#a7a695]">YOUR BUSINESS</span>
-              <span className="text-5xl font-semibold tracking-[-.08em]">TAP<span className="text-[#abff84]">.</span></span>
-              <span className="text-[10px] tracking-[.2em] text-[#a7a695]">DIGITAL EXPERIENCE</span>
-            </div>
-            <p className="text-sm leading-relaxed text-[#a7a695]">Одна физическая карта — удобный вход в цифровое пространство вашего заведения.</p>
+          <div className="rounded-[28px] border border-white/10 bg-[#151815] p-5 sm:p-8">
+            <InteractiveNexoCard />
+            <p className="mx-auto mt-5 max-w-sm text-center text-sm leading-relaxed text-[#a7a695]">Одна физическая табличка — отзывы, чаевые, контакты и соцсети в одном касании.</p>
           </div>
         </section>
         <section id="advantages" className="border-t border-white/10 bg-[#121512]">
