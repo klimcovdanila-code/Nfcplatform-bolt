@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import type { User } from '@supabase/supabase-js';
 
@@ -22,7 +22,16 @@ import { DemoWorkspacePage } from '@/pages/DemoWorkspacePage';
 import { AccountPage } from '@/pages/AccountPage';
 import { OwnerVenueAnalyticsPage } from '@/pages/OwnerVenueAnalyticsPage';
 import { PartnerSalesPage } from '@/pages/PartnerSalesPage';
-import { GuestAudienceChoicePage, GuestAudiencePage } from '@/pages/GuestAudiencePage';
+const GuestAudienceChoicePage = lazy(() => import('@/pages/GuestAudiencePage').then(module => ({ default: module.GuestAudienceChoicePage })));
+const GuestAudiencePage = lazy(() => import('@/pages/GuestAudiencePage').then(module => ({ default: module.GuestAudiencePage })));
+
+function GuestPageFallback() {
+  return (
+    <main className="grid min-h-screen place-items-center bg-[#0e100f] text-[#fffce1]">
+      <p className="text-sm text-[#a7a695]" role="status" aria-live="polite">Открываем страницу…</p>
+    </main>
+  );
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -111,9 +120,9 @@ function AppContent() {
     return <Routes>
       <Route path="/" element={<AuthPage />} />
       <Route path="/account" element={<AuthPage />} />
-      <Route path="/guest/choose" element={<GuestAudienceChoicePage />} />
-      <Route path="/guest/owner" element={<GuestAudiencePage audience="owner" />} />
-      <Route path="/guest/partner" element={<GuestAudiencePage audience="partner" />} />
+      <Route path="/guest/choose" element={<Suspense fallback={<GuestPageFallback />}><GuestAudienceChoicePage /></Suspense>} />
+      <Route path="/guest/owner" element={<Suspense fallback={<GuestPageFallback />}><GuestAudiencePage audience="owner" /></Suspense>} />
+      <Route path="/guest/partner" element={<Suspense fallback={<GuestPageFallback />}><GuestAudiencePage audience="partner" /></Suspense>} />
       <Route path="/partner-demo" element={<Navigate to="/account" replace />} />
       <Route path="/faq" element={<Navigate to="/advertising/faq" replace />} />
       <Route path="/demo" element={<Navigate to="/advertising/demo" replace />} />
