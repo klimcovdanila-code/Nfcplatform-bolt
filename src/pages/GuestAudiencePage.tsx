@@ -57,7 +57,7 @@ function InteractiveNexoCard() {
                 <p className="mt-2 text-[10px] leading-tight text-[#fffce1] sm:text-xs">Приложите<br/>телефон</p>
               </div>
               <div className="text-center">
-                <div className="mx-auto grid aspect-square w-full max-w-[112px] grid-cols-17 gap-[1px] rounded-md bg-white p-1.5 sm:max-w-[126px]">
+                <div className="mx-auto grid aspect-square w-full max-w-[112px] gap-[1px] rounded-md bg-white p-1.5 sm:max-w-[126px]" style={{ gridTemplateColumns: "repeat(17,minmax(0,1fr))" }}>
                   {qrPattern.join('').split('').map((cell, index) => <span key={index} className={cell === '1' ? 'bg-[#111]' : 'bg-white'} />)}
                 </div>
                 <p className="mt-2 text-[9px] leading-tight text-[#fffce1] sm:text-[10px]">Или отсканируйте QR-код</p>
