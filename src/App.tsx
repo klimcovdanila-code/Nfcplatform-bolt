@@ -47,12 +47,13 @@ function AppContent() {
   const { pathname } = useLocation();
   const isPublicVenue = pathname.startsWith('/p/');
   const isAdvertisingSite = pathname === '/advertising' || pathname.startsWith('/advertising/');
+  const isGuestAudienceRoute = pathname === '/guest/choose' || pathname === '/guest/owner' || pathname === '/guest/partner';
   const [session, setSession] = useState<User | null | undefined>(undefined);
   const [passwordRecovery, setPasswordRecovery] = useState(false);
   const [accountType, setAccountType] = useState('Определяем тип кабинета…');
 
   useEffect(() => {
-    if (isPublicVenue || isAdvertisingSite || !isSupabaseConfigured) return;
+    if (isPublicVenue || isAdvertisingSite || isGuestAudienceRoute || !isSupabaseConfigured) return;
     let mounted = true;
     const startupTimeout = window.setTimeout(() => {
       if (mounted) setSession(null);
@@ -78,7 +79,7 @@ function AppContent() {
       window.clearTimeout(startupTimeout);
       sub.subscription.unsubscribe();
     };
-  }, [isPublicVenue, isAdvertisingSite]);
+  }, [isPublicVenue, isAdvertisingSite, isGuestAudienceRoute]);
 
   useEffect(() => {
     if (!session) { setAccountType(''); return; }
@@ -105,6 +106,17 @@ function AppContent() {
       <Route path="/advertising/demo" element={<DemoWorkspacePage mode="advertising" />} />
       <Route path="/advertising/faq" element={<FaqPage onMenu={() => undefined} onSignOut={() => undefined} accountType="Гость" />} />
       <Route path="*" element={<Navigate to="/advertising" replace />} />
+    </Routes>;
+  }
+
+  // Public guest pages must never wait for Supabase auth/session restoration.
+  // They are informational landing pages and do not require a logged-in user.
+  if (isGuestAudienceRoute) {
+    return <Routes>
+      <Route path="/guest/choose" element={<Suspense fallback={<GuestPageFallback />}><GuestAudienceChoicePage /></Suspense>} />
+      <Route path="/guest/owner" element={<Suspense fallback={<GuestPageFallback />}><GuestAudiencePage audience="owner" /></Suspense>} />
+      <Route path="/guest/partner" element={<Suspense fallback={<GuestPageFallback />}><GuestAudiencePage audience="partner" /></Suspense>} />
+      <Route path="*" element={<Navigate to="/guest/choose" replace />} />
     </Routes>;
   }
 
