@@ -1,7 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AppErrorBoundary } from './components/AppErrorBoundary.tsx';
-import GuestApp from './GuestApp.tsx';
 import './index.css';
 
 const rootElement = document.getElementById('root');
@@ -12,7 +11,6 @@ if (!rootElement) {
 
 const root = createRoot(rootElement);
 const isPublicGuestRoute =
-  window.location.pathname === '/' ||
   window.location.pathname === '/guest/choose' ||
   window.location.pathname === '/guest/owner' ||
   window.location.pathname === '/guest/partner';
@@ -20,9 +18,11 @@ const isPublicGuestRoute =
 async function bootstrap() {
   // Public guest pages have a separate entry point. This deliberately avoids
   // importing App.tsx (and therefore the Supabase auth client) on those routes.
-  const App = isPublicGuestRoute
-    ? GuestApp
-    : (await import('./App.tsx')).default;
+  const appModule = isPublicGuestRoute
+    ? await import('./GuestApp.tsx')
+    : await import('./App.tsx');
+
+  const App = appModule.default;
   root.render(
     <StrictMode>
       <AppErrorBoundary>
