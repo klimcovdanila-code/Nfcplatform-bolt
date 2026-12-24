@@ -13,4 +13,9 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
+  build: {
+    // Support older iPhone Safari / embedded WebKit engines. The default
+    // Vite 7 baseline excludes Safari versions before 16.4.
+    target: 'safari12.1',
+  },
 });
