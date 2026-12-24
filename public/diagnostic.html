@@ -4,37 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <title>NEXO — диагностика загрузки</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:24px;background:#0e100f;color:#fffce1;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:680px;margin:0 auto}h1{font-size:25px}p{color:#b9bbad}.item{margin:12px 0;padding:14px;border:1px solid #44483e;border-radius:12px;background:#151815}.ok{color:#abff84}.bad{color:#ff8c8c}code,pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#c6c8ba}button{padding:12px 16px;border:0;border-radius:999px;background:#abff84;color:#111;font-weight:700}
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:24px;background:#0e100f;color:#fffce1;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:680px;margin:0 auto}h1{font-size:25px}p{color:#b9bbad}.item{margin:12px 0;padding:14px;border:1px solid #44483e;border-radius:12px;background:#151815}.ok{color:#abff84}.bad{color:#ff8c8c}code,pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#c6c8ba}button{padding:12px 16px;margin:4px 8px 4px 0;border:0;border-radius:999px;background:#abff84;color:#111;font-weight:700}
 </style>
+<script src="/diagnostic.js" defer></script>
 </head>
 <body><main>
 <div class="ok">NEXO · ТЕХНИЧЕСКАЯ ПРОВЕРКА</div>
 <h1>Проверка загрузки на устройстве</h1>
-<p>Эта страница не запускает приложение NEXO и не подключается к Supabase. Она проверяет только браузер, JavaScript и доступность файлов сайта.</p>
-<div id="html" class="item"><b>1. HTML</b><div class="ok">Загружен — вы видите эту страницу.</div></div>
-<div id="js" class="item"><b>2. JavaScript</b><div class="ok">Выполняется.</div></div>
+<p>Страница не запускает приложение и не подключается к Supabase. Она проверяет загрузку HTML и файлов приложения в этом браузере.</p>
+<div id="html" class="item"><b>1. HTML</b><div class="ok">Страница открыта.</div></div>
+<div id="js" class="item"><b>2. JavaScript диагностики</b><div>Ожидание запуска…</div></div>
 <div id="css" class="item"><b>3. CSS</b><div>Проверка…</div></div>
-<div id="asset" class="item"><b>4. Главный JS-файл приложения</b><div>Проверка…</div></div>
-<div id="ua" class="item"><b>5. Устройство и браузер</b><pre></pre></div>
-<div id="errors" class="item"><b>Ошибки страницы</b><pre>Пока нет.</pre></div>
-<p><button onclick="location.reload()">Повторить проверку</button></p>
-<p class="ok">Код проверки: NEXO-DIAG-20261224-A</p>
+<div id="home" class="item"><b>4. Главная страница</b><div>Проверка…</div></div>
+<div id="asset" class="item"><b>5. Файлы приложения</b><div>Поиск и проверка…</div></div>
+<div id="ua" class="item"><b>6. Устройство и браузер</b><pre>Сбор сведений…</pre></div>
+<div id="errors" class="item"><b>Ошибки браузера и CSP</b><pre>Сбор…</pre></div>
+<p><button id="retry" type="button">Повторить проверку</button><button id="copy" type="button">Скопировать отчёт</button></p>
+<p class="ok">Код проверки: NEXO-DIAG-20261224-B</p>
 </main>
-<script>
-(function(){
-const set=(id,html)=>{document.querySelector('#'+id+' div').innerHTML=html};
-set('css',getComputedStyle(document.body).backgroundColor==='rgb(14, 16, 15)'?'<span class="ok">CSS применён.</span>':'<span class="bad">CSS не применён или изменён.</span>');
-document.querySelector('#ua pre').textContent=navigator.userAgent+'\nЯзык: '+navigator.language+'\nЭкран: '+screen.width+'×'+screen.height+'\nURL: '+location.href;
-const errors=[];
-function showErrors(){document.querySelector('#errors pre').textContent=errors.length?errors.join('\n'):'Ошибок JavaScript не зарегистрировано.'}
-addEventListener('error',e=>{errors.push('JS: '+(e.message||'ошибка')+' '+(e.filename||''));showErrors()});
-addEventListener('unhandledrejection',e=>{errors.push('Promise: '+String(e.reason));showErrors()});
-fetch('/assets/index-DN661GJg.js?diag=20261224',{cache:'no-store'}).then(r=>{
-set('asset',(r.ok?'<span class="ok">HTTP '+r.status+' — файл доступен.</span>':'<span class="bad">HTTP '+r.status+' — файл недоступен.</span>')+'<br>Тип: '+(r.headers.get('content-type')||'не указан'));
-}).catch(e=>{set('asset','<span class="bad">Ошибка запроса: '+String(e)+'</span>')});
-showErrors();
-})();
-</script>
 </body></html>
