@@ -62,9 +62,9 @@ export function PublicHomePage() {
             а бизнес получает удобную точку входа к меню, услугам, отзывам и контактам.
           </p>
           <div className="nexo-marketing-actions">
-            <Link to="/advertising/demo" className="nexo-outline-cta nexo-outline-cta--green">
+            <a href="/advertising/demo" className="nexo-outline-cta nexo-outline-cta--green">
               Посмотреть демо <ArrowRight size={16} />
-            </Link>
+            </a>
             <a href="#steps" className="nexo-outline-cta">Как стать партнёром</a>
           </div>
           <div className="nexo-marketing-note">
@@ -123,9 +123,9 @@ export function PublicHomePage() {
           <p className="nexo-marketing-disclaimer">
             Оптовые цены и индивидуальные условия обсуждаются напрямую. Стоимость закупки не публикуется на открытой площадке.
           </p>
-          <Link to="/advertising/demo" className="nexo-outline-cta nexo-outline-cta--green mt-8">
+          <a href="/advertising/demo" className="nexo-outline-cta nexo-outline-cta--green mt-8">
             Открыть демо-редактор <ArrowRight size={16} />
-          </Link>
+          </a>
         </div>
       </section>
 
@@ -136,7 +136,7 @@ export function PublicHomePage() {
             <p className="mt-3 max-w-sm text-sm text-[#7c7c6f]">NEXO — NFC-карты и цифровые страницы для бизнеса</p>
           </div>
           <nav className="nexo-marketing-footer-links" aria-label="Дополнительная навигация">
-            <Link to="/advertising/demo">Демо продукта</Link>
+            <a href="/advertising/demo">Демо продукта</a>
             <Link to="/advertising/faq">FAQ</Link>
             <Link to="/account">Личный кабинет</Link>
           </nav>
