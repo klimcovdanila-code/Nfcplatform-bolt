@@ -44,8 +44,8 @@ function InteractiveNexoCard() {
         >
           <div className="absolute inset-0 rounded-[26px] border border-white/20 bg-[#090b09] shadow-[0_35px_70px_rgba(0,0,0,.55),inset_0_1px_1px_rgba(255,255,255,.2)]" style={{ transform: 'translateZ(-2px)' }} />
           <div className="absolute inset-0 overflow-hidden rounded-[26px] border border-white/20 bg-[linear-gradient(145deg,#242824_0%,#101310_58%,#080a08_100%)] p-5 shadow-[0_24px_60px_rgba(0,0,0,.5),inset_0_1px_0_rgba(255,255,255,.22)] sm:p-6" style={{ backfaceVisibility: 'hidden', transform: 'translateZ(2px)' }}>
-            <div className="flex items-center justify-between text-[9px] uppercase tracking-[.2em] text-[#aaa99a] sm:text-[10px]">
-              <span>NFC · DIGITAL EXPERIENCE</span><Nfc size={20} className="text-[#abff84]" />
+            <div className="flex items-center justify-end text-[9px] uppercase tracking-[.2em] text-[#aaa99a] sm:text-[10px]">
+              <Nfc size={20} className="text-[#abff84]" />
             </div>
             <div className="mt-5 grid grid-cols-[1fr_.82fr] items-center gap-3">
               <div className="text-center">
