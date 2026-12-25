@@ -199,7 +199,7 @@ export function AuthPage() {
 
           <div className="mt-7 border-t border-white/10 pt-5">
             <p className="text-sm text-[#7c7c6f]">Доступ выдаёт администратор платформы.</p>
-            <button type="button" onClick={() => navigate("/guest/choose")} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3.5 text-sm font-medium text-[#fffce1] transition hover:border-[#abff84]/50 hover:text-[#abff84]">Войти без авторизации <ArrowRight size={16}/></button>
+            <button type="button" onClick={() => navigate("/guest/choose")} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3.5 text-sm font-medium text-[#fffce1] transition hover:border-[#abff84]/50 hover:text-[#abff84]">Войти без регистрации <ArrowRight size={16}/></button>
           </div>
         </div>
       </section>
