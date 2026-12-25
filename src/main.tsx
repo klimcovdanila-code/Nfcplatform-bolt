@@ -11,7 +11,6 @@ if (!rootElement) {
 
 const root = createRoot(rootElement);
 const isPublicGuestRoute =
-  window.location.pathname === '/' ||
   window.location.pathname === '/guest/choose' ||
   window.location.pathname === '/guest/owner' ||
   window.location.pathname === '/guest/partner';
