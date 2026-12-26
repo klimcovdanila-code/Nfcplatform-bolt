@@ -122,7 +122,7 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
           </div>
           <div className="rounded-[28px] border border-white/10 bg-[#151815] p-5 sm:p-8">
             <div className="mx-auto w-full max-w-[560px] overflow-hidden rounded-[28px] border border-white/15 bg-[#050505] shadow-[0_30px_80px_rgba(0,0,0,.45)]">
-              <img src="/images/nexo-card-graphite.webp" alt="Дизайн NFC-карты NEXO Graphite" width="1280" height="1229" loading="eager" decoding="async" fetchPriority="high" className="block h-auto w-full object-contain" />
+              <img src="/images/nexo-card-graphite-v2.webp" alt="Дизайн NFC-карты NEXO Graphite" width="1280" height="1229" loading="eager" decoding="async" fetchPriority="high" className="block h-auto w-full object-contain" />
             </div>
             <p className="mx-auto mt-5 max-w-sm text-center text-sm leading-relaxed text-[#a7a695]">Одна физическая табличка — отзывы, чаевые, контакты и соцсети в одном касании.</p>
           </div>
@@ -186,7 +186,7 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
               <button type="button" key={design.name} onClick={() => setSelectedDesign(index)} className={'rounded-2xl border p-3 text-left transition ' + (selectedDesign === index ? 'border-[#abff84]' : 'border-white/10 hover:border-white/30')}>
                 {design.name === 'Graphite' ? (
                   <div className="relative aspect-square w-full overflow-hidden rounded-[1.35rem] border border-white/30 bg-black shadow-[0_18px_38px_rgba(0,0,0,.42)]">
-                    <img src="/images/nexo-card-graphite.webp" alt="Оригинальный дизайн NFC-карты NEXO Graphite" className="block h-full w-full object-contain" width="1280" height="1229" loading="eager" decoding="sync" fetchPriority="high" />
+                    <img src="/images/nexo-card-graphite-v2.webp" alt="Оригинальный дизайн NFC-карты NEXO Graphite" className="block h-full w-full object-contain" width="1280" height="1229" loading="eager" decoding="sync" fetchPriority="high" />
                   </div>
                 ) : (
                 <div className={'relative aspect-square w-full overflow-hidden rounded-[1.35rem] border border-white/30 p-4 shadow-[0_18px_38px_rgba(0,0,0,.42),inset_0_1px_1px_rgba(255,255,255,.28)] sm:p-5 ' + design.style + ' ' + design.ink}>
