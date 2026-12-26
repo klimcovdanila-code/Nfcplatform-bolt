@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BadgeCheck, Building2, CreditCard, Handshake, Layers3, Nfc, Sparkles, Check } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Building2, CreditCard, Handshake, Layers3, Nfc, Sparkles, Check, Star, HandCoins, Phone, Globe } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import InteractiveNexoCard from '@/components/InteractiveNexoCard';
 
@@ -115,7 +115,32 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
           <div id="partner-card-designs" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {cardDesigns.map((design,index)=>(
               <button type="button" key={design.name} onClick={() => setSelectedDesign(index)} className={'rounded-2xl border p-3 text-left transition ' + (selectedDesign === index ? 'border-[#abff84]' : 'border-white/10 hover:border-white/30')}>
-                <div className={'relative flex aspect-[1.58] flex-col justify-between overflow-hidden rounded-xl p-5 ' + design.style + ' ' + design.ink}><span className="text-[9px] tracking-[.24em] opacity-70">NFC · CONTACTLESS</span><span className="text-2xl font-semibold tracking-[-.06em]">{design.mark}<span className="text-[#abff84]">.</span></span><span className="flex items-center justify-between text-[9px] tracking-[.18em] opacity-70"><span>{design.name.toUpperCase()}</span><Nfc size={17}/></span></div>
+                <div className={'relative flex aspect-[1.58] flex-col overflow-hidden rounded-xl p-3 sm:p-4 ' + design.style + ' ' + design.ink}>
+                  <div className="pointer-events-none absolute inset-0 opacity-20" style={{backgroundImage:'linear-gradient(135deg,rgba(255,255,255,.22),transparent 42%,rgba(0,0,0,.2))'}}/>
+                  <div className="relative flex min-h-0 flex-1 items-center gap-2">
+                    <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
+                      <div className="grid size-10 place-items-center rounded-full border-2 border-current sm:size-14"><Nfc size={25}/></div>
+                      <span className="mt-1 text-[8px] font-medium leading-tight sm:text-[10px]">Приложите<br/>телефон</span>
+                    </div>
+                    <div className="h-4/5 w-px bg-current/40"/>
+                    <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
+                      <div className="grid aspect-square w-full max-w-[88px] grid-cols-9 gap-[1px] rounded-sm bg-white p-1 sm:max-w-[108px]">
+                        {Array.from({length:81},(_,i)=><span key={i} className={((i*7+i%5*3)%11<5 || [0,1,2,9,10,11,18,19,20,6,7,8,15,16,17,24,25,26,54,55,56,63,64,65,72,73,74,60,61,62,69,70,71,78,79,80].includes(i))?'bg-[#111]':'bg-white'}/>)}
+                      </div>
+                      <span className="mt-1 text-[7px] font-medium leading-tight sm:text-[9px]">Или отсканируйте<br/>QR-код</span>
+                    </div>
+                  </div>
+                  <div className="relative mt-2 border-t border-current/35 pt-1.5">
+                    <p className="text-center text-[8px] font-semibold uppercase tracking-[.16em] sm:text-[10px]">Всё нужное здесь</p>
+                    <div className="mt-1 grid grid-cols-4 gap-1 text-center">
+                      <div className="flex flex-col items-center gap-0.5"><Star size={12}/><span className="text-[6px] sm:text-[8px]">Отзывы</span></div>
+                      <div className="flex flex-col items-center gap-0.5"><HandCoins size={12}/><span className="text-[6px] sm:text-[8px]">Чаевые</span></div>
+                      <div className="flex flex-col items-center gap-0.5"><Phone size={12}/><span className="text-[6px] sm:text-[8px]">Контакты</span></div>
+                      <div className="flex flex-col items-center gap-0.5"><Globe size={12}/><span className="text-[6px] sm:text-[8px]">Соцсети</span></div>
+                    </div>
+                  </div>
+                  <div className="relative mt-1 flex items-center justify-between text-[7px] tracking-[.08em] sm:text-[8px]"><span>— Спасибо, что вы с нами! —</span><span className="font-bold tracking-[.16em]">NEXO<span className="text-[#abff84]">.</span></span></div>
+                </div>
                 <div className="flex items-center justify-between px-1 pt-3"><span><span className="block text-sm font-medium">{design.name}</span><span className="mt-1 block text-xs text-[#77786e]">{design.sub}</span></span>{selectedDesign === index && <span className="grid size-6 place-items-center rounded-full bg-[#abff84] text-[#11140f]"><Check size={14}/></span>}</div>
               </button>
             ))}
