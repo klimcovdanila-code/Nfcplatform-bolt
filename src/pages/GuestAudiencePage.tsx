@@ -147,7 +147,7 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
                       <span className="mt-2 text-[10px] font-medium leading-tight sm:text-xs">Приложите<br/>телефон</span>
                     </div>
                     <div className="flex flex-col items-center justify-center text-center">
-                      <div className="grid aspect-square w-full max-w-[150px] grid-cols-25 gap-[1px] rounded-md bg-white p-2 sm:max-w-[190px]">
+                      <div className="grid aspect-square w-full max-w-[150px] grid-cols-[repeat(25,minmax(0,1fr))] gap-[1px] rounded-md bg-white p-2 sm:max-w-[190px]">
                         {makeQrMatrix(index + 1).flatMap((row, y) => row.map((dark, x) => <span key={y * 25 + x} className={dark ? 'bg-[#111]' : 'bg-white'}/>))}
                       </div>
                       <span className="mt-2 text-[9px] font-medium leading-tight sm:text-xs">Или отсканируйте<br/>QR-код</span>
