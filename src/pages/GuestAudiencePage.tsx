@@ -6,6 +6,16 @@ import InteractiveNexoCard from '@/components/InteractiveNexoCard';
 
 type Audience = 'owner' | 'partner';
 
+const cardDesigns = [
+  { name: 'Graphite', sub: 'Матовый графит', style: 'bg-gradient-to-br from-[#4b504a] via-[#222722] to-[#0e100f]', ink: 'text-[#e7e8df]', mark: 'NEXO' },
+  { name: 'Ivory', sub: 'Светлый минимализм', style: 'bg-gradient-to-br from-[#fffce1] via-[#e6e2cf] to-[#b9b6a7]', ink: 'text-[#292b25]', mark: 'STUDIO' },
+  { name: 'Forest', sub: 'Глубокий зелёный', style: 'bg-gradient-to-br from-[#54765b] via-[#203b2b] to-[#102117]', ink: 'text-[#f1f5e9]', mark: 'NATURE' },
+  { name: 'Midnight', sub: 'Тёмный премиум', style: 'bg-gradient-to-br from-[#41404d] via-[#191923] to-[#09090e]', ink: 'text-[#e8e5f5]', mark: 'NOIR' },
+  { name: 'Ocean', sub: 'Насыщенный синий', style: 'bg-gradient-to-br from-[#5b7fa8] via-[#203b5a] to-[#0b1828]', ink: 'text-[#f1f5fb]', mark: 'AZURE' },
+  { name: 'Copper', sub: 'Тёплая бронза', style: 'bg-gradient-to-br from-[#b17a50] via-[#64402d] to-[#1a1511]', ink: 'text-[#f4e8da]', mark: 'ATELIER' },
+  { name: 'Lavender', sub: 'Мягкий лавандовый', style: 'bg-gradient-to-br from-[#e9e3f2] via-[#b5a8c9] to-[#655774]', ink: 'text-[#292435]', mark: 'LUMEN' },
+];
+
 const ownerBenefits = [
   { title: 'Больше повторных визитов', text: 'Оставьте гостю удобный способ вернуться к вашему меню, услугам и важным ссылкам.' },
   { title: 'Вся информация в одном месте', text: 'Меню, контакты, Wi-Fi, отзывы и другие полезные разделы собраны на цифровой странице.' },
@@ -59,7 +69,7 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
         </section>
         <section className="mx-auto grid max-w-[1180px] gap-8 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-20">
           <div><p className="text-xs uppercase tracking-[.2em] text-[#abff84]">Как это работает</p><h2 className="mt-4 text-3xl font-medium tracking-[-.04em] sm:text-4xl">Просто для вас и ваших гостей</h2><ol className="mt-8 space-y-5 text-sm text-[#a7a695]"><li><b className="mr-3 text-[#abff84]">01</b>Гость касается смартфоном NFC-карты.</li><li><b className="mr-3 text-[#abff84]">02</b>Открывается цифровая страница вашего заведения.</li><li><b className="mr-3 text-[#abff84]">03</b>Гость выбирает нужное действие: меню, контакты, отзывы и другое.</li></ol></div>
-          <div className="rounded-2xl border border-white/10 bg-[#151815] p-7 sm:p-9"><Building2 className="text-[#abff84]" size={24}/><h3 className="mt-5 text-xl font-medium">Подключение для владельцев</h3><p className="mt-3 text-sm leading-relaxed text-[#a7a695]">Здесь будет размещён контакт менеджера, который поможет подобрать карту, обсудить установку и запуск для вашего заведения.</p><div className="mt-6 rounded-xl border border-dashed border-white/15 px-4 py-4 text-xs text-[#77786e]">Контакт менеджера — добавим позже</div></div>
+          <div className="rounded-2xl border border-white/10 bg-[#151815] p-7 sm:p-9"><Building2 className="text-[#abff84]" size={24}/><h3 className="mt-5 text-xl font-medium">Подключение для владельцев</h3><p className="mt-3 text-sm leading-relaxed text-[#a7a695]">Здесь будет размещён контакт менеджера, который поможет подобрать карту, обсудить установку и запуск для вашего заведения.</p><div className="mt-6 rounded-xl border border-[#abff84]/20 bg-[#abff84]/[.04] px-4 py-4"><p className="text-xs text-[#77786e]">Менеджер NEXO в Telegram</p><a href="https://t.me/Nexonfcc" target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#abff84] hover:text-[#c1ff9f]">@Nexonfcc <ArrowRight size={14}/></a></div></div>
         </section>
         <footer className="border-t border-white/10 px-5 py-7 text-center text-xs text-[#77786e]">© {new Date().getFullYear()} NEXO · Цифровые страницы для бизнеса</footer>
       </main>
@@ -81,7 +91,7 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
             <p className="text-xs uppercase tracking-[.22em] text-[#abff84]">Партнёрская программа NEXO</p>
             <div className="mt-6 grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
               <div><h1 className="max-w-3xl text-5xl font-medium leading-[.98] tracking-[-.055em] sm:text-7xl">Развивайте своё направление вместе с NEXO.</h1><p className="mt-7 max-w-2xl text-base leading-relaxed text-[#a7a695] sm:text-lg">Предлагайте NFC-решения бизнесу, помогайте компаниям запускать цифровые страницы и развивайте собственную клиентскую сеть.</p></div>
-              <button type="button" onClick={() => setPartnerTab('cards')} className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#151815] p-7 text-left hover:border-[#abff84]/40"><div><p className="text-xs uppercase tracking-[.18em] text-[#77786e]">Каталог</p><p className="mt-2 text-2xl font-medium">Посмотреть NFC-карты</p><p className="mt-2 text-sm text-[#a7a695]">Дизайны, варианты и калькулятор заказа</p></div><CreditCard size={30} className="shrink-0 text-[#abff84]"/></button>
+              <button type="button" onClick={() => setPartnerTab('cards')} className="flex items-center justify-between rounded-2xl border border-white/10 bg-[#151815] p-7 text-left hover:border-[#abff84]/40"><div><p className="text-xs uppercase tracking-[.18em] text-[#77786e]">Каталог</p><p className="mt-2 text-2xl font-medium">Посмотреть NFC-карты</p><p className="mt-2 text-sm text-[#a7a695]">Дизайны, варианты и оформление заказа через менеджера</p></div><CreditCard size={30} className="shrink-0 text-[#abff84]"/></button>
             </div>
           </section>
           <section className="border-y border-white/10 bg-[#121512]">
@@ -102,13 +112,8 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
           <p className="text-xs uppercase tracking-[.22em] text-[#abff84]">Каталог NEXO</p>
           <h1 className="mt-4 text-4xl font-medium tracking-[-.05em] sm:text-6xl">NFC-карты</h1>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#a7a695] sm:text-base">Компактная карта с NFC-чипом: одно касание смартфоном — и клиент попадает на цифровую страницу компании. Выберите визуальный стиль для своей первой партии.</p>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {name:'Graphite',sub:'Матовый графит',style:'bg-gradient-to-br from-[#4b504a] via-[#222722] to-[#0e100f]',ink:'text-[#e7e8df]',mark:'NEXO'},
-              {name:'Ivory',sub:'Светлый минимализм',style:'bg-gradient-to-br from-[#fffce1] via-[#e6e2cf] to-[#b9b6a7]',ink:'text-[#292b25]',mark:'STUDIO'},
-              {name:'Forest',sub:'Глубокий зелёный',style:'bg-gradient-to-br from-[#54765b] via-[#203b2b] to-[#102117]',ink:'text-[#f1f5e9]',mark:'NATURE'},
-              {name:'Midnight',sub:'Тёмный премиум',style:'bg-gradient-to-br from-[#41404d] via-[#191923] to-[#09090e]',ink:'text-[#e8e5f5]',mark:'NOIR'},
-            ].map((design,index)=>(
+          <div id="partner-card-designs" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {cardDesigns.map((design,index)=>(
               <button type="button" key={design.name} onClick={() => setSelectedDesign(index)} className={'rounded-2xl border p-3 text-left transition ' + (selectedDesign === index ? 'border-[#abff84]' : 'border-white/10 hover:border-white/30')}>
                 <div className={'relative flex aspect-[1.58] flex-col justify-between overflow-hidden rounded-xl p-5 ' + design.style + ' ' + design.ink}><span className="text-[9px] tracking-[.24em] opacity-70">NFC · CONTACTLESS</span><span className="text-2xl font-semibold tracking-[-.06em]">{design.mark}<span className="text-[#abff84]">.</span></span><span className="flex items-center justify-between text-[9px] tracking-[.18em] opacity-70"><span>{design.name.toUpperCase()}</span><Nfc size={17}/></span></div>
                 <div className="flex items-center justify-between px-1 pt-3"><span><span className="block text-sm font-medium">{design.name}</span><span className="mt-1 block text-xs text-[#77786e]">{design.sub}</span></span>{selectedDesign === index && <span className="grid size-6 place-items-center rounded-full bg-[#abff84] text-[#11140f]"><Check size={14}/></span>}</div>
@@ -119,11 +124,33 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
             <div className="rounded-2xl border border-white/10 bg-[#151815] p-6 sm:p-8">
               <p className="text-xs uppercase tracking-[.18em] text-[#abff84]">Конструктор заказа</p><h2 className="mt-3 text-2xl font-medium">Соберите свою партию</h2>
               <div className="mt-7"><label htmlFor="card-quantity" className="text-sm text-[#a7a695]">Количество карт</label><div className="mt-3 flex items-center gap-3"><button type="button" onClick={() => setQuantity(q => Math.max(1,q-1))} className="grid size-11 place-items-center rounded-xl border border-white/15 text-xl hover:border-[#abff84]">−</button><input id="card-quantity" type="number" min="1" max="10000" value={quantity} onChange={e => setQuantity(Math.max(1,Math.min(10000,Number(e.target.value)||1)))} className="h-11 w-28 rounded-xl border border-white/15 bg-[#0e100f] text-center text-lg text-[#fffce1] outline-none focus:border-[#abff84]"/><button type="button" onClick={() => setQuantity(q => Math.min(10000,q+1))} className="grid size-11 place-items-center rounded-xl border border-white/15 text-xl hover:border-[#abff84]">+</button></div></div>
-              <div className="mt-7 rounded-xl border border-white/10 p-4"><p className="text-xs text-[#77786e]">Выбранный дизайн</p><p className="mt-1 font-medium">{['Graphite — матовый графит','Ivory — светлый минимализм','Forest — глубокий зелёный','Midnight — тёмный премиум'][selectedDesign]}</p></div>
+              <div className="mt-7 rounded-xl border border-white/10 p-4"><div className="flex items-center justify-between gap-3"><p className="text-xs text-[#77786e]">Выбранный дизайн</p><span className="rounded-full bg-[#abff84]/10 px-3 py-1 text-[11px] font-semibold text-[#abff84]">{cardDesigns[selectedDesign].name}</span></div><p className="mt-2 text-sm font-medium">{cardDesigns[selectedDesign].sub}</p></div>
             </div>
             <div className="flex flex-col justify-between rounded-2xl border border-[#abff84]/20 bg-[#abff84]/[.045] p-6 sm:p-8">
-              <div><p className="text-xs uppercase tracking-[.18em] text-[#abff84]">Расчёт заказа</p><h2 className="mt-3 text-2xl font-medium">Ваша партия</h2><div className="mt-7 space-y-3 text-sm text-[#a7a695]"><div className="flex justify-between gap-4"><span>Карт</span><span className="text-[#fffce1]">{quantity} шт.</span></div><div className="flex justify-between gap-4"><span>Стоимость одной карты</span><span className="text-[#fffce1]">300 ₽</span></div><div className="border-t border-white/10 pt-4"><div className="flex items-end justify-between gap-4"><span>Итого</span><span className="text-3xl font-semibold text-[#fffce1]">{(quantity*300).toLocaleString('ru-RU')} ₽</span></div></div></div></div>
-              <div className="mt-8"><p className="text-xs leading-relaxed text-[#77786e]">Предварительный расчёт по партнёрской стоимости. Финальные условия и получение партии согласуются с менеджером.</p><div className="mt-5 rounded-xl border border-dashed border-white/15 p-4"><p className="text-sm font-medium">Оформление заказа</p><p className="mt-1 text-xs leading-relaxed text-[#77786e]">Контакт менеджера добавим сюда. Сейчас выберите дизайн и количество — эти параметры можно будет передать при оформлении.</p></div><Link to="/account" className="mt-5 flex items-center justify-center gap-2 rounded-full bg-[#abff84] px-5 py-3.5 text-sm font-semibold text-[#11140f]">Войти в личный кабинет <ArrowRight size={16}/></Link></div>
+              <div>
+                <p className="text-xs uppercase tracking-[.18em] text-[#abff84]">Оформление заказа</p>
+                <h2 className="mt-3 text-2xl font-medium">Согласуйте партию с менеджером</h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#a7a695]">Выбранный дизайн и количество можно сразу обсудить в Telegram. Менеджер подтвердит наличие, стоимость и сроки изготовления.</p>
+                <div className="mt-7 flex items-center gap-3 rounded-xl border border-white/10 bg-[#0e100f]/60 p-4">
+                  <div className={`grid size-14 shrink-0 place-items-center rounded-lg ${cardDesigns[selectedDesign].style}`}>
+                    <Nfc size={25} className={cardDesigns[selectedDesign].ink}/>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-[#77786e]">Выбранный дизайн</p>
+                    <p className="mt-1 font-semibold text-[#fffce1]">{cardDesigns[selectedDesign].name}</p>
+                    <p className="mt-1 text-xs text-[#a7a695]">{cardDesigns[selectedDesign].sub}</p>
+                  </div>
+                  <a href="#partner-card-designs" className="shrink-0 rounded-full border border-white/15 px-3 py-2 text-xs text-[#fffce1] hover:border-[#abff84]">Изменить</a>
+                </div>
+                <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-sm">
+                  <span className="text-[#a7a695]">Количество карт</span>
+                  <span className="font-semibold text-[#fffce1]">{quantity} шт.</span>
+                </div>
+              </div>
+              <div className="mt-8">
+                <a href="https://t.me/Nexonfcc" target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#abff84] px-5 py-3.5 text-sm font-semibold text-[#11140f] transition hover:bg-[#c1ff9f]">Написать менеджеру в Telegram <ArrowRight size={16}/></a>
+                <p className="mt-4 text-center text-xs text-[#a7a695]">Менеджер NEXO · <a href="https://t.me/Nexonfcc" target="_blank" rel="noreferrer" className="font-semibold text-[#abff84] hover:text-[#c1ff9f]">@Nexonfcc</a></p>
+              </div>
             </div>
           </div>
         </section>
