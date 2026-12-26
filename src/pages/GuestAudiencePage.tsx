@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Building2, CreditCard, Handshake, Layers3, Nfc, Sparkles, Check, Star, HandCoins, Phone, Globe } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
-import InteractiveNexoCard from '@/components/InteractiveNexoCard';
 
 type Audience = 'owner' | 'partner';
 
@@ -122,7 +121,9 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
             </div>
           </div>
           <div className="rounded-[28px] border border-white/10 bg-[#151815] p-5 sm:p-8">
-            <InteractiveNexoCard />
+            <div className="mx-auto w-full max-w-[560px] overflow-hidden rounded-[28px] border border-white/15 bg-[#050505] shadow-[0_30px_80px_rgba(0,0,0,.45)]">
+              <img src="/images/nexo-card-graphite.webp" alt="Дизайн NFC-карты NEXO Graphite" width="1280" height="1229" loading="eager" decoding="async" fetchPriority="high" className="block h-auto w-full object-contain" />
+            </div>
             <p className="mx-auto mt-5 max-w-sm text-center text-sm leading-relaxed text-[#a7a695]">Одна физическая табличка — отзывы, чаевые, контакты и соцсети в одном касании.</p>
           </div>
         </section>
