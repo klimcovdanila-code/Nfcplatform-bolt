@@ -16,6 +16,30 @@ const cardDesigns = [
   { name: 'Lavender', sub: 'Мягкий лавандовый', style: 'bg-gradient-to-br from-[#e9e3f2] via-[#b5a8c9] to-[#655774]', ink: 'text-[#292435]', mark: 'LUMEN' },
 ];
 
+function makeQrMatrix(seed: number) {
+  const size = 25;
+  let state = seed * 9301 + 49297;
+  const random = () => {
+    state = (state * 233 + 49297) % 233280;
+    return state / 233280;
+  };
+  const matrix = Array.from({ length: size }, () => Array.from({ length: size }, () => random() > 0.52));
+  const finder = (x: number, y: number) => {
+    for (let dy = -1; dy <= 7; dy++) for (let dx = -1; dx <= 7; dx++) {
+      const px = x + dx, py = y + dy;
+      if (px < 0 || py < 0 || px >= size || py >= size) continue;
+      if (dx === -1 || dy === -1 || dx === 7 || dy === 7) matrix[py][px] = false;
+      else matrix[py][px] = dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4);
+    }
+  };
+  finder(1, 1); finder(size - 8, 1); finder(1, size - 8);
+  for (let i = 8; i < size - 8; i++) {
+    matrix[7][i] = i % 2 === 0;
+    matrix[i][7] = i % 2 === 0;
+  }
+  return matrix;
+}
+
 const ownerBenefits = [
   { title: 'Больше повторных визитов', text: 'Оставьте гостю удобный способ вернуться к вашему меню, услугам и важным ссылкам.' },
   { title: 'Вся информация в одном месте', text: 'Меню, контакты, Wi-Fi, отзывы и другие полезные разделы собраны на цифровой странице.' },
@@ -115,31 +139,30 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
           <div id="partner-card-designs" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {cardDesigns.map((design,index)=>(
               <button type="button" key={design.name} onClick={() => setSelectedDesign(index)} className={'rounded-2xl border p-3 text-left transition ' + (selectedDesign === index ? 'border-[#abff84]' : 'border-white/10 hover:border-white/30')}>
-                <div className={'relative flex aspect-[1.58] flex-col overflow-hidden rounded-xl p-3 sm:p-4 ' + design.style + ' ' + design.ink}>
+                <div className={'relative flex aspect-square flex-col overflow-hidden rounded-[1.15rem] p-4 sm:p-5 ' + design.style + ' ' + design.ink}>
                   <div className="pointer-events-none absolute inset-0 opacity-20" style={{backgroundImage:'linear-gradient(135deg,rgba(255,255,255,.22),transparent 42%,rgba(0,0,0,.2))'}}/>
-                  <div className="relative flex min-h-0 flex-1 items-center gap-2">
-                    <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
-                      <div className="grid size-10 place-items-center rounded-full border-2 border-current sm:size-14"><Nfc size={25}/></div>
-                      <span className="mt-1 text-[8px] font-medium leading-tight sm:text-[10px]">Приложите<br/>телефон</span>
+                  <div className="relative grid min-h-0 flex-1 grid-cols-2 items-center gap-3">
+                    <div className="flex flex-col items-center justify-center text-center">
+                      <div className="grid size-14 place-items-center rounded-full border-2 border-current sm:size-20"><Nfc size={34}/></div>
+                      <span className="mt-2 text-[10px] font-medium leading-tight sm:text-xs">Приложите<br/>телефон</span>
                     </div>
-                    <div className="h-4/5 w-px bg-current/40"/>
-                    <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
-                      <div className="grid aspect-square w-full max-w-[88px] grid-cols-9 gap-[1px] rounded-sm bg-white p-1 sm:max-w-[108px]">
-                        {Array.from({length:81},(_,i)=><span key={i} className={((i*7+i%5*3)%11<5 || [0,1,2,9,10,11,18,19,20,6,7,8,15,16,17,24,25,26,54,55,56,63,64,65,72,73,74,60,61,62,69,70,71,78,79,80].includes(i))?'bg-[#111]':'bg-white'}/>)}
+                    <div className="flex flex-col items-center justify-center text-center">
+                      <div className="grid aspect-square w-full max-w-[150px] grid-cols-25 gap-[1px] rounded-md bg-white p-2 sm:max-w-[190px]">
+                        {makeQrMatrix(index + 1).flatMap((row, y) => row.map((dark, x) => <span key={y * 25 + x} className={dark ? 'bg-[#111]' : 'bg-white'}/>))}
                       </div>
-                      <span className="mt-1 text-[7px] font-medium leading-tight sm:text-[9px]">Или отсканируйте<br/>QR-код</span>
+                      <span className="mt-2 text-[9px] font-medium leading-tight sm:text-xs">Или отсканируйте<br/>QR-код</span>
                     </div>
                   </div>
-                  <div className="relative mt-2 border-t border-current/35 pt-1.5">
-                    <p className="text-center text-[8px] font-semibold uppercase tracking-[.16em] sm:text-[10px]">Всё нужное здесь</p>
-                    <div className="mt-1 grid grid-cols-4 gap-1 text-center">
-                      <div className="flex flex-col items-center gap-0.5"><Star size={12}/><span className="text-[6px] sm:text-[8px]">Отзывы</span></div>
-                      <div className="flex flex-col items-center gap-0.5"><HandCoins size={12}/><span className="text-[6px] sm:text-[8px]">Чаевые</span></div>
-                      <div className="flex flex-col items-center gap-0.5"><Phone size={12}/><span className="text-[6px] sm:text-[8px]">Контакты</span></div>
-                      <div className="flex flex-col items-center gap-0.5"><Globe size={12}/><span className="text-[6px] sm:text-[8px]">Соцсети</span></div>
+                  <div className="relative mt-3 border-t border-current/35 pt-3">
+                    <p className="text-center text-[10px] font-semibold uppercase tracking-[.16em] sm:text-xs">Всё нужное здесь</p>
+                    <div className="mt-3 grid grid-cols-4 gap-1 text-center">
+                      <div className="flex flex-col items-center gap-1"><Star size={18}/><span className="text-[8px] sm:text-[10px]">Отзывы</span></div>
+                      <div className="flex flex-col items-center gap-1"><HandCoins size={18}/><span className="text-[8px] sm:text-[10px]">Чаевые</span></div>
+                      <div className="flex flex-col items-center gap-1"><Phone size={18}/><span className="text-[8px] sm:text-[10px]">Контакты</span></div>
+                      <div className="flex flex-col items-center gap-1"><Globe size={18}/><span className="text-[8px] sm:text-[10px]">Соцсети</span></div>
                     </div>
                   </div>
-                  <div className="relative mt-1 flex items-center justify-between text-[7px] tracking-[.08em] sm:text-[8px]"><span>— Спасибо, что вы с нами! —</span><span className="font-bold tracking-[.16em]">NEXO<span className="text-[#abff84]">.</span></span></div>
+                  <div className="relative mt-3 flex items-center justify-between text-[8px] tracking-[.08em] sm:text-[10px]"><span>— Спасибо, что вы с нами! —</span><span className="font-bold tracking-[.16em]">NEXO<span className="text-[#abff84]">.</span></span></div>
                 </div>
                 <div className="flex items-center justify-between px-1 pt-3"><span><span className="block text-sm font-medium">{design.name}</span><span className="mt-1 block text-xs text-[#77786e]">{design.sub}</span></span>{selectedDesign === index && <span className="grid size-6 place-items-center rounded-full bg-[#abff84] text-[#11140f]"><Check size={14}/></span>}</div>
               </button>
@@ -148,7 +171,7 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
           <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_.85fr]">
             <div className="rounded-2xl border border-white/10 bg-[#151815] p-6 sm:p-8">
               <p className="text-xs uppercase tracking-[.18em] text-[#abff84]">Конструктор заказа</p><h2 className="mt-3 text-2xl font-medium">Соберите свою партию</h2>
-              <div className="mt-7"><label htmlFor="card-quantity" className="text-sm text-[#a7a695]">Количество карт</label><div className="mt-3 flex items-center gap-3"><button type="button" onClick={() => setQuantity(q => Math.max(1,q-1))} className="grid size-11 place-items-center rounded-xl border border-white/15 text-xl hover:border-[#abff84]">−</button><input id="card-quantity" type="number" min="1" max="10000" value={quantity} onChange={e => setQuantity(Math.max(1,Math.min(10000,Number(e.target.value)||1)))} className="h-11 w-28 rounded-xl border border-white/15 bg-[#0e100f] text-center text-lg text-[#fffce1] outline-none focus:border-[#abff84]"/><button type="button" onClick={() => setQuantity(q => Math.min(10000,q+1))} className="grid size-11 place-items-center rounded-xl border border-white/15 text-xl hover:border-[#abff84]">+</button></div></div>
+              <div className="mt-7"><label htmlFor="card-quantity" className="text-sm text-[#a7a695]">Количество карт</label><div className="mt-3 flex items-center gap-3"><button type="button" onClick={() => setQuantity(q => Math.max(1,q-1))} className="grid size-11 place-items-center rounded-xl border border-white/15 text-xl hover:border-[#abff84]">−</button><input id="card-quantity" aria-label="Количество карт в заказе" inputMode="numeric" pattern="[0-9]*" type="number" min="1" max="10000" step="1" value={quantity || ""} onChange={e => setQuantity(e.target.value === "" ? 0 : Math.max(0,Math.min(10000,Number.parseInt(e.target.value,10)||0)))} onBlur={() => setQuantity(q => Math.max(1,Math.min(10000,q||1)))} className="h-12 w-28 rounded-xl border border-[#abff84]/40 bg-[#0e100f] text-center text-lg font-semibold text-[#fffce1] outline-none focus:border-[#abff84] focus:ring-2 focus:ring-[#abff84]/20"/><button type="button" onClick={() => setQuantity(q => Math.min(10000,q+1))} className="grid size-11 place-items-center rounded-xl border border-white/15 text-xl hover:border-[#abff84]">+</button></div></div>
               <div className="mt-7 rounded-xl border border-white/10 p-4"><div className="flex items-center justify-between gap-3"><p className="text-xs text-[#77786e]">Выбранный дизайн</p><span className="rounded-full bg-[#abff84]/10 px-3 py-1 text-[11px] font-semibold text-[#abff84]">{cardDesigns[selectedDesign].name}</span></div><p className="mt-2 text-sm font-medium">{cardDesigns[selectedDesign].sub}</p></div>
             </div>
             <div className="flex flex-col justify-between rounded-2xl border border-[#abff84]/20 bg-[#abff84]/[.045] p-6 sm:p-8">
