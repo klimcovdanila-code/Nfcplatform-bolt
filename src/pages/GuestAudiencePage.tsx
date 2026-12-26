@@ -183,6 +183,11 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
           <div id="partner-card-designs" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {cardDesigns.map((design,index)=>(
               <button type="button" key={design.name} onClick={() => setSelectedDesign(index)} className={'rounded-2xl border p-3 text-left transition ' + (selectedDesign === index ? 'border-[#abff84]' : 'border-white/10 hover:border-white/30')}>
+                {design.name === 'Graphite' ? (
+                  <div className="relative aspect-square w-full overflow-hidden rounded-[1.35rem] border border-white/30 bg-black shadow-[0_18px_38px_rgba(0,0,0,.42)]">
+                    <img src="/images/nexo-card-graphite.jpg" alt="Оригинальный дизайн NFC-карты NEXO Graphite" className="h-full w-full object-cover" loading="lazy" />
+                  </div>
+                ) : (
                 <div className={'relative aspect-square w-full overflow-hidden rounded-[1.35rem] border border-white/30 p-4 shadow-[0_18px_38px_rgba(0,0,0,.42),inset_0_1px_1px_rgba(255,255,255,.28)] sm:p-5 ' + design.style + ' ' + design.ink}>
                   <div className="pointer-events-none absolute inset-0 opacity-25" style={{backgroundImage:'linear-gradient(145deg,rgba(255,255,255,.24),transparent 35%,rgba(0,0,0,.28))'}}/>
                   <div className="relative flex h-[58%] items-center gap-3">
@@ -230,6 +235,7 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
                     NEXO
                   </div>
                 </div>
+                )}
                 <div className="flex items-center justify-between px-1 pt-3"><span><span className="block text-sm font-medium">{design.name}</span><span className="mt-1 block text-xs text-[#77786e]">{design.sub}</span></span>{selectedDesign === index && <span className="grid size-6 place-items-center rounded-full bg-[#abff84] text-[#11140f]"><Check size={14}/></span>}</div>
               </button>
             ))}
