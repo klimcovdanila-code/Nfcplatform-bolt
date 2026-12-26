@@ -185,7 +185,7 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
               <button type="button" key={design.name} onClick={() => setSelectedDesign(index)} className={'rounded-2xl border p-3 text-left transition ' + (selectedDesign === index ? 'border-[#abff84]' : 'border-white/10 hover:border-white/30')}>
                 {design.name === 'Graphite' ? (
                   <div className="relative aspect-square w-full overflow-hidden rounded-[1.35rem] border border-white/30 bg-black shadow-[0_18px_38px_rgba(0,0,0,.42)]">
-                    <img src="/images/nexo-card-graphite.jpg" alt="Оригинальный дизайн NFC-карты NEXO Graphite" className="block h-full w-full object-contain" width="1280" height="1229" loading="eager" decoding="sync" fetchPriority="high" />
+                    <img src="/images/nexo-card-graphite.webp" alt="Оригинальный дизайн NFC-карты NEXO Graphite" className="block h-full w-full object-contain" width="1280" height="1229" loading="eager" decoding="sync" fetchPriority="high" />
                   </div>
                 ) : (
                 <div className={'relative aspect-square w-full overflow-hidden rounded-[1.35rem] border border-white/30 p-4 shadow-[0_18px_38px_rgba(0,0,0,.42),inset_0_1px_1px_rgba(255,255,255,.28)] sm:p-5 ' + design.style + ' ' + design.ink}>
