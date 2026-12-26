@@ -16,28 +16,72 @@ const cardDesigns = [
   { name: 'Lavender', sub: 'Мягкий лавандовый', style: 'bg-gradient-to-br from-[#e9e3f2] via-[#b5a8c9] to-[#655774]', ink: 'text-[#292435]', mark: 'LUMEN' },
 ];
 
-function makeQrMatrix(seed: number) {
-  const size = 25;
-  let state = seed * 9301 + 49297;
-  const random = () => {
-    state = (state * 233 + 49297) % 233280;
-    return state / 233280;
-  };
-  const matrix = Array.from({ length: size }, () => Array.from({ length: size }, () => random() > 0.52));
-  const finder = (x: number, y: number) => {
-    for (let dy = -1; dy <= 7; dy++) for (let dx = -1; dx <= 7; dx++) {
-      const px = x + dx, py = y + dy;
-      if (px < 0 || py < 0 || px >= size || py >= size) continue;
-      if (dx === -1 || dy === -1 || dx === 7 || dy === 7) matrix[py][px] = false;
-      else matrix[py][px] = dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4);
+const qrPatterns: Record<string, string[]> = {
+  Graphite: [
+    '1111111011110100001111111','1000001000011100001000001','1011101001010110101011101','1011101000110110001011101','1011101000111110101011101',
+    '1000001001010110101000001','1111111010101010101111111','0000000011001101100000000','1101101001001000101000001','1100110010100101100111110',
+    '0011011111001101101001001','0110100100000011101111111','1000101001100001101100001','1110000101101111110010010','1111111001100001100011111',
+    '1010100100101001001101101','1001101111011111111110110','0000000011010110100010110','1111111001001100101010001','1000001000110101100010001',
+    '1011101010111001111110000','1011101011101000011000011','1011101001010010110011111','1000001010011000000110111','1111111010010010100001001'
+  ],
+  Ivory: [
+    '1111111001000010101111111','1000001011011011001000001','1011101001110010001011101','1011101011010101101011101','1011101000101100101011101',
+    '1000001010100111001000001','1111111010101010101111111','0000000000001010100000000','1111101111101100010101010','0011010101000110000100010',
+    '1001011001011111111011011','1111000111110010011110001','1010011001010111011010111','1110110100101000110101010','1000001100100101000111011',
+    '1011010011001010101110001','1001011001101101111110100','0000000011000111100011000','1111111011011010101010111','1000001000110010100011001',
+    '1011101010111101111110100','1011101010101011111011111','1011101010101000100001101','1000001011111001110111001','1111111010000100010111111'
+  ],
+  Forest: [
+    '1111111001000010101111111','1000001011011011001000001','1011101001110010001011101','1011101011010101101011101','1011101000101100101011101',
+    '1000001010100111001000001','1111111010101010101111111','0000000000001010100000000','1111101111101100010101010','1010110011000110000100010',
+    '1000001001011111111011011','1000000101110010011110001','1000001001010111011010111','1100110010101000110101010','1010011111100101000111011',
+    '1000110011001010101110001','1001101110101101111110100','0000000010100111100011000','1111111010011010101010111','1000001000010010100011001',
+    '1011101010111101111110100','1011101011101011111011111','1011101010000000100001101','1000001011011001110111001','1111111011100100010111111'
+  ],
+  Midnight: [
+    '1111111001110100001111111','1000001000011010001000001','1011101001110010001011101','1011101010110110001011101','1011101010101100101011101',
+    '1000001001100110001000001','111111101010101010101011111','0000000001001011100000000','1100011101101100000011000','0010000110100101100111110',
+    '1101111101011111111011011','1110000110110011011111001','0001001001100001101100001','1011010000101001110100010','1000101110000101000111011',
+    '1011000011101001001101101','1000011000101101111110100','0000000011000110100010000','1111111011101100101010001','1000001011110011100010001',
+    '1011101001011101111110100','1011101000101000011000011','1011101000001000100001101','1000001011100000110110001','1111111010110010100001001'
+  ],
+  Ocean: [
+    '1111111011110100001111111','1000001000011100001000001','1011101001010110101011101','1011101000110110001011101','1011101000111110101011101',
+    '1000001001010110101000001','1111111010101010101111111','0000000011001101100000000','1101101001001000101000001','1011100000100101100111110',
+    '1110111111001101101001001','1001110100000011101111111','0011011001100001101100001','1111010000101111110010010','1110011001100001100011111',
+    '1000100011101001001101101','1010111101111111111110110','0000000010010110100010110','1111111000101100101010001','1000001001010101100010001',
+    '1011101011111001111110000','1011101011101000011000011','1011101000110010110011111','1000001011110000000110111','1111111011010010100001001'
+  ],
+  Copper: [
+    '1111111001110100001111111','1000001000011010001000001','1011101001110010001011101','1011101010110110001011101','1011101010101100101011101',
+    '1000001001100110001000001','111111101010101010101011111','0000000001001011100000000','1100011101101100000011000','0111100100100101100111110',
+    '0100111001011111111011011','0001010110110011011111001','0111011111100001101100001','1110100000101001110100010','1001101100100101000111011',
+    '1010110111101001001101101','1010001011001101111110100','0000000011000110100010000','1111111010001100101010001','1000001010010011100010001',
+    '1011101001111101111110100','1011101001001000011000011','1011101001001000100001101','1000001011010000110110001','1111111011110010100001001'
+  ],
+  Lavender: [
+    '1111111010000101101111111','1000001010011100001000001','1011101011001010101011101','1011101011101101001011101','1011101001101011101011101',
+    '1000001011100000001000001','1111111010101010101111111','0000000000110010000000000','1100111000101011000101111','1010100110000001000011010',
+    '1101011001100111000011100','1111100101001010100110110','0100111110010000011101111','1010100000101111110010010','0011001111011101111111100',
+    '0010000100110010010110110','1101111011001010111111100','0000000010100000100010000','1111111001000010101010000','1000001011001010100011110',
+    '1011101010111010111111100','1011101000101100111100111','1011101001011000011001010','1000001010001001001111110','1111111011100011010000111'
+  ]
+};
+
+function makeQrPath(rows: string[]) {
+  return rows.map((row, y) => {
+    const runs: string[] = [];
+    let start = -1;
+    for (let x = 0; x <= row.length; x++) {
+      const isDark = row[x] === '1';
+      if (isDark && start < 0) start = x;
+      if ((!isDark || x === row.length) && start >= 0) {
+        runs.push(`M${start} ${y}h${x - start}v1H${start}z`);
+        start = -1;
+      }
     }
-  };
-  finder(1, 1); finder(size - 8, 1); finder(1, size - 8);
-  for (let i = 8; i < size - 8; i++) {
-    matrix[7][i] = i % 2 === 0;
-    matrix[i][7] = i % 2 === 0;
-  }
-  return matrix;
+    return runs.join('');
+  }).join('');
 }
 
 const ownerBenefits = [
@@ -62,7 +106,7 @@ function GuestHeader({ audience }: { audience: Audience }) {
 export function GuestAudiencePage({ audience }: { audience: Audience }) {
   const [partnerTab, setPartnerTab] = useState<'about' | 'cards'>('about');
   const [selectedDesign, setSelectedDesign] = useState(0);
-  const [quantity, setQuantity] = useState(10);
+  const [quantity, setQuantity] = useState('10');
   if (audience === 'owner') {
     return (
       <main className="min-h-screen bg-[#0e100f] text-[#fffce1]">
@@ -139,30 +183,52 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
           <div id="partner-card-designs" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {cardDesigns.map((design,index)=>(
               <button type="button" key={design.name} onClick={() => setSelectedDesign(index)} className={'rounded-2xl border p-3 text-left transition ' + (selectedDesign === index ? 'border-[#abff84]' : 'border-white/10 hover:border-white/30')}>
-                <div className={'relative flex aspect-square flex-col overflow-hidden rounded-[1.15rem] p-4 sm:p-5 ' + design.style + ' ' + design.ink}>
-                  <div className="pointer-events-none absolute inset-0 opacity-20" style={{backgroundImage:'linear-gradient(135deg,rgba(255,255,255,.22),transparent 42%,rgba(0,0,0,.2))'}}/>
-                  <div className="relative grid min-h-0 flex-1 grid-cols-2 items-center gap-3">
-                    <div className="flex flex-col items-center justify-center text-center">
-                      <div className="grid size-14 place-items-center rounded-full border-2 border-current sm:size-20"><Nfc size={34}/></div>
+                <div className={'relative aspect-square w-full overflow-hidden rounded-[1.35rem] border border-white/30 p-4 shadow-[0_18px_38px_rgba(0,0,0,.42),inset_0_1px_1px_rgba(255,255,255,.28)] sm:p-5 ' + design.style + ' ' + design.ink}>
+                  <div className="pointer-events-none absolute inset-0 opacity-25" style={{backgroundImage:'linear-gradient(145deg,rgba(255,255,255,.24),transparent 35%,rgba(0,0,0,.28))'}}/>
+                  <div className="relative flex h-[58%] items-center gap-3">
+                    <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
+                      <div className="grid size-[66px] place-items-center rounded-full border-[3px] border-current sm:size-[82px]" style={{borderRightColor:'#abff84'}}>
+                        <Nfc size={38} strokeWidth={2.2}/>
+                      </div>
                       <span className="mt-2 text-[10px] font-medium leading-tight sm:text-xs">Приложите<br/>телефон</span>
                     </div>
-                    <div className="flex flex-col items-center justify-center text-center">
-                      <div className="grid aspect-square w-full max-w-[150px] grid-cols-[repeat(25,minmax(0,1fr))] gap-[1px] rounded-md bg-white p-2 sm:max-w-[190px]">
-                        {makeQrMatrix(index + 1).flatMap((row, y) => row.map((dark, x) => <span key={y * 25 + x} className={dark ? 'bg-[#111]' : 'bg-white'}/>))}
+                    <div className="h-[78%] w-px shrink-0 bg-current/50"/>
+                    <div className="flex min-w-0 flex-1 flex-col items-center justify-center text-center">
+                      <div className="relative aspect-square w-full max-w-[132px] p-[7px] sm:max-w-[158px]">
+                        <svg viewBox="0 0 25 25" className="relative z-[1] h-full w-full rounded-[3px] bg-white" shapeRendering="crispEdges" aria-label="Демонстрационный QR-код">
+                          <rect width="25" height="25" fill="#fff"/>
+                          <path d={makeQrPath(qrPatterns[design.name])} fill="#111"/>
+                        </svg>
+                        <span className="absolute left-0 top-0 z-[2] h-5 w-5 rounded-tl-md border-l-[3px] border-t-[3px] border-[#abff84]"/>
+                        <span className="absolute right-0 top-0 z-[2] h-5 w-5 rounded-tr-md border-r-[3px] border-t-[3px] border-[#abff84]"/>
+                        <span className="absolute bottom-0 left-0 z-[2] h-5 w-5 rounded-bl-md border-b-[3px] border-l-[3px] border-[#abff84]"/>
+                        <span className="absolute bottom-0 right-0 z-[2] h-5 w-5 rounded-br-md border-b-[3px] border-r-[3px] border-[#abff84]"/>
                       </div>
-                      <span className="mt-2 text-[9px] font-medium leading-tight sm:text-xs">Или отсканируйте<br/>QR-код</span>
+                      <span className="mt-1 text-[9px] font-medium leading-tight sm:text-[11px]">Или отсканируйте<br/>QR-код</span>
                     </div>
                   </div>
-                  <div className="relative mt-3 border-t border-current/35 pt-3">
-                    <p className="text-center text-[10px] font-semibold uppercase tracking-[.16em] sm:text-xs">Всё нужное здесь</p>
-                    <div className="mt-3 grid grid-cols-4 gap-1 text-center">
-                      <div className="flex flex-col items-center gap-1"><Star size={18}/><span className="text-[8px] sm:text-[10px]">Отзывы</span></div>
-                      <div className="flex flex-col items-center gap-1"><HandCoins size={18}/><span className="text-[8px] sm:text-[10px]">Чаевые</span></div>
-                      <div className="flex flex-col items-center gap-1"><Phone size={18}/><span className="text-[8px] sm:text-[10px]">Контакты</span></div>
-                      <div className="flex flex-col items-center gap-1"><Globe size={18}/><span className="text-[8px] sm:text-[10px]">Соцсети</span></div>
+                  <div className="relative mt-2 border-t border-current/55 pt-2">
+                    <div className="flex items-center gap-3">
+                      <span className="h-px flex-1 bg-current/60"/>
+                      <p className="whitespace-nowrap text-center text-[9px] font-bold uppercase tracking-[.18em] sm:text-[11px]">Всё нужное здесь</p>
+                      <span className="h-px flex-1 bg-current/60"/>
+                    </div>
+                    <div className="mt-3 grid grid-cols-4 divide-x divide-current/60 text-center">
+                      <div className="flex flex-col items-center gap-1 px-1"><Star size={18}/><span className="text-[7px] leading-tight sm:text-[9px]">Оставить<br/>отзыв</span></div>
+                      <div className="flex flex-col items-center gap-1 px-1"><HandCoins size={18}/><span className="text-[7px] leading-tight sm:text-[9px]">Оставить<br/>чаевые</span></div>
+                      <div className="flex flex-col items-center gap-1 px-1"><Phone size={18}/><span className="text-[7px] leading-tight sm:text-[9px]">Контакты</span></div>
+                      <div className="flex flex-col items-center gap-1 px-1"><Globe size={18}/><span className="text-[7px] leading-tight sm:text-[9px]">Соцсети</span></div>
                     </div>
                   </div>
-                  <div className="relative mt-3 flex items-center justify-between text-[8px] tracking-[.08em] sm:text-[10px]"><span>— Спасибо, что вы с нами! —</span><span className="font-bold tracking-[.16em]">NEXO<span className="text-[#abff84]">.</span></span></div>
+                  <div className="relative mt-3 flex items-center justify-center gap-2 pr-14 text-[8px] tracking-[.06em] sm:text-[10px]">
+                    <span className="h-px w-5 bg-current/60"/>
+                    <span className="whitespace-nowrap">Спасибо, что вы с нами!</span>
+                    <span className="h-px w-5 bg-current/60"/>
+                  </div>
+                  <div className="absolute bottom-3 right-4 flex items-center gap-1.5 text-[8px] font-bold tracking-[.15em] sm:text-[10px]">
+                    <span className="h-4 w-[3px] bg-[#abff84]"/>
+                    NEXO
+                  </div>
                 </div>
                 <div className="flex items-center justify-between px-1 pt-3"><span><span className="block text-sm font-medium">{design.name}</span><span className="mt-1 block text-xs text-[#77786e]">{design.sub}</span></span>{selectedDesign === index && <span className="grid size-6 place-items-center rounded-full bg-[#abff84] text-[#11140f]"><Check size={14}/></span>}</div>
               </button>
@@ -171,7 +237,7 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
           <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_.85fr]">
             <div className="rounded-2xl border border-white/10 bg-[#151815] p-6 sm:p-8">
               <p className="text-xs uppercase tracking-[.18em] text-[#abff84]">Конструктор заказа</p><h2 className="mt-3 text-2xl font-medium">Соберите свою партию</h2>
-              <div className="mt-7"><label htmlFor="card-quantity" className="text-sm text-[#a7a695]">Количество карт</label><div className="mt-3 flex items-center gap-3"><button type="button" onClick={() => setQuantity(q => Math.max(1,q-1))} className="grid size-11 place-items-center rounded-xl border border-white/15 text-xl hover:border-[#abff84]">−</button><input id="card-quantity" aria-label="Количество карт в заказе" inputMode="numeric" pattern="[0-9]*" type="number" min="1" max="10000" step="1" value={quantity || ""} onChange={e => setQuantity(e.target.value === "" ? 0 : Math.max(0,Math.min(10000,Number.parseInt(e.target.value,10)||0)))} onBlur={() => setQuantity(q => Math.max(1,Math.min(10000,q||1)))} className="h-12 w-28 rounded-xl border border-[#abff84]/40 bg-[#0e100f] text-center text-lg font-semibold text-[#fffce1] outline-none focus:border-[#abff84] focus:ring-2 focus:ring-[#abff84]/20"/><button type="button" onClick={() => setQuantity(q => Math.min(10000,q+1))} className="grid size-11 place-items-center rounded-xl border border-white/15 text-xl hover:border-[#abff84]">+</button></div></div>
+              <div className="mt-7"><label htmlFor="card-quantity" className="text-sm text-[#a7a695]">Количество карт</label><div className="mt-3 flex items-center gap-3"><button type="button" aria-label="Уменьшить количество карт" onClick={() => setQuantity(q => String(Math.max(1,(Number.parseInt(q,10)||1)-1)))} className="grid size-12 shrink-0 place-items-center rounded-xl border border-white/15 text-xl hover:border-[#abff84]">−</button><input id="card-quantity" aria-label="Количество карт в заказе" type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" maxLength={5} value={quantity} onFocus={e => e.currentTarget.select()} onChange={e => setQuantity(e.target.value.replace(/[^0-9]/g,'').slice(0,5))} onBlur={() => setQuantity(String(Math.max(1,Math.min(10000,Number.parseInt(quantity,10)||1))))} className="h-12 min-w-0 w-28 rounded-xl border border-[#abff84]/50 bg-[#0e100f] text-center text-lg font-semibold text-[#fffce1] outline-none focus:border-[#abff84] focus:ring-2 focus:ring-[#abff84]/20"/></div><p className="mt-2 text-xs text-[#77786e]">Можно ввести число вручную или изменить кнопками.</p></div>
               <div className="mt-7 rounded-xl border border-white/10 p-4"><div className="flex items-center justify-between gap-3"><p className="text-xs text-[#77786e]">Выбранный дизайн</p><span className="rounded-full bg-[#abff84]/10 px-3 py-1 text-[11px] font-semibold text-[#abff84]">{cardDesigns[selectedDesign].name}</span></div><p className="mt-2 text-sm font-medium">{cardDesigns[selectedDesign].sub}</p></div>
             </div>
             <div className="flex flex-col justify-between rounded-2xl border border-[#abff84]/20 bg-[#abff84]/[.045] p-6 sm:p-8">
@@ -192,7 +258,7 @@ export function GuestAudiencePage({ audience }: { audience: Audience }) {
                 </div>
                 <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-sm">
                   <span className="text-[#a7a695]">Количество карт</span>
-                  <span className="font-semibold text-[#fffce1]">{quantity} шт.</span>
+                  <span className="font-semibold text-[#fffce1]">{Math.max(1,Math.min(10000,Number.parseInt(quantity,10)||1))} шт.</span>
                 </div>
               </div>
               <div className="mt-8">
